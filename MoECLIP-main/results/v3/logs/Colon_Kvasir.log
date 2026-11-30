@@ -1,0 +1,166 @@
+2026-11-27 06:18:03,410 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'Colon_Kvasir', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v3'}
+2026-11-27 06:18:03,411 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 06:18:12,458 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 06:18:13,068 [INFO] -----------------------------------------------
+2026-11-27 06:18:13,068 [INFO] dataset: Colon_Kvasir
+2026-11-27 06:18:13,068 [INFO] -----------------------------------------------
+2026-11-27 06:18:13,069 [INFO] ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 06:18:13,150 [INFO] -----------------------------------------------
+2026-11-27 06:18:13,151 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 06:18:13,151 [INFO] -----------------------------------------------
+2026-11-27 06:24:26,481 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      78.52    38.85      0.0      0.0  
+ Average      78.52    38.85      0.0      0.0  
+2026-11-27 06:24:26,481 [INFO] ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 06:24:26,727 [INFO] -----------------------------------------------
+2026-11-27 06:24:26,727 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 06:24:26,728 [INFO] -----------------------------------------------
+2026-11-27 06:30:38,543 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      81.22    43.66      0.0      0.0  
+ Average      81.22    43.66      0.0      0.0  
+2026-11-27 06:30:38,544 [INFO] ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 06:30:38,866 [INFO] -----------------------------------------------
+2026-11-27 06:30:38,866 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 06:30:38,866 [INFO] -----------------------------------------------
+2026-11-27 06:36:56,575 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      80.7     43.93      0.0      0.0  
+ Average      80.7     43.93      0.0      0.0  
+2026-11-27 06:36:56,575 [INFO] ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 06:36:56,837 [INFO] -----------------------------------------------
+2026-11-27 06:36:56,838 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 06:36:56,839 [INFO] -----------------------------------------------
+2026-11-27 06:43:17,421 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      84.1     49.57      0.0      0.0  
+ Average      84.1     49.57      0.0      0.0  
+2026-11-27 06:43:17,421 [INFO] ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 06:43:17,698 [INFO] -----------------------------------------------
+2026-11-27 06:43:17,698 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 06:43:17,699 [INFO] -----------------------------------------------
+2026-11-27 06:49:34,632 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      84.85    51.37      0.0      0.0  
+ Average      84.85    51.37      0.0      0.0  
+2026-11-27 06:49:34,633 [INFO] ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 06:49:34,912 [INFO] -----------------------------------------------
+2026-11-27 06:49:34,912 [INFO] Successfully loaded model from epoch 6 from ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 06:49:34,912 [INFO] -----------------------------------------------
+2026-11-27 06:55:52,309 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      85.16    52.08      0.0      0.0  
+ Average      85.16    52.08      0.0      0.0  
+2026-11-27 06:55:52,309 [INFO] ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 06:55:52,595 [INFO] -----------------------------------------------
+2026-11-27 06:55:52,595 [INFO] Successfully loaded model from epoch 7 from ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 06:55:52,596 [INFO] -----------------------------------------------
+2026-11-27 07:02:12,792 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      85.49    51.71      0.0      0.0  
+ Average      85.49    51.71      0.0      0.0  
+2026-11-27 07:02:12,793 [INFO] ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 07:02:13,099 [INFO] -----------------------------------------------
+2026-11-27 07:02:13,099 [INFO] Successfully loaded model from epoch 8 from ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 07:02:13,099 [INFO] -----------------------------------------------
+2026-11-27 07:08:30,698 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      85.65    53.29      0.0      0.0  
+ Average      85.65    53.29      0.0      0.0  
+2026-11-27 07:08:30,699 [INFO] ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 07:08:30,976 [INFO] -----------------------------------------------
+2026-11-27 07:08:30,976 [INFO] Successfully loaded model from epoch 9 from ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 07:08:30,976 [INFO] -----------------------------------------------
+2026-11-27 07:14:51,632 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      85.32    52.25      0.0      0.0  
+ Average      85.32    52.25      0.0      0.0  
+2026-11-27 07:14:51,633 [INFO] ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 07:14:51,898 [INFO] -----------------------------------------------
+2026-11-27 07:14:51,899 [INFO] Successfully loaded model from epoch 10 from ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 07:14:51,899 [INFO] -----------------------------------------------
+2026-11-27 07:21:07,413 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      86.06    53.4       0.0      0.0  
+ Average      86.06    53.4       0.0      0.0  
+2026-11-27 07:21:07,414 [INFO] ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 07:21:07,709 [INFO] -----------------------------------------------
+2026-11-27 07:21:07,709 [INFO] Successfully loaded model from epoch 11 from ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 07:21:07,709 [INFO] -----------------------------------------------
+2026-11-27 07:27:22,896 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      87.19    56.06      0.0      0.0  
+ Average      87.19    56.06      0.0      0.0  
+2026-11-27 07:27:22,896 [INFO] ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 07:27:23,194 [INFO] -----------------------------------------------
+2026-11-27 07:27:23,194 [INFO] Successfully loaded model from epoch 12 from ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 07:27:23,195 [INFO] -----------------------------------------------
+2026-11-27 07:33:33,378 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      87.3     56.73      0.0      0.0  
+ Average      87.3     56.73      0.0      0.0  
+2026-11-27 07:33:33,378 [INFO] ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 07:33:33,654 [INFO] -----------------------------------------------
+2026-11-27 07:33:33,654 [INFO] Successfully loaded model from epoch 13 from ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 07:33:33,654 [INFO] -----------------------------------------------
+2026-11-27 07:39:47,312 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      87.29    56.49      0.0      0.0  
+ Average      87.29    56.49      0.0      0.0  
+2026-11-27 07:39:47,312 [INFO] ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 07:39:47,584 [INFO] -----------------------------------------------
+2026-11-27 07:39:47,584 [INFO] Successfully loaded model from epoch 14 from ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 07:39:47,584 [INFO] -----------------------------------------------
+2026-11-27 07:46:05,116 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      88.16    57.98      0.0      0.0  
+ Average      88.16    57.98      0.0      0.0  
+2026-11-27 07:46:05,116 [INFO] ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 07:46:05,410 [INFO] -----------------------------------------------
+2026-11-27 07:46:05,410 [INFO] Successfully loaded model from epoch 15 from ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 07:46:05,410 [INFO] -----------------------------------------------
+2026-11-27 07:52:16,032 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      88.13    57.89      0.0      0.0  
+ Average      88.13    57.89      0.0      0.0  
+2026-11-27 07:52:16,033 [INFO] ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 07:52:16,333 [INFO] -----------------------------------------------
+2026-11-27 07:52:16,333 [INFO] Successfully loaded model from epoch 16 from ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 07:52:16,333 [INFO] -----------------------------------------------
+2026-11-27 07:58:27,734 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      88.54    58.89      0.0      0.0  
+ Average      88.54    58.89      0.0      0.0  
+2026-11-27 07:58:27,735 [INFO] ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 07:58:28,003 [INFO] -----------------------------------------------
+2026-11-27 07:58:28,003 [INFO] Successfully loaded model from epoch 17 from ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 07:58:28,004 [INFO] -----------------------------------------------
+2026-11-27 08:04:41,599 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      87.63    56.6       0.0      0.0  
+ Average      87.63    56.6       0.0      0.0  
+2026-11-27 08:04:41,599 [INFO] ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 08:04:41,906 [INFO] -----------------------------------------------
+2026-11-27 08:04:41,906 [INFO] Successfully loaded model from epoch 18 from ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 08:04:41,907 [INFO] -----------------------------------------------
+2026-11-27 08:10:55,701 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      88.13    57.99      0.0      0.0  
+ Average      88.13    57.99      0.0      0.0  
+2026-11-27 08:10:55,701 [INFO] ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 08:10:55,979 [INFO] -----------------------------------------------
+2026-11-27 08:10:55,979 [INFO] Successfully loaded model from epoch 19 from ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 08:10:55,979 [INFO] -----------------------------------------------
+2026-11-27 08:17:08,974 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      87.85    57.04      0.0      0.0  
+ Average      87.85    57.04      0.0      0.0  
+2026-11-27 08:17:08,974 [INFO] ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 08:17:09,279 [INFO] -----------------------------------------------
+2026-11-27 08:17:09,279 [INFO] Successfully loaded model from epoch 20 from ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 08:17:09,279 [INFO] -----------------------------------------------
+2026-11-27 08:23:20,761 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Kvasir      88.06    57.93      0.0      0.0  
+ Average      88.06    57.93      0.0      0.0  

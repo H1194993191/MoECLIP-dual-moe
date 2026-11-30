@@ -1,0 +1,37 @@
+[
+  {
+    "epoch": 1,
+    "pixel_AUROC": 97.66,
+    "pixel_AP": 8.91,
+    "image_AUROC": 61.73,
+    "image_AP": 55.42
+  },
+  {
+    "epoch": 2,
+    "pixel_AUROC": 97.65,
+    "pixel_AP": 8.88,
+    "image_AUROC": 61.58,
+    "image_AP": 55.32
+  },
+  {
+    "epoch": 3,
+    "pixel_AUROC": 97.64,
+    "pixel_AP": 8.84,
+    "image_AUROC": 61.64,
+    "image_AP": 55.35
+  },
+  {
+    "epoch": 4,
+    "pixel_AUROC": 97.66,
+    "pixel_AP": 8.91,
+    "image_AUROC": 61.71,
+    "image_AP": 55.4
+  },
+  {
+    "epoch": 5,
+    "pixel_AUROC": 97.67,
+    "pixel_AP": 8.94,
+    "image_AUROC": 61.74,
+    "image_AP": 55.42
+  }
+]

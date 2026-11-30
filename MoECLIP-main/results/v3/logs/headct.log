@@ -1,0 +1,166 @@
+2026-11-27 02:47:55,663 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'headct', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v3'}
+2026-11-27 02:47:55,665 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 02:48:04,710 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 02:48:05,325 [INFO] -----------------------------------------------
+2026-11-27 02:48:05,325 [INFO] dataset: headct
+2026-11-27 02:48:05,325 [INFO] -----------------------------------------------
+2026-11-27 02:48:05,325 [INFO] ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 02:48:05,404 [INFO] -----------------------------------------------
+2026-11-27 02:48:05,405 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 02:48:05,405 [INFO] -----------------------------------------------
+2026-11-27 02:49:41,549 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      77.61    73.89 
+ Average      NaN       0.0      77.61    73.89 
+2026-11-27 02:49:41,549 [INFO] ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 02:49:41,690 [INFO] -----------------------------------------------
+2026-11-27 02:49:41,690 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 02:49:41,690 [INFO] -----------------------------------------------
+2026-11-27 02:51:17,830 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      89.14    85.73 
+ Average      NaN       0.0      89.14    85.73 
+2026-11-27 02:51:17,830 [INFO] ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 02:51:17,964 [INFO] -----------------------------------------------
+2026-11-27 02:51:17,964 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 02:51:17,965 [INFO] -----------------------------------------------
+2026-11-27 02:52:53,443 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      88.39    84.58 
+ Average      NaN       0.0      88.39    84.58 
+2026-11-27 02:52:53,443 [INFO] ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 02:52:53,592 [INFO] -----------------------------------------------
+2026-11-27 02:52:53,592 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 02:52:53,592 [INFO] -----------------------------------------------
+2026-11-27 02:54:30,187 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      92.11    90.01 
+ Average      NaN       0.0      92.11    90.01 
+2026-11-27 02:54:30,188 [INFO] ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 02:54:30,343 [INFO] -----------------------------------------------
+2026-11-27 02:54:30,344 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 02:54:30,344 [INFO] -----------------------------------------------
+2026-11-27 02:56:07,879 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      91.64    87.54 
+ Average      NaN       0.0      91.64    87.54 
+2026-11-27 02:56:07,880 [INFO] ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 02:56:08,033 [INFO] -----------------------------------------------
+2026-11-27 02:56:08,033 [INFO] Successfully loaded model from epoch 6 from ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 02:56:08,033 [INFO] -----------------------------------------------
+2026-11-27 02:57:43,479 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      92.19    91.11 
+ Average      NaN       0.0      92.19    91.11 
+2026-11-27 02:57:43,479 [INFO] ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 02:57:43,622 [INFO] -----------------------------------------------
+2026-11-27 02:57:43,623 [INFO] Successfully loaded model from epoch 7 from ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 02:57:43,623 [INFO] -----------------------------------------------
+2026-11-27 02:59:19,815 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.48    91.07 
+ Average      NaN       0.0      93.48    91.07 
+2026-11-27 02:59:19,815 [INFO] ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 02:59:19,977 [INFO] -----------------------------------------------
+2026-11-27 02:59:19,977 [INFO] Successfully loaded model from epoch 8 from ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 02:59:19,978 [INFO] -----------------------------------------------
+2026-11-27 03:00:55,489 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.54    93.61 
+ Average      NaN       0.0      93.54    93.61 
+2026-11-27 03:00:55,490 [INFO] ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 03:00:55,629 [INFO] -----------------------------------------------
+2026-11-27 03:00:55,630 [INFO] Successfully loaded model from epoch 9 from ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 03:00:55,630 [INFO] -----------------------------------------------
+2026-11-27 03:02:30,375 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.54    94.05 
+ Average      NaN       0.0      94.54    94.05 
+2026-11-27 03:02:30,376 [INFO] ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 03:02:30,536 [INFO] -----------------------------------------------
+2026-11-27 03:02:30,536 [INFO] Successfully loaded model from epoch 10 from ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 03:02:30,536 [INFO] -----------------------------------------------
+2026-11-27 03:04:05,375 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.41    94.93 
+ Average      NaN       0.0      95.41    94.93 
+2026-11-27 03:04:05,375 [INFO] ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 03:04:05,527 [INFO] -----------------------------------------------
+2026-11-27 03:04:05,527 [INFO] Successfully loaded model from epoch 11 from ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 03:04:05,527 [INFO] -----------------------------------------------
+2026-11-27 03:05:40,828 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.8     94.33 
+ Average      NaN       0.0      94.8     94.33 
+2026-11-27 03:05:40,828 [INFO] ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 03:05:40,976 [INFO] -----------------------------------------------
+2026-11-27 03:05:40,977 [INFO] Successfully loaded model from epoch 12 from ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 03:05:40,977 [INFO] -----------------------------------------------
+2026-11-27 03:07:16,593 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.85    92.92 
+ Average      NaN       0.0      93.85    92.92 
+2026-11-27 03:07:16,593 [INFO] ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 03:07:16,742 [INFO] -----------------------------------------------
+2026-11-27 03:07:16,743 [INFO] Successfully loaded model from epoch 13 from ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 03:07:16,743 [INFO] -----------------------------------------------
+2026-11-27 03:08:54,699 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.9     93.67 
+ Average      NaN       0.0      94.9     93.67 
+2026-11-27 03:08:54,700 [INFO] ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 03:08:54,841 [INFO] -----------------------------------------------
+2026-11-27 03:08:54,842 [INFO] Successfully loaded model from epoch 14 from ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 03:08:54,842 [INFO] -----------------------------------------------
+2026-11-27 03:10:30,028 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.93    93.02 
+ Average      NaN       0.0      93.93    93.02 
+2026-11-27 03:10:30,029 [INFO] ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 03:10:30,186 [INFO] -----------------------------------------------
+2026-11-27 03:10:30,186 [INFO] Successfully loaded model from epoch 15 from ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 03:10:30,186 [INFO] -----------------------------------------------
+2026-11-27 03:12:05,340 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.19    92.13 
+ Average      NaN       0.0      93.19    92.13 
+2026-11-27 03:12:05,341 [INFO] ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 03:12:05,497 [INFO] -----------------------------------------------
+2026-11-27 03:12:05,497 [INFO] Successfully loaded model from epoch 16 from ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 03:12:05,497 [INFO] -----------------------------------------------
+2026-11-27 03:13:40,240 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      92.89    91.69 
+ Average      NaN       0.0      92.89    91.69 
+2026-11-27 03:13:40,241 [INFO] ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 03:13:40,394 [INFO] -----------------------------------------------
+2026-11-27 03:13:40,395 [INFO] Successfully loaded model from epoch 17 from ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 03:13:40,395 [INFO] -----------------------------------------------
+2026-11-27 03:15:14,939 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      92.23    91.44 
+ Average      NaN       0.0      92.23    91.44 
+2026-11-27 03:15:14,940 [INFO] ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 03:15:15,086 [INFO] -----------------------------------------------
+2026-11-27 03:15:15,087 [INFO] Successfully loaded model from epoch 18 from ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 03:15:15,087 [INFO] -----------------------------------------------
+2026-11-27 03:16:49,727 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      91.06    90.44 
+ Average      NaN       0.0      91.06    90.44 
+2026-11-27 03:16:49,727 [INFO] ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 03:16:49,868 [INFO] -----------------------------------------------
+2026-11-27 03:16:49,868 [INFO] Successfully loaded model from epoch 19 from ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 03:16:49,868 [INFO] -----------------------------------------------
+2026-11-27 03:18:24,813 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      91.88    91.52 
+ Average      NaN       0.0      91.88    91.52 
+2026-11-27 03:18:24,813 [INFO] ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 03:18:24,948 [INFO] -----------------------------------------------
+2026-11-27 03:18:24,948 [INFO] Successfully loaded model from epoch 20 from ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 03:18:24,949 [INFO] -----------------------------------------------
+2026-11-27 03:19:59,806 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      91.43    91.75 
+ Average      NaN       0.0      91.43    91.75 

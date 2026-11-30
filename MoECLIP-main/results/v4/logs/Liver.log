@@ -1,0 +1,46 @@
+2026-11-27 22:52:07,226 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'Liver', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v4'}
+2026-11-27 22:52:07,227 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 22:52:21,919 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 22:52:23,152 [INFO] -----------------------------------------------
+2026-11-27 22:52:23,153 [INFO] dataset: Liver
+2026-11-27 22:52:23,153 [INFO] -----------------------------------------------
+2026-11-27 22:52:23,154 [INFO] ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 22:52:23,479 [INFO] -----------------------------------------------
+2026-11-27 22:52:23,480 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 22:52:23,480 [INFO] -----------------------------------------------
+2026-11-27 23:01:11,276 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.66    8.91      61.73    55.42 
+ Average      97.66    8.91      61.73    55.42 
+2026-11-27 23:01:11,277 [INFO] ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 23:01:11,582 [INFO] -----------------------------------------------
+2026-11-27 23:01:11,583 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 23:01:11,583 [INFO] -----------------------------------------------
+2026-11-27 23:10:17,907 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.65    8.88      61.58    55.32 
+ Average      97.65    8.88      61.58    55.32 
+2026-11-27 23:10:17,908 [INFO] ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 23:10:18,194 [INFO] -----------------------------------------------
+2026-11-27 23:10:18,196 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 23:10:18,196 [INFO] -----------------------------------------------
+2026-11-27 23:19:22,768 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.64    8.84      61.64    55.35 
+ Average      97.64    8.84      61.64    55.35 
+2026-11-27 23:19:22,768 [INFO] ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-27 23:19:22,975 [INFO] -----------------------------------------------
+2026-11-27 23:19:22,975 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-27 23:19:22,976 [INFO] -----------------------------------------------
+2026-11-27 23:28:25,055 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.66    8.91      61.71    55.4  
+ Average      97.66    8.91      61.71    55.4  
+2026-11-27 23:28:25,055 [INFO] ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-27 23:28:25,263 [INFO] -----------------------------------------------
+2026-11-27 23:28:25,263 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-27 23:28:25,264 [INFO] -----------------------------------------------
+2026-11-27 23:37:18,423 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.67    8.94      61.74    55.42 
+ Average      97.67    8.94      61.74    55.42 

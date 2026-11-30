@@ -1,0 +1,142 @@
+[
+  {
+    "epoch": 1,
+    "pixel_AUROC": 96.21,
+    "pixel_AP": 7.51,
+    "image_AUROC": 70.68,
+    "image_AP": 59.91
+  },
+  {
+    "epoch": 2,
+    "pixel_AUROC": 96.18,
+    "pixel_AP": 8.1,
+    "image_AUROC": 69.91,
+    "image_AP": 58.43
+  },
+  {
+    "epoch": 3,
+    "pixel_AUROC": 96.35,
+    "pixel_AP": 7.48,
+    "image_AUROC": 67.67,
+    "image_AP": 55.91
+  },
+  {
+    "epoch": 4,
+    "pixel_AUROC": 96.42,
+    "pixel_AP": 6.73,
+    "image_AUROC": 64.52,
+    "image_AP": 53.31
+  },
+  {
+    "epoch": 5,
+    "pixel_AUROC": 96.84,
+    "pixel_AP": 7.72,
+    "image_AUROC": 65.99,
+    "image_AP": 56.2
+  },
+  {
+    "epoch": 6,
+    "pixel_AUROC": 96.77,
+    "pixel_AP": 7.71,
+    "image_AUROC": 65.61,
+    "image_AP": 55.46
+  },
+  {
+    "epoch": 7,
+    "pixel_AUROC": 96.84,
+    "pixel_AP": 7.02,
+    "image_AUROC": 61.36,
+    "image_AP": 52.64
+  },
+  {
+    "epoch": 8,
+    "pixel_AUROC": 96.99,
+    "pixel_AP": 7.19,
+    "image_AUROC": 60.02,
+    "image_AP": 52.04
+  },
+  {
+    "epoch": 9,
+    "pixel_AUROC": 96.92,
+    "pixel_AP": 7.0,
+    "image_AUROC": 59.47,
+    "image_AP": 52.63
+  },
+  {
+    "epoch": 10,
+    "pixel_AUROC": 97.01,
+    "pixel_AP": 7.08,
+    "image_AUROC": 59.56,
+    "image_AP": 52.28
+  },
+  {
+    "epoch": 11,
+    "pixel_AUROC": 97.07,
+    "pixel_AP": 7.44,
+    "image_AUROC": 60.78,
+    "image_AP": 52.53
+  },
+  {
+    "epoch": 12,
+    "pixel_AUROC": 97.07,
+    "pixel_AP": 7.43,
+    "image_AUROC": 62.61,
+    "image_AP": 53.88
+  },
+  {
+    "epoch": 13,
+    "pixel_AUROC": 97.39,
+    "pixel_AP": 8.77,
+    "image_AUROC": 63.7,
+    "image_AP": 55.79
+  },
+  {
+    "epoch": 14,
+    "pixel_AUROC": 97.35,
+    "pixel_AP": 8.53,
+    "image_AUROC": 64.15,
+    "image_AP": 55.5
+  },
+  {
+    "epoch": 15,
+    "pixel_AUROC": 97.2,
+    "pixel_AP": 7.62,
+    "image_AUROC": 62.5,
+    "image_AP": 54.18
+  },
+  {
+    "epoch": 16,
+    "pixel_AUROC": 97.2,
+    "pixel_AP": 7.82,
+    "image_AUROC": 62.27,
+    "image_AP": 53.74
+  },
+  {
+    "epoch": 17,
+    "pixel_AUROC": 97.19,
+    "pixel_AP": 7.75,
+    "image_AUROC": 64.36,
+    "image_AP": 55.38
+  },
+  {
+    "epoch": 18,
+    "pixel_AUROC": 97.29,
+    "pixel_AP": 7.86,
+    "image_AUROC": 63.09,
+    "image_AP": 54.37
+  },
+  {
+    "epoch": 19,
+    "pixel_AUROC": 97.49,
+    "pixel_AP": 8.67,
+    "image_AUROC": 64.56,
+    "image_AP": 55.32
+  },
+  {
+    "epoch": 20,
+    "pixel_AUROC": 97.36,
+    "pixel_AP": 8.15,
+    "image_AUROC": 64.59,
+    "image_AP": 55.02
+  }
+]

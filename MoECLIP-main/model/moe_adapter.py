@@ -298,6 +298,7 @@ class MoECLIP(nn.Module):
         moe_layers: Optional[List[int]] = None,
         text_moe_layers: Optional[List[int]] = None,
         use_state_pools: bool = True,
+        use_text_layer_gates: bool = False,
         relu: bool = True,
         **kwargs,
     ):
@@ -310,6 +311,7 @@ class MoECLIP(nn.Module):
         self.moe_layers = moe_layers if moe_layers is not None else [5, 11, 17, 23]
         self.text_moe_layers = text_moe_layers if text_moe_layers is not None else [8, 11]
         self.use_state_pools = use_state_pools
+        self.use_text_layer_gates = use_text_layer_gates
         
         self.use_paa = use_paa
         
@@ -401,6 +403,10 @@ class MoECLIP(nn.Module):
                 "proj": SimpleProj(text_d_model, 768, relu=True),
                 "moe_adapters_normal": text_moe_adapters_normal,
                 "moe_adapters_abnormal": text_moe_adapters_abnormal,
+                "residual_gates": nn.ParameterDict({
+                    f"layer_{idx}": nn.Parameter(torch.zeros(()))
+                    for idx in range(len(self.text_moe_layers))
+                }),
                 # 视觉引导文本路由：把全局视觉上下文（det_token，768 维）投影到文本维度，
                 # 作为文本 MoE Router 的路由偏置，实现“看到什么图决定文本怎么路由”。
                 "visual_router_proj": nn.Linear(768, text_d_model),
@@ -599,7 +605,12 @@ class MoECLIP(nn.Module):
                     moe_output * x.norm(dim=-1, keepdim=True)
                     / (moe_output.norm(dim=-1, keepdim=True) + 1e-6)
                 )
-                adapted_x = self.t_w * moe_output_normalized + (1 - self.t_w) * x
+                if self.use_text_layer_gates:
+                    gate_logit = self.text_adapter["residual_gates"][f"layer_{moe_idx}"]
+                    layer_weight = 2 * self.t_w * torch.sigmoid(gate_logit)
+                else:
+                    layer_weight = self.t_w
+                adapted_x = layer_weight * moe_output_normalized + (1 - layer_weight) * x
                 x = torch.where(valid_token_mask.unsqueeze(-1), adapted_x, x)
                 total_load_balance_loss += moe_lb_loss
 

@@ -56,6 +56,51 @@ def save_checkpoint(model: nn.Module, optimizer: torch.optim.Optimizer, epoch: i
     
     print(f"Successfully saved checkpoint for epoch {epoch + 1} to {last_ckp_path}")
 
+
+def load_v1_warmstart(model: nn.Module, checkpoint_path: str, device, logger: logging.Logger):
+    checkpoint = torch.load(checkpoint_path, map_location=device)
+    source_text = checkpoint["text_adapter"]
+    if any(key.startswith("moe_adapters.") for key in source_text):
+        source_prefix = "moe_adapters"
+    elif any(key.startswith("moe_adapters_normal.") for key in source_text):
+        source_prefix = "moe_adapters_normal"
+    else:
+        raise KeyError("No shared text MoE pool found in the v1 checkpoint")
+
+    mapped_text = {}
+    optional_adapter_keys = ("visual_router_proj.", "residual_gates.")
+    for target_key, target_value in model.text_adapter.state_dict().items():
+        if target_key.startswith(optional_adapter_keys):
+            continue
+        if target_key.startswith("moe_adapters_normal."):
+            source_key = target_key.replace("moe_adapters_normal.", source_prefix + ".", 1)
+        elif target_key.startswith("moe_adapters_abnormal."):
+            source_key = target_key.replace("moe_adapters_abnormal.", source_prefix + ".", 1)
+        else:
+            source_key = target_key
+        if source_key not in source_text:
+            raise KeyError(f"Missing v1 weight required by v4: {source_key}")
+        if source_text[source_key].shape != target_value.shape:
+            raise ValueError(
+                f"Shape mismatch for {source_key}: {source_text[source_key].shape} "
+                f"vs {target_value.shape}"
+            )
+        mapped_text[target_key] = source_text[source_key]
+
+    incompatible = model.text_adapter.load_state_dict(mapped_text, strict=False)
+    allowed_missing = {
+        key for key in incompatible.missing_keys if key.startswith(optional_adapter_keys)
+    }
+    if set(incompatible.missing_keys) != allowed_missing or incompatible.unexpected_keys:
+        raise RuntimeError(f"Unexpected v4 warm-start loading result: {incompatible}")
+    model.image_adapter.load_state_dict(checkpoint["image_adapter"], strict=True)
+    logger.info(
+        "Loaded v1 warm start from %s; copied %s to both text state pools",
+        checkpoint_path,
+        source_prefix,
+    )
+
+
 def train_adapter(
     adapted_model: nn.Module,
     train_loader: DataLoader,
@@ -73,21 +118,49 @@ def train_adapter(
     text_balance_loss_lambda: float,
     text_etf_loss_lambda: float,
     use_visual_router: bool = True,
+    train_abnormal_only: bool = False,
+    text_anchor_loss_lambda: float = 0.0,
+    grad_clip_norm: float = 0.0,
 ):
 
     for epoch in range(start_epoch, end_epoch):
         adapted_model.train()
         adapted_model.clipmodel.eval()
+        if train_abnormal_only:
+            adapted_model.image_adapter.eval()
+            adapted_model.text_adapter["proj"].eval()
+            adapted_model.text_adapter["moe_adapters_normal"].eval()
+            adapted_model.text_adapter["visual_router_proj"].eval()
+            adapted_model.text_adapter["moe_adapters_abnormal"].train()
 
         logger.info(f"training epoch {epoch+1}:")
 
         loss_list = []
+        anchor_loss_list = []
         pbar = tqdm(train_loader, desc=f"Epoch {epoch+1}/{end_epoch}")
         for step, input_data in enumerate(pbar):
             image = input_data["image"].to(device)
             mask = input_data["mask"].to(device)
             label = input_data["label"].to(device)
             class_names = input_data["class_name"]
+
+            reference_text_feature_dict = {}
+            if text_anchor_loss_lambda > 0:
+                normal_pool = adapted_model.text_adapter["moe_adapters_normal"]
+                normal_pool_was_training = normal_pool.training
+                use_state_pools = adapted_model.use_state_pools
+                normal_pool.eval()
+                adapted_model.use_state_pools = False
+                try:
+                    with torch.no_grad():
+                        for class_name in sorted(set(class_names)):
+                            reference_text_feature_dict[class_name] = \
+                                get_adapted_single_class_text_embedding(
+                                    adapted_model, dataset_name, class_name, device
+                                )
+                finally:
+                    adapted_model.use_state_pools = use_state_pools
+                    normal_pool.train(normal_pool_was_training)
 
             # 先视觉前向：拿到 patch/det 特征，det_feature 同时作为全局视觉上下文
             patch_features, det_feature, aux_loss, special_loss = adapted_model(image)
@@ -126,6 +199,20 @@ def train_adapter(
             text_balance_loss = torch.stack(text_balance_losses).mean()
             text_etf_loss = torch.stack(text_etf_losses).mean()
 
+            if text_anchor_loss_lambda > 0:
+                reference_text_feature = torch.stack(
+                    [reference_text_feature_dict[name] for name in class_names], dim=0
+                )
+                text_anchor_loss = (
+                    1 - F.cosine_similarity(
+                        epoch_text_feature[:, :, 1],
+                        reference_text_feature[:, :, 1],
+                        dim=-1,
+                    )
+                ).mean()
+            else:
+                text_anchor_loss = epoch_text_feature.new_zeros(())
+
             loss = 0.0
             det_feature = det_feature.unsqueeze(1)  # (B,1,D)
             cls_preds = torch.matmul(det_feature, epoch_text_feature)[:, 0]
@@ -141,9 +228,15 @@ def train_adapter(
             loss += special_loss * etf_loss_lambda
             loss += text_balance_loss * text_balance_loss_lambda
             loss += text_etf_loss * text_etf_loss_lambda
+            loss += text_anchor_loss * text_anchor_loss_lambda
             # backward
             optimizer.zero_grad()
             loss.backward()
+            if grad_clip_norm > 0:
+                torch.nn.utils.clip_grad_norm_(
+                    [p for group in optimizer.param_groups for p in group["params"] if p.grad is not None],
+                    grad_clip_norm,
+                )
             optimizer.step()
             
             if scheduler:
@@ -151,10 +244,27 @@ def train_adapter(
             
             loss_item = loss.item()
             loss_list.append(loss_item)
-            pbar.set_postfix({"loss": loss_item})
+            anchor_loss_list.append(text_anchor_loss.item())
+            pbar.set_postfix({"loss": loss_item, "anchor": text_anchor_loss.item()})
 
         avg_epoch_loss = np.mean(loss_list)
         logger.info(f"Average loss for epoch {epoch+1}: {avg_epoch_loss}")
+        if text_anchor_loss_lambda > 0:
+            logger.info(
+                f"Average abnormal text anchor loss for epoch {epoch+1}: {np.mean(anchor_loss_list)}"
+            )
+        if adapted_model.use_text_layer_gates:
+            layer_weights = [
+                2 * adapted_model.t_w * torch.sigmoid(
+                    adapted_model.text_adapter["residual_gates"][f"layer_{idx}"]
+                ).item()
+                for idx in range(len(adapted_model.text_moe_layers))
+            ]
+            logger.info(
+                "Text MoE residual weights after epoch %d: %s",
+                epoch + 1,
+                [round(weight, 6) for weight in layer_weights],
+            )
         
         save_checkpoint(
             model=adapted_model, 
@@ -205,6 +315,11 @@ def main():
         help="Disable state-aware dual expert pools (v3); fall back to shared single text pool (v1)",
     )
     parser.add_argument(
+        "--use_text_layer_gates",
+        action="store_true",
+        help="v5: learn a bounded residual weight independently for each text MoE layer",
+    )
+    parser.add_argument(
         "--moe_layers",
         type=str,
         default="5,11,17,23",
@@ -228,6 +343,29 @@ def main():
     parser.add_argument("--image_batch_size", type=int, default=2)
     parser.add_argument("--epoch", type=int, default=20, help="epochs for stage2")
     parser.add_argument("--lr", type=float, default=0.00005, help="learning rate")
+    parser.add_argument(
+        "--init_from_v1",
+        type=str,
+        default="",
+        help="v4: initialize both text state pools and all other adapters from this v1 checkpoint",
+    )
+    parser.add_argument(
+        "--train_abnormal_only",
+        action="store_true",
+        help="v4: freeze vision, text projection and normal pool; train only the abnormal text pool",
+    )
+    parser.add_argument(
+        "--text_anchor_loss_lambda",
+        type=float,
+        default=0.0,
+        help="v4: weight of the cosine anchor between current and v1 abnormal text embeddings",
+    )
+    parser.add_argument(
+        "--grad_clip_norm",
+        type=float,
+        default=0.0,
+        help="Gradient clipping norm; 0 disables clipping",
+    )
     # exp
     parser.add_argument("--seed", type=int, default=111)
     parser.add_argument("--save_path", type=str, default="ckpt/baseline")
@@ -249,6 +387,16 @@ def main():
         help="Projector sharing strategy when using spatial aggregation",
     )
     args = parser.parse_args()
+    if args.train_abnormal_only and not args.init_from_v1:
+        parser.error("--train_abnormal_only requires --init_from_v1")
+    if args.text_anchor_loss_lambda < 0 or args.grad_clip_norm < 0:
+        parser.error("Loss weights and gradient clipping norm must be non-negative")
+    if args.text_anchor_loss_lambda > 0 and not args.init_from_v1:
+        parser.error("--text_anchor_loss_lambda requires --init_from_v1")
+    if args.train_abnormal_only and args.use_visual_router:
+        parser.error("v4 abnormal-only training does not support --use_visual_router")
+    if args.train_abnormal_only and not args.use_state_pools:
+        parser.error("v4 abnormal-only training requires state pools; do not use --no_state_pools")
     # ========================================================
 
     setup_seed(args.seed)
@@ -315,22 +463,34 @@ def main():
         moe_layers=moe_layers,
         text_moe_layers=text_moe_layers,
         use_state_pools=args.use_state_pools,
+        use_text_layer_gates=args.use_text_layer_gates,
         relu=args.relu,
     ).to(device)
     model.eval()
+    if args.init_from_v1:
+        load_v1_warmstart(model, args.init_from_v1, device, logger)
     
     for param in model.parameters():
         param.requires_grad = False
     params_to_train = []
     
     for name, param in model.text_adapter.named_parameters():
-        param.requires_grad = not (args.no_use_fofs and "lora_A" in name)
+        is_trainable_pool = (
+            name.startswith("moe_adapters_abnormal.") if args.train_abnormal_only else True
+        )
+        param.requires_grad = is_trainable_pool and not (
+            args.no_use_fofs and "lora_A" in name
+        )
     params_to_train.append(
         {"params": [param for param in model.text_adapter.parameters() if param.requires_grad]}
     )
 
     image_params = []
-    if args.no_use_fofs:
+    if args.train_abnormal_only:
+        for param in model.image_adapter.parameters():
+            param.requires_grad = False
+        logger.info("v4: only abnormal text MoE parameters are trainable")
+    elif args.no_use_fofs:
         for name, param in model.image_adapter.named_parameters():
             if "lora_A" in name:
                 param.requires_grad = False 
@@ -415,6 +575,9 @@ def main():
         text_balance_loss_lambda=args.text_balance_loss_lambda,
         text_etf_loss_lambda=args.text_etf_loss_lambda,
         use_visual_router=args.use_visual_router,
+        train_abnormal_only=args.train_abnormal_only,
+        text_anchor_loss_lambda=args.text_anchor_loss_lambda,
+        grad_clip_norm=args.grad_clip_norm,
     )
 
 

@@ -1,0 +1,166 @@
+2026-11-27 03:58:29,304 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'Colon_clinicDB', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v3'}
+2026-11-27 03:58:29,304 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 03:58:38,350 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 03:58:38,961 [INFO] -----------------------------------------------
+2026-11-27 03:58:38,961 [INFO] dataset: Colon_clinicDB
+2026-11-27 03:58:38,962 [INFO] -----------------------------------------------
+2026-11-27 03:58:38,962 [INFO] ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 03:58:39,046 [INFO] -----------------------------------------------
+2026-11-27 03:58:39,046 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 03:58:39,047 [INFO] -----------------------------------------------
+2026-11-27 04:02:37,497 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    87.28    46.71      0.0      0.0  
+       Average    87.28    46.71      0.0      0.0  
+2026-11-27 04:02:37,497 [INFO] ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 04:02:37,689 [INFO] -----------------------------------------------
+2026-11-27 04:02:37,689 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 04:02:37,690 [INFO] -----------------------------------------------
+2026-11-27 04:06:38,965 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    88.67    50.8       0.0      0.0  
+       Average    88.67    50.8       0.0      0.0  
+2026-11-27 04:06:38,965 [INFO] ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 04:06:39,196 [INFO] -----------------------------------------------
+2026-11-27 04:06:39,196 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 04:06:39,196 [INFO] -----------------------------------------------
+2026-11-27 04:10:41,402 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.18    51.14      0.0      0.0  
+       Average    89.18    51.14      0.0      0.0  
+2026-11-27 04:10:41,402 [INFO] ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 04:10:41,636 [INFO] -----------------------------------------------
+2026-11-27 04:10:41,636 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 04:10:41,636 [INFO] -----------------------------------------------
+2026-11-27 04:14:45,448 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.86    51.06      0.0      0.0  
+       Average    89.86    51.06      0.0      0.0  
+2026-11-27 04:14:45,448 [INFO] ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 04:14:45,685 [INFO] -----------------------------------------------
+2026-11-27 04:14:45,685 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 04:14:45,685 [INFO] -----------------------------------------------
+2026-11-27 04:18:51,605 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    90.02    51.44      0.0      0.0  
+       Average    90.02    51.44      0.0      0.0  
+2026-11-27 04:18:51,605 [INFO] ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 04:18:51,825 [INFO] -----------------------------------------------
+2026-11-27 04:18:51,826 [INFO] Successfully loaded model from epoch 6 from ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 04:18:51,829 [INFO] -----------------------------------------------
+2026-11-27 04:23:10,867 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.13    48.74      0.0      0.0  
+       Average    89.13    48.74      0.0      0.0  
+2026-11-27 04:23:10,867 [INFO] ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 04:23:11,113 [INFO] -----------------------------------------------
+2026-11-27 04:23:11,114 [INFO] Successfully loaded model from epoch 7 from ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 04:23:11,114 [INFO] -----------------------------------------------
+2026-11-27 04:27:20,247 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.05    48.87      0.0      0.0  
+       Average    89.05    48.87      0.0      0.0  
+2026-11-27 04:27:20,247 [INFO] ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 04:27:20,463 [INFO] -----------------------------------------------
+2026-11-27 04:27:20,463 [INFO] Successfully loaded model from epoch 8 from ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 04:27:20,463 [INFO] -----------------------------------------------
+2026-11-27 04:31:22,699 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.17    51.26      0.0      0.0  
+       Average    89.17    51.26      0.0      0.0  
+2026-11-27 04:31:22,700 [INFO] ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 04:31:22,934 [INFO] -----------------------------------------------
+2026-11-27 04:31:22,935 [INFO] Successfully loaded model from epoch 9 from ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 04:31:22,935 [INFO] -----------------------------------------------
+2026-11-27 04:35:26,606 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.04    51.11      0.0      0.0  
+       Average    89.04    51.11      0.0      0.0  
+2026-11-27 04:35:26,606 [INFO] ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 04:35:26,840 [INFO] -----------------------------------------------
+2026-11-27 04:35:26,928 [INFO] Successfully loaded model from epoch 10 from ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 04:35:26,929 [INFO] -----------------------------------------------
+2026-11-27 04:39:34,061 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.13    51.55      0.0      0.0  
+       Average    89.13    51.55      0.0      0.0  
+2026-11-27 04:39:34,061 [INFO] ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 04:39:34,274 [INFO] -----------------------------------------------
+2026-11-27 04:39:34,274 [INFO] Successfully loaded model from epoch 11 from ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 04:39:34,275 [INFO] -----------------------------------------------
+2026-11-27 04:43:47,136 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.63    53.82      0.0      0.0  
+       Average    89.63    53.82      0.0      0.0  
+2026-11-27 04:43:47,137 [INFO] ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 04:43:47,360 [INFO] -----------------------------------------------
+2026-11-27 04:43:47,360 [INFO] Successfully loaded model from epoch 12 from ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 04:43:47,360 [INFO] -----------------------------------------------
+2026-11-27 04:47:55,022 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.68    54.87      0.0      0.0  
+       Average    89.68    54.87      0.0      0.0  
+2026-11-27 04:47:55,023 [INFO] ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 04:47:55,252 [INFO] -----------------------------------------------
+2026-11-27 04:47:55,252 [INFO] Successfully loaded model from epoch 13 from ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 04:47:55,252 [INFO] -----------------------------------------------
+2026-11-27 04:51:58,935 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.54    54.29      0.0      0.0  
+       Average    89.54    54.29      0.0      0.0  
+2026-11-27 04:51:58,936 [INFO] ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 04:51:59,174 [INFO] -----------------------------------------------
+2026-11-27 04:51:59,174 [INFO] Successfully loaded model from epoch 14 from ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 04:51:59,176 [INFO] -----------------------------------------------
+2026-11-27 04:56:06,548 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.77    54.92      0.0      0.0  
+       Average    89.77    54.92      0.0      0.0  
+2026-11-27 04:56:06,548 [INFO] ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 04:56:06,775 [INFO] -----------------------------------------------
+2026-11-27 04:56:06,776 [INFO] Successfully loaded model from epoch 15 from ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 04:56:06,777 [INFO] -----------------------------------------------
+2026-11-27 05:00:11,147 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.66    54.49      0.0      0.0  
+       Average    89.66    54.49      0.0      0.0  
+2026-11-27 05:00:11,147 [INFO] ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 05:00:11,364 [INFO] -----------------------------------------------
+2026-11-27 05:00:11,364 [INFO] Successfully loaded model from epoch 16 from ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 05:00:11,364 [INFO] -----------------------------------------------
+2026-11-27 05:04:17,047 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.77    54.52      0.0      0.0  
+       Average    89.77    54.52      0.0      0.0  
+2026-11-27 05:04:17,048 [INFO] ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 05:04:17,254 [INFO] -----------------------------------------------
+2026-11-27 05:04:17,255 [INFO] Successfully loaded model from epoch 17 from ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 05:04:17,255 [INFO] -----------------------------------------------
+2026-11-27 05:08:21,557 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.33    52.87      0.0      0.0  
+       Average    89.33    52.87      0.0      0.0  
+2026-11-27 05:08:21,558 [INFO] ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 05:08:21,797 [INFO] -----------------------------------------------
+2026-11-27 05:08:21,798 [INFO] Successfully loaded model from epoch 18 from ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 05:08:21,798 [INFO] -----------------------------------------------
+2026-11-27 05:12:24,523 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.38    54.0       0.0      0.0  
+       Average    89.38    54.0       0.0      0.0  
+2026-11-27 05:12:24,524 [INFO] ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 05:12:24,759 [INFO] -----------------------------------------------
+2026-11-27 05:12:24,759 [INFO] Successfully loaded model from epoch 19 from ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 05:12:24,760 [INFO] -----------------------------------------------
+2026-11-27 05:16:28,927 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.34    53.57      0.0      0.0  
+       Average    89.34    53.57      0.0      0.0  
+2026-11-27 05:16:28,927 [INFO] ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 05:16:29,161 [INFO] -----------------------------------------------
+2026-11-27 05:16:29,162 [INFO] Successfully loaded model from epoch 20 from ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 05:16:29,162 [INFO] -----------------------------------------------
+2026-11-27 05:20:34,086 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.48    54.38      0.0      0.0  
+       Average    89.48    54.38      0.0      0.0  

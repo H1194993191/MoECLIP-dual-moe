@@ -210,6 +210,11 @@ def main():
         dest="use_state_pools",
         help="Disable state-aware dual expert pools (v3); fall back to shared single text pool (v1)",
     )
+    parser.add_argument(
+        "--use_text_layer_gates",
+        action="store_true",
+        help="v5: enable learned bounded residual weights for text MoE layers",
+    )
     # testing
     parser.add_argument("--dataset", type=str, default="MVTec")
     parser.add_argument("--shot", type=int, default=4)
@@ -283,6 +288,7 @@ def main():
         moe_layers=moe_layers,
         text_moe_layers=text_moe_layers,
         use_state_pools=args.use_state_pools,
+        use_text_layer_gates=args.use_text_layer_gates,
         use_fofs=args.no_use_fofs,
         relu=args.relu,
     ).to(device)
@@ -316,7 +322,9 @@ def main():
         logger.info("-----------------------------------------------")
         
         # load dataset
-        kwargs = {"num_workers": 4, "pin_memory": True} if use_cuda else {}
+        # Windows 下多进程 DataLoader 的 worker 回收会触发 PermissionError(WinError 5)，
+        # 测试阶段改为单进程加载(num_workers=0)，避免崩溃（速度影响可忽略）。
+        kwargs = {"num_workers": 0, "pin_memory": True} if use_cuda else {}
         image_datasets = get_dataset(
             args.dataset,
             args.img_size,

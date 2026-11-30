@@ -1,0 +1,56 @@
+2026-11-27 20:20:58,586 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v4'}
+2026-11-27 20:20:58,586 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 20:21:07,963 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 20:21:08,652 [INFO] -----------------------------------------------
+2026-11-27 20:21:08,653 [INFO] dataset: BTAD
+2026-11-27 20:21:08,653 [INFO] -----------------------------------------------
+2026-11-27 20:21:08,653 [INFO] ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 20:21:08,703 [INFO] -----------------------------------------------
+2026-11-27 20:21:08,704 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 20:21:08,704 [INFO] -----------------------------------------------
+2026-11-27 20:27:04,001 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+      01        96.33      51.64      96.79      98.86
+      02        95.67      60.15      78.92      96.61
+      03         98.6      27.94      98.77      93.39
+ Average    96.866667  46.576667  91.493333  96.286667
+2026-11-27 20:27:04,002 [INFO] ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 20:27:04,130 [INFO] -----------------------------------------------
+2026-11-27 20:27:04,130 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 20:27:04,131 [INFO] -----------------------------------------------
+2026-11-27 20:32:39,844 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+      01        96.35   51.76        96.5      98.77
+      02        95.64   60.17       78.68      96.57
+      03         98.6   27.81       98.73      93.24
+ Average    96.863333   46.58   91.303333  96.193333
+2026-11-27 20:32:39,845 [INFO] ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 20:32:39,955 [INFO] -----------------------------------------------
+2026-11-27 20:32:39,955 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 20:32:39,956 [INFO] -----------------------------------------------
+2026-11-27 20:38:00,042 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+      01        96.36       51.8       96.4      98.74
+      02        95.65      60.22       78.7      96.56
+      03        98.58      27.46      98.63      92.98
+ Average    96.863333  46.493333  91.243333  96.093333
+2026-11-27 20:38:00,042 [INFO] ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-27 20:38:00,144 [INFO] -----------------------------------------------
+2026-11-27 20:38:00,144 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-27 20:38:00,144 [INFO] -----------------------------------------------
+2026-11-27 20:43:24,161 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+      01        96.35      51.84       96.5      98.77
+      02        95.66      60.31      78.65      96.56
+      03        98.59      27.55      98.62      92.93
+ Average    96.866667  46.566667  91.256667  96.086667
+2026-11-27 20:43:24,162 [INFO] ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-27 20:43:24,283 [INFO] -----------------------------------------------
+2026-11-27 20:43:24,284 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-27 20:43:24,284 [INFO] -----------------------------------------------
+2026-11-27 20:50:16,141 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC  image AP
+      01      96.34       51.75       96.7   98.81 
+      02      95.63       60.19       78.8   96.58 
+      03      98.61       27.69      98.57   92.73 
+ Average      96.86   46.543333  91.356667   96.04 

@@ -10,6 +10,8 @@ ckpt/
 
 # 保留结果归档中的原始测试日志（results/ 下不受 *.log 影响）
 !MoECLIP-main/results/
-!MoECLIP-main/results/v1/
-!MoECLIP-main/results/v1/logs/
-!MoECLIP-main/results/v1/logs/*.log
+!MoECLIP-main/results/**/logs/
+!MoECLIP-main/results/**/logs/*.log
+
+# 排除结果备份目录
+MoECLIP-main/results_backup_*/

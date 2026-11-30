@@ -1,0 +1,46 @@
+2026-11-27 23:37:32,217 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'Retina', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v4'}
+2026-11-27 23:37:32,218 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 23:37:41,483 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 23:37:42,114 [INFO] -----------------------------------------------
+2026-11-27 23:37:42,115 [INFO] dataset: Retina
+2026-11-27 23:37:42,115 [INFO] -----------------------------------------------
+2026-11-27 23:37:42,115 [INFO] ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 23:37:42,158 [INFO] -----------------------------------------------
+2026-11-27 23:37:42,159 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 23:37:42,159 [INFO] -----------------------------------------------
+2026-11-27 23:48:17,542 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.75    65.16     85.1     84.23 
+ Average      95.75    65.16     85.1     84.23 
+2026-11-27 23:48:17,543 [INFO] ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 23:48:17,789 [INFO] -----------------------------------------------
+2026-11-27 23:48:17,789 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 23:48:17,790 [INFO] -----------------------------------------------
+2026-11-27 23:58:40,052 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.75    65.12     85.07    84.24 
+ Average      95.75    65.12     85.07    84.24 
+2026-11-27 23:58:40,053 [INFO] ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 23:58:40,352 [INFO] -----------------------------------------------
+2026-11-27 23:58:40,353 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 23:58:40,353 [INFO] -----------------------------------------------
+2026-11-28 00:08:54,415 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.75    64.97     84.91    84.1  
+ Average      95.75    64.97     84.91    84.1  
+2026-11-28 00:08:54,416 [INFO] ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-28 00:08:54,592 [INFO] -----------------------------------------------
+2026-11-28 00:08:54,592 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-28 00:08:54,593 [INFO] -----------------------------------------------
+2026-11-28 00:19:11,618 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.76    65.07     84.98    84.18 
+ Average      95.76    65.07     84.98    84.18 
+2026-11-28 00:19:11,618 [INFO] ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-28 00:19:11,818 [INFO] -----------------------------------------------
+2026-11-28 00:19:11,819 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-28 00:19:11,819 [INFO] -----------------------------------------------
+2026-11-28 00:29:21,000 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.77    65.24     85.08    84.27 
+ Average      95.77    65.24     85.08    84.27 

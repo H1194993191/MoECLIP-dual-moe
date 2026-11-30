@@ -1,0 +1,166 @@
+2026-11-27 03:20:14,837 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'Endo', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v3'}
+2026-11-27 03:20:14,838 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 03:20:23,877 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 03:20:24,527 [INFO] -----------------------------------------------
+2026-11-27 03:20:24,528 [INFO] dataset: Endo
+2026-11-27 03:20:24,528 [INFO] -----------------------------------------------
+2026-11-27 03:20:24,528 [INFO] ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 03:20:24,614 [INFO] -----------------------------------------------
+2026-11-27 03:20:24,614 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-27 03:20:24,614 [INFO] -----------------------------------------------
+2026-11-27 03:22:17,776 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      86.31    49.65      0.0      0.0  
+ Average      86.31    49.65      0.0      0.0  
+2026-11-27 03:22:17,776 [INFO] ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 03:22:17,898 [INFO] -----------------------------------------------
+2026-11-27 03:22:17,898 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-27 03:22:17,898 [INFO] -----------------------------------------------
+2026-11-27 03:24:11,841 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      87.88    54.7       0.0      0.0  
+ Average      87.88    54.7       0.0      0.0  
+2026-11-27 03:24:11,842 [INFO] ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 03:24:11,994 [INFO] -----------------------------------------------
+2026-11-27 03:24:11,994 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-27 03:24:11,994 [INFO] -----------------------------------------------
+2026-11-27 03:26:05,764 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      87.03    53.65      0.0      0.0  
+ Average      87.03    53.65      0.0      0.0  
+2026-11-27 03:26:05,765 [INFO] ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 03:26:05,904 [INFO] -----------------------------------------------
+2026-11-27 03:26:05,904 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-27 03:26:05,905 [INFO] -----------------------------------------------
+2026-11-27 03:27:58,259 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      88.91    57.47      0.0      0.0  
+ Average      88.91    57.47      0.0      0.0  
+2026-11-27 03:27:58,260 [INFO] ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 03:27:58,413 [INFO] -----------------------------------------------
+2026-11-27 03:27:58,413 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-27 03:27:58,413 [INFO] -----------------------------------------------
+2026-11-27 03:29:50,932 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.71    59.49      0.0      0.0  
+ Average      89.71    59.49      0.0      0.0  
+2026-11-27 03:29:50,932 [INFO] ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 03:29:51,076 [INFO] -----------------------------------------------
+2026-11-27 03:29:51,076 [INFO] Successfully loaded model from epoch 6 from ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-27 03:29:51,077 [INFO] -----------------------------------------------
+2026-11-27 03:31:44,491 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.62    59.13      0.0      0.0  
+ Average      89.62    59.13      0.0      0.0  
+2026-11-27 03:31:44,491 [INFO] ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 03:31:44,639 [INFO] -----------------------------------------------
+2026-11-27 03:31:44,640 [INFO] Successfully loaded model from epoch 7 from ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-27 03:31:44,640 [INFO] -----------------------------------------------
+2026-11-27 03:33:38,141 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.52    58.3       0.0      0.0  
+ Average      89.52    58.3       0.0      0.0  
+2026-11-27 03:33:38,141 [INFO] ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 03:33:38,302 [INFO] -----------------------------------------------
+2026-11-27 03:33:38,302 [INFO] Successfully loaded model from epoch 8 from ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-27 03:33:38,303 [INFO] -----------------------------------------------
+2026-11-27 03:35:31,650 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.57    59.58      0.0      0.0  
+ Average      89.57    59.58      0.0      0.0  
+2026-11-27 03:35:31,650 [INFO] ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 03:35:31,794 [INFO] -----------------------------------------------
+2026-11-27 03:35:31,794 [INFO] Successfully loaded model from epoch 9 from ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-27 03:35:31,794 [INFO] -----------------------------------------------
+2026-11-27 03:37:24,834 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.3     58.62      0.0      0.0  
+ Average      89.3     58.62      0.0      0.0  
+2026-11-27 03:37:24,834 [INFO] ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 03:37:24,973 [INFO] -----------------------------------------------
+2026-11-27 03:37:24,973 [INFO] Successfully loaded model from epoch 10 from ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-27 03:37:24,973 [INFO] -----------------------------------------------
+2026-11-27 03:39:19,240 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.65    59.29      0.0      0.0  
+ Average      89.65    59.29      0.0      0.0  
+2026-11-27 03:39:19,240 [INFO] ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 03:39:19,394 [INFO] -----------------------------------------------
+2026-11-27 03:39:19,394 [INFO] Successfully loaded model from epoch 11 from ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-27 03:39:19,394 [INFO] -----------------------------------------------
+2026-11-27 03:41:14,809 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.67    62.05      0.0      0.0  
+ Average      90.67    62.05      0.0      0.0  
+2026-11-27 03:41:14,810 [INFO] ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 03:41:14,957 [INFO] -----------------------------------------------
+2026-11-27 03:41:14,958 [INFO] Successfully loaded model from epoch 12 from ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-27 03:41:14,958 [INFO] -----------------------------------------------
+2026-11-27 03:43:10,315 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.57    62.06      0.0      0.0  
+ Average      90.57    62.06      0.0      0.0  
+2026-11-27 03:43:10,315 [INFO] ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 03:43:10,458 [INFO] -----------------------------------------------
+2026-11-27 03:43:10,458 [INFO] Successfully loaded model from epoch 13 from ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-27 03:43:10,458 [INFO] -----------------------------------------------
+2026-11-27 03:45:03,593 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.17    61.2       0.0      0.0  
+ Average      90.17    61.2       0.0      0.0  
+2026-11-27 03:45:03,594 [INFO] ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 03:45:03,749 [INFO] -----------------------------------------------
+2026-11-27 03:45:03,749 [INFO] Successfully loaded model from epoch 14 from ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-27 03:45:03,750 [INFO] -----------------------------------------------
+2026-11-27 03:46:56,517 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.86    62.67      0.0      0.0  
+ Average      90.86    62.67      0.0      0.0  
+2026-11-27 03:46:56,517 [INFO] ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 03:46:56,657 [INFO] -----------------------------------------------
+2026-11-27 03:46:56,658 [INFO] Successfully loaded model from epoch 15 from ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-27 03:46:56,658 [INFO] -----------------------------------------------
+2026-11-27 03:48:48,748 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.59    62.51      0.0      0.0  
+ Average      90.59    62.51      0.0      0.0  
+2026-11-27 03:48:48,749 [INFO] ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 03:48:48,876 [INFO] -----------------------------------------------
+2026-11-27 03:48:48,877 [INFO] Successfully loaded model from epoch 16 from ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-27 03:48:48,877 [INFO] -----------------------------------------------
+2026-11-27 03:50:41,836 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.92    63.12      0.0      0.0  
+ Average      90.92    63.12      0.0      0.0  
+2026-11-27 03:50:41,836 [INFO] ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 03:50:41,980 [INFO] -----------------------------------------------
+2026-11-27 03:50:41,981 [INFO] Successfully loaded model from epoch 17 from ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-27 03:50:41,981 [INFO] -----------------------------------------------
+2026-11-27 03:52:34,947 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.37    61.95      0.0      0.0  
+ Average      90.37    61.95      0.0      0.0  
+2026-11-27 03:52:34,948 [INFO] ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 03:52:35,107 [INFO] -----------------------------------------------
+2026-11-27 03:52:35,108 [INFO] Successfully loaded model from epoch 18 from ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-27 03:52:35,108 [INFO] -----------------------------------------------
+2026-11-27 03:54:27,723 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.64    62.9       0.0      0.0  
+ Average      90.64    62.9       0.0      0.0  
+2026-11-27 03:54:27,724 [INFO] ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 03:54:27,873 [INFO] -----------------------------------------------
+2026-11-27 03:54:27,874 [INFO] Successfully loaded model from epoch 19 from ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-27 03:54:27,874 [INFO] -----------------------------------------------
+2026-11-27 03:56:20,925 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.58    62.17      0.0      0.0  
+ Average      90.58    62.17      0.0      0.0  
+2026-11-27 03:56:20,925 [INFO] ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 03:56:21,082 [INFO] -----------------------------------------------
+2026-11-27 03:56:21,082 [INFO] Successfully loaded model from epoch 20 from ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-27 03:56:21,083 [INFO] -----------------------------------------------
+2026-11-27 03:58:14,345 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      90.75    62.96      0.0      0.0  
+ Average      90.75    62.96      0.0      0.0  

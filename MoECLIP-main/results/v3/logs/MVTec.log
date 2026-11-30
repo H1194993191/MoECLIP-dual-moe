@@ -1,0 +1,446 @@
+2026-11-25 21:46:17,930 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'MVTec', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v3'}
+2026-11-25 21:46:17,931 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-25 21:46:26,887 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-25 21:46:27,505 [INFO] -----------------------------------------------
+2026-11-25 21:46:27,505 [INFO] dataset: MVTec
+2026-11-25 21:46:27,506 [INFO] -----------------------------------------------
+2026-11-25 21:46:27,506 [INFO] ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-25 21:46:27,578 [INFO] -----------------------------------------------
+2026-11-25 21:46:27,578 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-25 21:46:27,578 [INFO] -----------------------------------------------
+2026-11-25 22:04:29,168 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+    bottle      91.28      59.18      97.54      99.28
+     cable      85.26      16.14      72.84      82.22
+   capsule      95.28      23.13      81.57      95.99
+    carpet      99.34       76.1      97.83      99.41
+      grid      96.64      29.02      95.41      98.55
+  hazelnut      97.44      53.45      93.64      96.88
+   leather       99.3      40.73      99.93      99.98
+ metal_nut      79.75      36.71      89.54      97.45
+      pill      77.63      24.87      78.61      95.44
+     screw      97.76      21.92      67.84      86.65
+      tile      92.47      68.42      96.83      98.91
+transistor      55.03       12.1      84.54      82.78
+toothbrush      96.18      34.33      83.89      94.15
+      wood      95.81      59.31      93.51      97.59
+    zipper       95.1      41.18      85.95      96.37
+   Average  90.284667  39.772667  87.964667  94.776667
+2026-11-25 22:04:29,169 [INFO] ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-25 22:04:29,304 [INFO] -----------------------------------------------
+2026-11-25 22:04:29,304 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-25 22:04:29,304 [INFO] -----------------------------------------------
+2026-11-25 22:22:40,345 [INFO] final results:
+class name pixel AUC pixel AP image AUC  image AP 
+    bottle    90.75    60.67     97.14        99.2
+     cable     84.0    15.38     67.88       81.74
+   capsule    94.85    20.88     80.53       95.89
+    carpet    99.36    76.17     98.84        99.7
+      grid    97.65    30.53     96.99       98.97
+  hazelnut    96.87    50.58     88.93       94.39
+   leather    99.21    44.82     100.0       100.0
+ metal_nut    80.22    38.02     92.13       98.01
+      pill    85.42    25.71     78.34       95.27
+     screw    98.09    30.68      79.2       92.27
+      tile    90.17    69.19     99.21        99.7
+transistor    63.64    14.18     84.17        82.2
+toothbrush    96.28    38.78     96.11       98.45
+      wood    96.15    60.53     94.04       98.15
+    zipper    95.73    47.73     89.23       97.14
+   Average   91.226    41.59    89.516   95.405333
+2026-11-25 22:22:40,346 [INFO] ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-25 22:22:40,472 [INFO] -----------------------------------------------
+2026-11-25 22:22:40,472 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-25 22:22:40,472 [INFO] -----------------------------------------------
+2026-11-25 22:40:53,295 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+    bottle      93.47   64.47       98.41      99.51
+     cable      85.96   24.45       82.42      90.18
+   capsule      95.75   25.04       87.91      97.59
+    carpet      99.35   76.17       99.76      99.93
+      grid      97.37   31.11        98.5      99.46
+  hazelnut      97.18   53.83       93.86      97.07
+   leather      99.34   45.22       100.0      100.0
+ metal_nut      82.04   37.86       88.56      97.42
+      pill      83.75   27.19       85.62      97.12
+     screw      97.92   26.38       79.36      92.21
+      tile      90.17   67.79       98.23      99.37
+transistor      66.04   12.41       84.46      82.44
+toothbrush      97.03   45.42       98.06      99.24
+      wood       96.3   60.54       97.02      99.09
+    zipper      96.22    46.4       85.77      96.11
+   Average  91.859333  42.952   91.862667  96.449333
+2026-11-25 22:40:53,296 [INFO] ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-25 22:40:53,443 [INFO] -----------------------------------------------
+2026-11-25 22:40:53,443 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-25 22:40:53,444 [INFO] -----------------------------------------------
+2026-11-25 22:58:46,727 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP 
+    bottle      93.89      66.52    97.14       99.14
+     cable      85.57      22.15    83.45       90.46
+   capsule       95.9      26.16     91.9        98.4
+    carpet      99.44      78.47    99.32       99.81
+      grid      97.71      32.78    98.91        99.6
+  hazelnut      97.38      56.05    94.71       97.37
+   leather      99.38      49.14    100.0       100.0
+ metal_nut      79.73      33.45    86.61        96.9
+      pill      85.34      27.79    89.17       97.76
+     screw       98.4      29.51    82.43       93.09
+      tile      92.98      72.65    99.46       99.79
+transistor      64.25      12.24    88.25       89.64
+toothbrush      97.81      50.51    98.89       99.55
+      wood       97.1      63.52    97.02       99.11
+    zipper      97.57      56.44    95.09       98.72
+   Average  92.163333  45.158667    93.49   97.289333
+2026-11-25 22:58:46,728 [INFO] ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-25 22:58:46,871 [INFO] -----------------------------------------------
+2026-11-25 22:58:46,871 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-25 22:58:46,871 [INFO] -----------------------------------------------
+2026-11-25 23:17:07,191 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+    bottle      95.18      67.69      96.43      98.87
+     cable      85.19      22.64      84.76      91.37
+   capsule       96.1      27.39      92.26      98.47
+    carpet      99.55      80.99      99.84      99.95
+      grid       97.9      31.37      99.33      99.77
+  hazelnut      97.51      56.04      94.93      97.18
+   leather      99.32      44.64      99.93      99.98
+ metal_nut      83.24      38.63      87.19      97.05
+      pill      88.23       30.5      89.66      97.97
+     screw      98.27       29.7      86.86       95.2
+      tile      92.66      72.48      99.49       99.8
+transistor      64.24      13.54      86.46      89.07
+toothbrush      97.07      44.91       97.5       99.0
+      wood      97.21      61.87      97.19      99.15
+    zipper      97.44      56.34      99.11      99.77
+   Average  92.607333  45.248667  94.062667  97.506667
+2026-11-25 23:17:07,191 [INFO] ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-25 23:17:07,331 [INFO] -----------------------------------------------
+2026-11-25 23:17:07,331 [INFO] Successfully loaded model from epoch 6 from ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-25 23:17:07,331 [INFO] -----------------------------------------------
+2026-11-25 23:35:32,218 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC image AP
+    bottle    94.36       65.66    96.83    99.01 
+     cable    84.72       22.25    87.16    92.51 
+   capsule    96.49       28.69    91.94    98.39 
+    carpet    99.57       81.58    99.96    99.99 
+      grid    98.01       32.01    99.08    99.71 
+  hazelnut    97.86       59.46    95.68    97.64 
+   leather    99.35        46.9    99.97    99.99 
+ metal_nut    80.26       33.69    86.17     96.8 
+      pill    88.95       31.65    92.83    98.61 
+     screw    98.07       26.71    86.43    94.83 
+      tile    94.76       74.72    99.57    99.83 
+transistor    66.87       14.28    87.17    88.39 
+toothbrush    96.59       43.97    97.22    98.89 
+      wood    97.39       63.41    97.89    99.36 
+    zipper     98.0       60.27    99.63     99.9 
+   Average    92.75   45.683333   94.502    97.59 
+2026-11-25 23:35:32,219 [INFO] ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-25 23:35:32,356 [INFO] -----------------------------------------------
+2026-11-25 23:35:32,357 [INFO] Successfully loaded model from epoch 7 from ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-25 23:35:32,357 [INFO] -----------------------------------------------
+2026-11-25 23:53:52,548 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC   image AP 
+    bottle    93.22       64.15      96.27      98.83
+     cable    83.75       24.63      86.17      91.87
+   capsule    96.54       29.69      94.77      98.99
+    carpet    99.56       81.31      99.96      99.99
+      grid    98.22       31.59      99.08      99.67
+  hazelnut    98.17        62.3      96.25      97.97
+   leather    99.34       45.09      100.0      100.0
+ metal_nut    78.38       31.41      87.49      97.13
+      pill    88.17       30.63       91.6      98.37
+     screw    98.34       27.73       85.1       94.2
+      tile    95.22       74.27      99.64      99.86
+transistor    65.06       13.12       86.0      87.82
+toothbrush    97.03       45.31       97.5      98.98
+      wood    97.59       64.76      97.98      99.38
+    zipper    97.95       59.77       99.5      99.87
+   Average   92.436   45.717333  94.487333  97.528667
+2026-11-25 23:53:52,548 [INFO] ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-25 23:53:52,683 [INFO] -----------------------------------------------
+2026-11-25 23:53:52,683 [INFO] Successfully loaded model from epoch 8 from ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-25 23:53:52,683 [INFO] -----------------------------------------------
+2026-11-26 00:12:08,874 [INFO] final results:
+class name pixel AUC  pixel AP image AUC  image AP 
+    bottle      87.95   55.83     95.56       98.64
+     cable      83.35   22.07     86.86        92.1
+   capsule      96.18   25.97     88.19       97.71
+    carpet      99.39   78.76     99.92       99.97
+      grid      96.89   29.65     98.66       99.57
+  hazelnut      98.19   61.62     96.79       98.11
+   leather      99.21   40.95     100.0       100.0
+ metal_nut      66.85   21.79     76.44       94.77
+      pill      85.32   28.16      92.5       98.55
+     screw      98.03   26.48     80.36       92.31
+      tile      92.58   71.72     99.42       99.78
+transistor      71.94   17.73     88.29       87.65
+toothbrush      97.34   47.48     99.44       99.78
+      wood      96.36   61.72     97.63       99.28
+    zipper      97.51   54.74     99.89       99.97
+   Average  91.139333  42.978     93.33   97.212667
+2026-11-26 00:12:08,874 [INFO] ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-26 00:12:09,016 [INFO] -----------------------------------------------
+2026-11-26 00:12:09,017 [INFO] Successfully loaded model from epoch 9 from ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-26 00:12:09,017 [INFO] -----------------------------------------------
+2026-11-26 00:30:20,791 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC   image AP 
+    bottle    90.21       59.68      95.79      98.67
+     cable    84.18       23.62      87.01      92.37
+   capsule    96.49       29.83       91.9      98.45
+    carpet    99.52       80.09      99.96      99.99
+      grid    97.44       31.54       98.5       99.5
+  hazelnut     98.4       64.66      97.14      98.29
+   leather    99.31       46.41      100.0      100.0
+ metal_nut    61.67        20.5      77.37       95.0
+      pill    83.63       28.32      91.76      98.43
+     screw    98.41       30.72      83.32      93.79
+      tile    92.75       72.56      99.31      99.74
+transistor    71.54       18.02      87.96      86.46
+toothbrush     96.9       45.28      98.06      99.24
+      wood    97.06       64.52      97.11      99.04
+    zipper    98.12       58.33      100.0      100.0
+   Average   91.042   44.938667  93.679333  97.264667
+2026-11-26 00:30:20,792 [INFO] ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-26 00:30:20,930 [INFO] -----------------------------------------------
+2026-11-26 00:30:20,930 [INFO] Successfully loaded model from epoch 10 from ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-26 00:30:20,931 [INFO] -----------------------------------------------
+2026-11-26 00:48:34,801 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+    bottle      92.49      62.21      95.24      98.48
+     cable      84.05      24.15       89.0      93.35
+   capsule      96.33      29.72       92.9      98.59
+    carpet      99.53      79.99      99.96      99.99
+      grid       97.3      31.43      98.91      99.61
+  hazelnut      98.49      65.99      95.75      97.59
+   leather      99.39      48.61      100.0      100.0
+ metal_nut      61.11      20.05      77.57      95.07
+      pill       84.3      27.87      90.62      98.17
+     screw      98.27      28.64      80.65      92.88
+      tile      94.47      75.74      99.28      99.71
+transistor       72.2      18.56      90.42      88.64
+toothbrush      95.38      41.57      98.33      99.32
+      wood      97.21      66.11      97.81      99.31
+    zipper      98.07      57.04      100.0      100.0
+   Average  91.239333  45.178667  93.762667  97.380667
+2026-11-26 00:48:34,802 [INFO] ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-26 00:48:34,948 [INFO] -----------------------------------------------
+2026-11-26 00:48:34,948 [INFO] Successfully loaded model from epoch 11 from ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-26 00:48:34,948 [INFO] -----------------------------------------------
+2026-11-26 01:06:47,547 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+    bottle      93.51   64.87       96.03      98.73
+     cable      83.54   23.69       89.97      93.54
+   capsule      96.63    31.9       93.14      98.67
+    carpet      99.56   80.45       100.0      100.0
+      grid      97.46   32.69       99.08      99.67
+  hazelnut      98.43   66.12       93.86      96.34
+   leather      99.37   48.54       100.0      100.0
+ metal_nut      54.01   18.97       78.69      95.41
+      pill      84.86   28.47       90.43      98.14
+     screw      98.08   26.72       79.87       92.5
+      tile      93.83   74.85       99.64      99.86
+transistor      70.17   17.58       89.62      90.36
+toothbrush      95.83    42.5       98.89      99.59
+      wood      97.43   65.35       97.19      99.13
+    zipper      97.98   57.04       99.79      99.94
+   Average  90.712667  45.316   93.746667  97.458667
+2026-11-26 01:06:47,548 [INFO] ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-26 01:06:47,692 [INFO] -----------------------------------------------
+2026-11-26 01:06:47,693 [INFO] Successfully loaded model from epoch 12 from ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-26 01:06:47,693 [INFO] -----------------------------------------------
+2026-11-26 01:24:56,781 [INFO] final results:
+class name pixel AUC  pixel AP image AUC  image AP
+    bottle      91.27   60.63       95.08   98.49 
+     cable      83.75   22.81       89.86   93.85 
+   capsule      96.35   30.21        91.7   98.38 
+    carpet      99.53   79.96       100.0   100.0 
+      grid      96.59   31.18       98.16   99.36 
+  hazelnut      98.43    66.2       94.57   97.04 
+   leather      99.33   48.08       100.0   100.0 
+ metal_nut      52.39   18.25        76.2   94.76 
+      pill      85.57   28.41       89.66   97.97 
+     screw      98.02   26.58       80.57    92.7 
+      tile      92.95   73.45       99.53   99.82 
+transistor      70.63   18.12       87.21   87.35 
+toothbrush      95.95    40.6       98.06   99.26 
+      wood      96.95   63.78       97.63   99.26 
+    zipper      97.25   51.71       99.76   99.94 
+   Average  90.330667  43.998   93.199333  97.212 
+2026-11-26 01:24:56,781 [INFO] ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-26 01:24:56,924 [INFO] -----------------------------------------------
+2026-11-26 01:24:56,924 [INFO] Successfully loaded model from epoch 13 from ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-26 01:24:56,925 [INFO] -----------------------------------------------
+2026-11-26 01:43:08,737 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC   image AP 
+    bottle    92.09       62.16      95.79       98.7
+     cable    84.79       23.86      89.58       93.9
+   capsule    96.23       30.72      92.14      98.48
+    carpet    99.52        79.4      100.0      100.0
+      grid    97.25       33.49      98.75      99.57
+  hazelnut    98.66       70.03      96.43       98.1
+   leather    99.33        47.9      100.0      100.0
+ metal_nut    50.12       17.95       78.3      95.27
+      pill     83.9       27.37      89.72      98.02
+     screw    98.26       29.52      80.26      92.35
+      tile     92.8       72.97      99.53      99.82
+transistor    72.55       18.04      87.63      85.17
+toothbrush    95.76        41.7      99.17      99.68
+      wood    97.19       63.63      97.54      99.24
+    zipper    97.73       55.23      99.68      99.92
+   Average   90.412   44.931333  93.634667  97.214667
+2026-11-26 01:43:08,738 [INFO] ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-26 01:43:08,875 [INFO] -----------------------------------------------
+2026-11-26 01:43:08,875 [INFO] Successfully loaded model from epoch 14 from ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-26 01:43:08,876 [INFO] -----------------------------------------------
+2026-11-26 02:01:18,489 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+    bottle      92.32   63.26       95.71      98.64
+     cable      85.93   26.75        90.7      94.62
+   capsule      96.04   31.33       92.26       98.5
+    carpet      99.53   80.76       100.0      100.0
+      grid      96.34   32.22       98.83      99.58
+  hazelnut      98.44   66.59       96.29      97.84
+   leather      99.37   50.73       100.0      100.0
+ metal_nut      49.86    18.2        78.3      95.26
+      pill      83.37   27.72       90.94      98.24
+     screw      98.19   28.39       81.39      92.65
+      tile      93.71    75.2       99.35      99.75
+transistor      73.16   17.68       89.12      88.24
+toothbrush      95.83   43.46       98.33      99.38
+      wood      97.32   64.96       97.28      99.15
+    zipper      97.14   54.92       98.82       99.7
+   Average  90.436667  45.478   93.821333  97.436667
+2026-11-26 02:01:18,490 [INFO] ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-26 02:01:18,632 [INFO] -----------------------------------------------
+2026-11-26 02:01:18,632 [INFO] Successfully loaded model from epoch 15 from ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-26 02:01:18,632 [INFO] -----------------------------------------------
+2026-11-26 02:19:31,139 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+    bottle      91.83      62.78      95.71      98.68
+     cable       86.2      24.04      89.47      94.44
+   capsule      95.62      30.88      92.58      98.55
+    carpet      99.54      80.72      100.0      100.0
+      grid      96.65      32.11       98.5       99.5
+  hazelnut      98.35       65.5      96.25      97.93
+   leather      99.36      48.84      100.0      100.0
+ metal_nut      47.72      18.26      78.89      95.35
+      pill      82.86      28.61      91.52      98.34
+     screw      98.15      26.88       80.1      91.88
+      tile      93.67      75.06      99.31      99.74
+transistor      71.11      16.78      89.75      89.84
+toothbrush      95.57      42.32      98.61       99.5
+      wood      97.36      63.92      97.19      99.09
+    zipper      97.55      56.16      99.82      99.95
+   Average  90.102667  44.857333  93.846667  97.519333
+2026-11-26 02:19:31,140 [INFO] ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-26 02:19:31,282 [INFO] -----------------------------------------------
+2026-11-26 02:19:31,282 [INFO] Successfully loaded model from epoch 16 from ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-26 02:19:31,282 [INFO] -----------------------------------------------
+2026-11-26 02:37:41,787 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+    bottle      93.61      64.99      96.11      98.81
+     cable       85.4      25.25      88.72      93.69
+   capsule      95.64       31.7       93.3       98.7
+    carpet      99.53      80.84      100.0      100.0
+      grid       96.1      32.25      98.58      99.52
+  hazelnut      98.45      66.74      95.21      97.43
+   leather      99.41      51.35      100.0      100.0
+ metal_nut      50.22      18.91      78.45      95.23
+      pill      84.83      29.31      91.71      98.37
+     screw      98.17      27.67      83.21      93.54
+      tile      94.37      75.95      99.24       99.7
+transistor      70.84      16.52      89.21      88.92
+toothbrush      95.46      43.83      98.89      99.61
+      wood      97.33      64.25      97.28       99.1
+    zipper      96.95      53.49      99.24      99.81
+   Average  90.420667  45.536667  93.943333  97.495333
+2026-11-26 02:37:41,787 [INFO] ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-26 02:37:41,929 [INFO] -----------------------------------------------
+2026-11-26 02:37:41,929 [INFO] Successfully loaded model from epoch 17 from ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-26 02:37:41,929 [INFO] -----------------------------------------------
+2026-11-26 02:55:52,772 [INFO] final results:
+class name pixel AUC pixel AP image AUC  image AP
+    bottle    91.67    62.33       94.68   98.38 
+     cable    84.68    23.58        90.2   94.33 
+   capsule    95.52    30.77        92.9    98.6 
+    carpet    99.51    80.37       100.0   100.0 
+      grid     96.0    32.07       98.58   99.51 
+  hazelnut    98.62    69.41       96.43   98.02 
+   leather    99.38    49.49       100.0   100.0 
+ metal_nut    50.69    18.53       80.45   95.67 
+      pill    85.16    29.72       92.09   98.44 
+     screw    98.25    30.21       84.65    94.2 
+      tile    94.21    74.56       99.39   99.76 
+transistor     72.7    17.35       91.04   90.65 
+toothbrush    95.62    42.17       95.56   98.22 
+      wood    96.96     62.2       97.72   99.25 
+    zipper    96.46     51.7       98.58   99.66 
+   Average   90.362   44.964   94.151333  97.646 
+2026-11-26 02:55:52,773 [INFO] ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-26 02:55:52,899 [INFO] -----------------------------------------------
+2026-11-26 02:55:52,900 [INFO] Successfully loaded model from epoch 18 from ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-26 02:55:52,900 [INFO] -----------------------------------------------
+2026-11-26 03:14:05,235 [INFO] final results:
+class name pixel AUC  pixel AP image AUC  image AP
+    bottle      91.47   62.07       95.95   98.75 
+     cable      85.96   24.06       90.24   94.25 
+   capsule      94.64   30.53       90.75   98.17 
+    carpet       99.5   80.52       100.0   100.0 
+      grid      95.12   31.42       97.66   99.26 
+  hazelnut      98.62   69.35       96.57   98.16 
+   leather      99.32    48.9       100.0   100.0 
+ metal_nut      49.07   18.05       83.04   96.27 
+      pill      83.08   28.89       91.54   98.34 
+     screw       98.3   29.27       83.85   93.78 
+      tile      93.27   73.71        98.7   99.53 
+transistor      72.48   17.54       90.29   89.84 
+toothbrush      95.39   41.79       98.06   99.31 
+      wood      97.12   62.78       97.89   99.33 
+    zipper      93.61   44.84       93.62   98.38 
+   Average  89.796667  44.248   93.877333  97.558 
+2026-11-26 03:14:05,235 [INFO] ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-26 03:14:05,371 [INFO] -----------------------------------------------
+2026-11-26 03:14:05,372 [INFO] Successfully loaded model from epoch 19 from ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-26 03:14:05,372 [INFO] -----------------------------------------------
+2026-11-26 03:32:16,096 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+    bottle      91.37   62.42       96.03      98.76
+     cable       84.7   24.21        91.1      94.68
+   capsule      96.22   32.95       91.86      98.43
+    carpet      99.55   81.46       100.0      100.0
+      grid      96.34   32.42       98.66      99.52
+  hazelnut      98.63   70.33       96.39       98.0
+   leather      99.36   50.16       100.0      100.0
+ metal_nut      51.29   18.61       81.23       95.9
+      pill      84.31   27.63       90.53      98.17
+     screw      98.19   26.37       82.58       93.2
+      tile      93.74   74.56       99.17      99.68
+transistor      72.94   17.42       92.04      91.25
+toothbrush      95.71   41.84       98.06      99.37
+      wood      97.06   63.27       97.72      99.29
+    zipper      95.98   50.99       97.95       99.5
+   Average  90.359333  44.976   94.221333  97.716667
+2026-11-26 03:32:16,096 [INFO] ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-26 03:32:16,230 [INFO] -----------------------------------------------
+2026-11-26 03:32:16,230 [INFO] Successfully loaded model from epoch 20 from ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-26 03:32:16,230 [INFO] -----------------------------------------------
+2026-11-26 03:50:31,914 [INFO] final results:
+class name pixel AUC  pixel AP image AUC image AP
+    bottle      92.03   63.86      95.4    98.59 
+     cable      84.98   23.04      90.8    94.53 
+   capsule      95.72   31.77     92.42    98.53 
+    carpet      99.54   81.39     99.96    99.99 
+      grid      96.72   32.17     98.75    99.56 
+  hazelnut      98.52   68.83     95.39    97.69 
+   leather      99.35    49.8     100.0    100.0 
+ metal_nut      50.66   18.66      80.4    95.67 
+      pill       84.5   28.29     90.67    98.16 
+     screw      98.36   29.13     83.95    93.94 
+      tile      94.05   75.42     98.99     99.6 
+transistor      73.63   17.27     91.42    90.33 
+toothbrush      95.37   41.06     97.22    98.93 
+      wood      97.42   64.43     98.07     99.4 
+    zipper      96.78   54.53     97.82    99.47 
+   Average  90.508667   45.31    94.084   97.626 

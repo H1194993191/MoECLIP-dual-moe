@@ -1,0 +1,166 @@
+2026-11-26 05:36:58,714 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'RSDD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v3'}
+2026-11-26 05:36:58,715 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-26 05:37:07,669 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-26 05:37:08,279 [INFO] -----------------------------------------------
+2026-11-26 05:37:08,280 [INFO] dataset: RSDD
+2026-11-26 05:37:08,280 [INFO] -----------------------------------------------
+2026-11-26 05:37:08,280 [INFO] ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-26 05:37:08,349 [INFO] -----------------------------------------------
+2026-11-26 05:37:08,350 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v3\moe_epoch_1.pth
+2026-11-26 05:37:08,350 [INFO] -----------------------------------------------
+2026-11-26 05:41:48,289 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.17    28.43     81.66    86.65 
+ Average      99.17    28.43     81.66    86.65 
+2026-11-26 05:41:48,290 [INFO] ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-26 05:41:48,510 [INFO] -----------------------------------------------
+2026-11-26 05:41:48,511 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v3\moe_epoch_2.pth
+2026-11-26 05:41:48,511 [INFO] -----------------------------------------------
+2026-11-26 05:46:34,789 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.61    34.64     90.81    92.89 
+ Average      99.61    34.64     90.81    92.89 
+2026-11-26 05:46:34,790 [INFO] ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-26 05:46:35,096 [INFO] -----------------------------------------------
+2026-11-26 05:46:35,096 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v3\moe_epoch_3.pth
+2026-11-26 05:46:35,096 [INFO] -----------------------------------------------
+2026-11-26 05:51:18,191 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.31    28.65     91.65    92.43 
+ Average      99.31    28.65     91.65    92.43 
+2026-11-26 05:51:18,191 [INFO] ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-26 05:51:18,434 [INFO] -----------------------------------------------
+2026-11-26 05:51:18,435 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v3\moe_epoch_4.pth
+2026-11-26 05:51:18,435 [INFO] -----------------------------------------------
+2026-11-26 05:56:08,158 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.56    33.02     94.1     93.63 
+ Average      99.56    33.02     94.1     93.63 
+2026-11-26 05:56:08,158 [INFO] ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-26 05:56:08,418 [INFO] -----------------------------------------------
+2026-11-26 05:56:08,419 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v3\moe_epoch_5.pth
+2026-11-26 05:56:08,419 [INFO] -----------------------------------------------
+2026-11-26 06:00:54,146 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.53    29.88     93.7     93.04 
+ Average      99.53    29.88     93.7     93.04 
+2026-11-26 06:00:54,146 [INFO] ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-26 06:00:54,417 [INFO] -----------------------------------------------
+2026-11-26 06:00:54,417 [INFO] Successfully loaded model from epoch 6 from ckpt\dual_moe_v3\moe_epoch_6.pth
+2026-11-26 06:00:54,417 [INFO] -----------------------------------------------
+2026-11-26 06:05:37,368 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.43    28.24     92.81    91.62 
+ Average      99.43    28.24     92.81    91.62 
+2026-11-26 06:05:37,369 [INFO] ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-26 06:05:37,631 [INFO] -----------------------------------------------
+2026-11-26 06:05:37,631 [INFO] Successfully loaded model from epoch 7 from ckpt\dual_moe_v3\moe_epoch_7.pth
+2026-11-26 06:05:37,632 [INFO] -----------------------------------------------
+2026-11-26 06:10:18,917 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.52    29.28     93.81    93.13 
+ Average      99.52    29.28     93.81    93.13 
+2026-11-26 06:10:18,917 [INFO] ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-26 06:10:19,184 [INFO] -----------------------------------------------
+2026-11-26 06:10:19,185 [INFO] Successfully loaded model from epoch 8 from ckpt\dual_moe_v3\moe_epoch_8.pth
+2026-11-26 06:10:19,185 [INFO] -----------------------------------------------
+2026-11-26 06:15:02,930 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.58    30.43     95.1     94.47 
+ Average      99.58    30.43     95.1     94.47 
+2026-11-26 06:15:02,930 [INFO] ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-26 06:15:03,177 [INFO] -----------------------------------------------
+2026-11-26 06:15:03,177 [INFO] Successfully loaded model from epoch 9 from ckpt\dual_moe_v3\moe_epoch_9.pth
+2026-11-26 06:15:03,177 [INFO] -----------------------------------------------
+2026-11-26 06:19:46,695 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.6     30.86     95.0     93.98 
+ Average      99.6     30.86     95.0     93.98 
+2026-11-26 06:19:46,695 [INFO] ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-26 06:19:46,933 [INFO] -----------------------------------------------
+2026-11-26 06:19:46,933 [INFO] Successfully loaded model from epoch 10 from ckpt\dual_moe_v3\moe_epoch_10.pth
+2026-11-26 06:19:46,933 [INFO] -----------------------------------------------
+2026-11-26 06:24:34,382 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.61    29.59     94.44    92.96 
+ Average      99.61    29.59     94.44    92.96 
+2026-11-26 06:24:34,382 [INFO] ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-26 06:24:34,634 [INFO] -----------------------------------------------
+2026-11-26 06:24:34,634 [INFO] Successfully loaded model from epoch 11 from ckpt\dual_moe_v3\moe_epoch_11.pth
+2026-11-26 06:24:34,634 [INFO] -----------------------------------------------
+2026-11-26 06:29:16,306 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.6     28.76     94.6     92.91 
+ Average      99.6     28.76     94.6     92.91 
+2026-11-26 06:29:16,306 [INFO] ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-26 06:29:16,555 [INFO] -----------------------------------------------
+2026-11-26 06:29:16,555 [INFO] Successfully loaded model from epoch 12 from ckpt\dual_moe_v3\moe_epoch_12.pth
+2026-11-26 06:29:16,556 [INFO] -----------------------------------------------
+2026-11-26 06:33:58,712 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.57    28.91     94.56    92.54 
+ Average      99.57    28.91     94.56    92.54 
+2026-11-26 06:33:58,712 [INFO] ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-26 06:33:58,961 [INFO] -----------------------------------------------
+2026-11-26 06:33:58,961 [INFO] Successfully loaded model from epoch 13 from ckpt\dual_moe_v3\moe_epoch_13.pth
+2026-11-26 06:33:58,961 [INFO] -----------------------------------------------
+2026-11-26 06:38:36,081 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.56    29.0      95.4     93.81 
+ Average      99.56    29.0      95.4     93.81 
+2026-11-26 06:38:36,081 [INFO] ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-26 06:38:36,336 [INFO] -----------------------------------------------
+2026-11-26 06:38:36,336 [INFO] Successfully loaded model from epoch 14 from ckpt\dual_moe_v3\moe_epoch_14.pth
+2026-11-26 06:38:36,337 [INFO] -----------------------------------------------
+2026-11-26 06:43:17,313 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.57    30.15     94.76    92.61 
+ Average      99.57    30.15     94.76    92.61 
+2026-11-26 06:43:17,313 [INFO] ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-26 06:43:17,555 [INFO] -----------------------------------------------
+2026-11-26 06:43:17,556 [INFO] Successfully loaded model from epoch 15 from ckpt\dual_moe_v3\moe_epoch_15.pth
+2026-11-26 06:43:17,556 [INFO] -----------------------------------------------
+2026-11-26 06:47:57,283 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.57    29.62     94.42    92.17 
+ Average      99.57    29.62     94.42    92.17 
+2026-11-26 06:47:57,283 [INFO] ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-26 06:47:57,533 [INFO] -----------------------------------------------
+2026-11-26 06:47:57,533 [INFO] Successfully loaded model from epoch 16 from ckpt\dual_moe_v3\moe_epoch_16.pth
+2026-11-26 06:47:57,533 [INFO] -----------------------------------------------
+2026-11-26 06:52:37,573 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.57    29.28     94.87    93.09 
+ Average      99.57    29.28     94.87    93.09 
+2026-11-26 06:52:37,573 [INFO] ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-26 06:52:37,827 [INFO] -----------------------------------------------
+2026-11-26 06:52:37,827 [INFO] Successfully loaded model from epoch 17 from ckpt\dual_moe_v3\moe_epoch_17.pth
+2026-11-26 06:52:37,827 [INFO] -----------------------------------------------
+2026-11-26 06:57:21,701 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.57    28.9      94.94    93.08 
+ Average      99.57    28.9      94.94    93.08 
+2026-11-26 06:57:21,702 [INFO] ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-26 06:57:21,949 [INFO] -----------------------------------------------
+2026-11-26 06:57:21,949 [INFO] Successfully loaded model from epoch 18 from ckpt\dual_moe_v3\moe_epoch_18.pth
+2026-11-26 06:57:21,950 [INFO] -----------------------------------------------
+2026-11-26 07:02:07,570 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.34    27.89     95.12    93.3  
+ Average      99.34    27.89     95.12    93.3  
+2026-11-26 07:02:07,570 [INFO] ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-26 07:02:07,795 [INFO] -----------------------------------------------
+2026-11-26 07:02:07,796 [INFO] Successfully loaded model from epoch 19 from ckpt\dual_moe_v3\moe_epoch_19.pth
+2026-11-26 07:02:07,796 [INFO] -----------------------------------------------
+2026-11-26 07:06:52,031 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.54    28.8      94.96    93.03 
+ Average      99.54    28.8      94.96    93.03 
+2026-11-26 07:06:52,031 [INFO] ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-26 07:06:52,270 [INFO] -----------------------------------------------
+2026-11-26 07:06:52,270 [INFO] Successfully loaded model from epoch 20 from ckpt\dual_moe_v3\moe_epoch_20.pth
+2026-11-26 07:06:52,270 [INFO] -----------------------------------------------
+2026-11-26 07:11:30,966 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    RSDD      99.55    29.18     95.21    93.43 
+ Average      99.55    29.18     95.21    93.43 

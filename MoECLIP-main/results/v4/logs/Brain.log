@@ -1,0 +1,46 @@
+2026-11-27 20:50:32,801 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': True, 'dataset': 'Brain', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\dual_moe_v4'}
+2026-11-27 20:50:32,802 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-11-27 20:50:47,818 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-11-27 20:50:57,359 [INFO] -----------------------------------------------
+2026-11-27 20:50:57,359 [INFO] dataset: Brain
+2026-11-27 20:50:57,359 [INFO] -----------------------------------------------
+2026-11-27 20:50:57,360 [INFO] ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 20:50:58,127 [INFO] -----------------------------------------------
+2026-11-27 20:50:58,127 [INFO] Successfully loaded model from epoch 1 from ckpt\dual_moe_v4\moe_epoch_1.pth
+2026-11-27 20:50:58,128 [INFO] -----------------------------------------------
+2026-11-27 21:16:49,132 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.36    42.74     79.49    94.34 
+ Average      95.36    42.74     79.49    94.34 
+2026-11-27 21:16:49,135 [INFO] ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 21:16:50,594 [INFO] -----------------------------------------------
+2026-11-27 21:16:50,594 [INFO] Successfully loaded model from epoch 2 from ckpt\dual_moe_v4\moe_epoch_2.pth
+2026-11-27 21:16:50,594 [INFO] -----------------------------------------------
+2026-11-27 21:40:59,184 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.31    42.34     79.31    94.28 
+ Average      95.31    42.34     79.31    94.28 
+2026-11-27 21:40:59,184 [INFO] ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 21:40:59,750 [INFO] -----------------------------------------------
+2026-11-27 21:40:59,751 [INFO] Successfully loaded model from epoch 3 from ckpt\dual_moe_v4\moe_epoch_3.pth
+2026-11-27 21:40:59,751 [INFO] -----------------------------------------------
+2026-11-27 22:04:14,063 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.28    42.17     79.24    94.25 
+ Average      95.28    42.17     79.24    94.25 
+2026-11-27 22:04:14,064 [INFO] ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-27 22:04:14,721 [INFO] -----------------------------------------------
+2026-11-27 22:04:14,722 [INFO] Successfully loaded model from epoch 4 from ckpt\dual_moe_v4\moe_epoch_4.pth
+2026-11-27 22:04:14,722 [INFO] -----------------------------------------------
+2026-11-27 22:28:05,744 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.25    41.95     79.11    94.21 
+ Average      95.25    41.95     79.11    94.21 
+2026-11-27 22:28:05,745 [INFO] ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-27 22:28:06,292 [INFO] -----------------------------------------------
+2026-11-27 22:28:06,292 [INFO] Successfully loaded model from epoch 5 from ckpt\dual_moe_v4\moe_epoch_5.pth
+2026-11-27 22:28:06,293 [INFO] -----------------------------------------------
+2026-11-27 22:51:35,924 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.24    41.82     79.07    94.2  
+ Average      95.24    41.82     79.07    94.2  
