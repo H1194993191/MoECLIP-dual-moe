@@ -39,4 +39,4 @@ v*/
 - 训练→测试方向：默认 VisA 权重测试其余数据集；v1 的 `VisA` 一行用 MVTec 权重测试（与论文一致）。
 - 无效值说明：`Head CT` 无像素标注 → pixel 两列为空；结肠息肉五集（ColonDB/ClinicDB/CVC-300/Endo/Kvasir）为单类别、无正常样本 → image 两列为 0（与论文口径一致）。
 
-> 各版本的改动说明见仓库根目录的 `MODIFICATIONS.md` 与项目外的 `修改总结.md`。
+> 各版本的改动说明见仓库根目录的 `修改总结.md`。
