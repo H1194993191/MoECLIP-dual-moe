@@ -18,6 +18,7 @@ from model.clip import create_model
 from dataset import get_dataset
 from forward_utils import (
     get_adapted_single_class_text_embedding,
+    get_anomaly_text_context,
     calculate_similarity_map,
     calculate_seg_loss,
 )
@@ -35,19 +36,21 @@ os.environ["NUMEXPR_NUM_THREADS"] = str(cpu_num)
 torch.set_num_threads(cpu_num)
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
-def save_checkpoint(model: nn.Module, optimizer: torch.optim.Optimizer, epoch: int, save_path: str):
-    
-    moe_adapter_weights = {}
-    for key, value in model.state_dict().items():
-        if 'mlp.gate_' in key or 'mlp.experts_' in key:
-            moe_adapter_weights[key] = value
-    
+def save_checkpoint(
+    model: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    epoch: int,
+    save_path: str,
+    scheduler=None,
+):
     checkpoint = {
         "epoch": epoch + 1,
         "optimizer_state_dict": optimizer.state_dict(),
         "text_adapter": model.text_adapter.state_dict(),
         "image_adapter": model.image_adapter.state_dict(),
     }
+    if scheduler is not None:
+        checkpoint["scheduler_state_dict"] = scheduler.state_dict()
     
     ckp_path = os.path.join(save_path, f"moe_epoch_{epoch + 1}.pth")
     torch.save(checkpoint, ckp_path)
@@ -118,6 +121,8 @@ def train_adapter(
     text_balance_loss_lambda: float,
     text_etf_loss_lambda: float,
     use_visual_router: bool = True,
+    use_text_guided_visual_router: bool = False,
+    detach_text_router_context: bool = False,
     train_abnormal_only: bool = False,
     text_anchor_loss_lambda: float = 0.0,
     grad_clip_norm: float = 0.0,
@@ -162,8 +167,9 @@ def train_adapter(
                     adapted_model.use_state_pools = use_state_pools
                     normal_pool.train(normal_pool_was_training)
 
-            # 先视觉前向：拿到 patch/det 特征，det_feature 同时作为全局视觉上下文
-            patch_features, det_feature, aux_loss, special_loss = adapted_model(image)
+            if use_visual_router:
+                # V2 需要先得到逐样本视觉上下文；与 V6 互斥。
+                patch_features, det_feature, aux_loss, special_loss = adapted_model(image)
 
             text_balance_losses = []
             text_etf_losses = []
@@ -182,7 +188,7 @@ def train_adapter(
                     text_balance_losses.append(text_balance_loss)
                     text_etf_losses.append(text_etf_loss)
             else:
-                # 第一次修改：独立双侧 MoE，文本按类编码、与图像无关。
+                # V1/V6 的文本均按类别编码，对同类所有图像保持稳定。
                 epoch_text_feature_dict = {}
                 for class_name in list(set(class_names)):
                     text_embedding, text_balance_loss, text_etf_loss = \
@@ -198,6 +204,17 @@ def train_adapter(
             epoch_text_feature = torch.stack(text_feature_list, dim=0)
             text_balance_loss = torch.stack(text_balance_losses).mean()
             text_etf_loss = torch.stack(text_etf_losses).mean()
+
+            if use_text_guided_visual_router:
+                # V6：以正常/异常文本差异条件化视觉 patch 路由，文本本身不随图像变化。
+                text_context = get_anomaly_text_context(epoch_text_feature)
+                if detach_text_router_context:
+                    text_context = text_context.detach()
+                patch_features, det_feature, aux_loss, special_loss = adapted_model(
+                    image, text_context=text_context
+                )
+            elif not use_visual_router:
+                patch_features, det_feature, aux_loss, special_loss = adapted_model(image)
 
             if text_anchor_loss_lambda > 0:
                 reference_text_feature = torch.stack(
@@ -265,12 +282,23 @@ def train_adapter(
                 epoch + 1,
                 [round(weight, 6) for weight in layer_weights],
             )
+        if adapted_model.use_text_guided_visual_router:
+            projection_norms = [
+                proj.weight.norm().item()
+                for proj in adapted_model.image_adapter["text_router_projs"]
+            ]
+            logger.info(
+                "Text-to-visual router projection norms after epoch %d: %s",
+                epoch + 1,
+                [round(norm, 6) for norm in projection_norms],
+            )
         
         save_checkpoint(
-            model=adapted_model, 
-            optimizer=optimizer, 
-            epoch=epoch, 
-            save_path=save_path
+            model=adapted_model,
+            optimizer=optimizer,
+            epoch=epoch,
+            save_path=save_path,
+            scheduler=scheduler,
         )
         
     return adapted_model
@@ -307,6 +335,16 @@ def main():
         action="store_true",
         dest="use_visual_router",
         help="Enable visually-guided text routing (v2, found to hurt ZSAD); default off",
+    )
+    parser.add_argument(
+        "--use_text_guided_visual_router",
+        action="store_true",
+        help="v6: use class-level normal/abnormal text directions to condition visual MoE routing",
+    )
+    parser.add_argument(
+        "--detach_text_router_context",
+        action="store_true",
+        help="v6-B: stop gradients from visual routing through the text condition",
     )
     parser.add_argument(
         "--no_state_pools",
@@ -387,6 +425,14 @@ def main():
         help="Projector sharing strategy when using spatial aggregation",
     )
     args = parser.parse_args()
+    if args.use_visual_router and args.use_text_guided_visual_router:
+        parser.error("V2 visual-guided text routing and V6 text-guided visual routing are mutually exclusive")
+    if args.detach_text_router_context and not args.use_text_guided_visual_router:
+        parser.error("--detach_text_router_context requires --use_text_guided_visual_router")
+    if args.use_text_guided_visual_router and args.use_state_pools:
+        parser.error("V6 follows the V1 shared text pool; use --no_state_pools")
+    if args.use_text_guided_visual_router and args.init_from_v1:
+        parser.error("V6 currently trains from scratch; do not combine it with --init_from_v1")
     if args.train_abnormal_only and not args.init_from_v1:
         parser.error("--train_abnormal_only requires --init_from_v1")
     if args.text_anchor_loss_lambda < 0 or args.grad_clip_norm < 0:
@@ -464,6 +510,7 @@ def main():
         text_moe_layers=text_moe_layers,
         use_state_pools=args.use_state_pools,
         use_text_layer_gates=args.use_text_layer_gates,
+        use_text_guided_visual_router=args.use_text_guided_visual_router,
         relu=args.relu,
     ).to(device)
     model.eval()
@@ -523,14 +570,19 @@ def main():
         logger.info(f"Resuming from checkpoint: {last_ckp_path}")
         checkpoint = torch.load(last_ckp_path, map_location=device)
         
-        # strict=False 以兼容第一次修改（v1）的 checkpoint：
-        # 其中没有 visual_router_proj，该层保持零初始化，实现从 v1 平滑过渡。
-        model.text_adapter.load_state_dict(checkpoint["text_adapter"], strict=False)
-        model.image_adapter.load_state_dict(checkpoint["image_adapter"])
+        model.load_text_adapter_checkpoint(checkpoint["text_adapter"])
+        model.image_adapter.load_state_dict(checkpoint["image_adapter"], strict=True)
         
         optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+        if "scheduler_state_dict" in checkpoint:
+            image_scheduler.load_state_dict(checkpoint["scheduler_state_dict"])
+            logger.info("Restored learning-rate scheduler state.")
+        else:
+            logger.warning(
+                "Checkpoint has no scheduler state; using a fresh scheduler for backward compatibility."
+            )
         start_epoch = checkpoint["epoch"]
-        
+
         logger.info(f"Resumed from epoch {start_epoch}.")
     else:
         logger.info("No checkpoint found, starting from scratch.")
@@ -575,6 +627,8 @@ def main():
         text_balance_loss_lambda=args.text_balance_loss_lambda,
         text_etf_loss_lambda=args.text_etf_loss_lambda,
         use_visual_router=args.use_visual_router,
+        use_text_guided_visual_router=args.use_text_guided_visual_router,
+        detach_text_router_context=args.detach_text_router_context,
         train_abnormal_only=args.train_abnormal_only,
         text_anchor_loss_lambda=args.text_anchor_loss_lambda,
         grad_clip_norm=args.grad_clip_norm,

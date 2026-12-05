@@ -216,6 +216,15 @@ def get_adapted_text_embedding(model, dataset_name, device):
     return ret_dict
 
 
+def get_anomaly_text_context(text_features):
+    """返回类别级异常语义方向，支持 [768, 2] 或 [B, 768, 2]。"""
+    if text_features.shape[-1] != 2:
+        raise ValueError(
+            f"text_features must have normal/abnormal states in the last dimension, got {tuple(text_features.shape)}"
+        )
+    return F.normalize(text_features[..., 1] - text_features[..., 0], dim=-1)
+
+
 # ================================================================================================
 def calculate_similarity_map(
     patch_features, epoch_text_feature, img_size, test=False, domain="Medical"
@@ -407,7 +416,7 @@ def calcuate_metric_pixel(results, obj_list, args, sigma=8):
             continue
 
         if sigma != 0:
-            pr_px = gaussian_filter(pr_px, sigma=sigma, axes=(1, 2))
+            pr_px = gaussian_filter(pr_px, sigma=sigma, axes=(-2, -1))
 
         precisions, recalls, thresholds = precision_recall_curve(gt_px.ravel(), pr_px.ravel())
         f1_scores = (2 * precisions * recalls) / (precisions + recalls + 1e-8)

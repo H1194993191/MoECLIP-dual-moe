@@ -213,13 +213,31 @@ class BaseIndependentMoE(nn.Module):
                 None,
             )
 
+        expert_hidden_states = router_hidden_states
         if router_context is not None:
-            # 视觉引导路由：把全局视觉上下文（已投影到本模态维度）作为路由偏置，
-            # 广播加到每个有效 token 的路由输入上，使专家选择感知视觉内容。
-            # 仅影响路由决策，不改变专家对各 token 特征的计算。
-            router_hidden_states = router_hidden_states + router_context.to(
-                router_hidden_states.dtype
-            ).reshape(1, -1)
+            # 路由条件支持单个上下文 [D] 或逐样本上下文 [B, D]，并广播到对应 token。
+            # 该偏置只送入 Router；LoRA 专家仍计算原始 token 特征。
+            router_context = router_context.to(
+                device=hidden_states.device, dtype=router_hidden_states.dtype
+            )
+            if router_context.dim() == 1:
+                # 单一样本/全局上下文：对所有 token 广播，兼容 v2。
+                router_context = router_context[None, :].expand(
+                    router_hidden_states.shape[0], -1
+                )
+            elif router_context.dim() == 2 and router_context.shape[0] == batch_size:
+                # 逐样本上下文：先广播到序列维，再展平与有效 token 对齐。
+                router_context = router_context[:, None, :].expand(
+                    -1, sequence_length, -1
+                ).reshape(-1, hidden_dim)
+                if valid_indices is not None:
+                    router_context = router_context.index_select(0, valid_indices)
+            else:
+                raise ValueError(
+                    "router_context must have shape [D] or [B, D], "
+                    f"got {tuple(router_context.shape)} for B={batch_size}, D={hidden_dim}"
+                )
+            router_hidden_states = router_hidden_states + router_context
 
         router_logits = self.gate(router_hidden_states)
         router_probs = F.softmax(router_logits, dim=1, dtype=torch.float32)
@@ -240,7 +258,7 @@ class BaseIndependentMoE(nn.Module):
                 load_balance_loss = cv_squared
 
             all_expert_outputs = torch.stack(
-                [expert(router_hidden_states) for expert in self.experts],
+                [expert(expert_hidden_states) for expert in self.experts],
                 dim=1
             )
 
@@ -252,7 +270,7 @@ class BaseIndependentMoE(nn.Module):
 
         else:
             expert_mask = F.one_hot(selected_experts, num_classes=self.config.num_experts_).permute(2, 1, 0)
-            expert_outputs_dict = self._vit_forward(expert_mask, router_hidden_states)
+            expert_outputs_dict = self._vit_forward(expert_mask, expert_hidden_states)
             per_token_expert_outputs = torch.zeros(
                 (router_hidden_states.shape[0], self.config.top_k_, hidden_dim),
                 dtype=input_dtype, device=hidden_states.device
@@ -299,6 +317,7 @@ class MoECLIP(nn.Module):
         text_moe_layers: Optional[List[int]] = None,
         use_state_pools: bool = True,
         use_text_layer_gates: bool = False,
+        use_text_guided_visual_router: bool = False,
         relu: bool = True,
         **kwargs,
     ):
@@ -312,6 +331,7 @@ class MoECLIP(nn.Module):
         self.text_moe_layers = text_moe_layers if text_moe_layers is not None else [8, 11]
         self.use_state_pools = use_state_pools
         self.use_text_layer_gates = use_text_layer_gates
+        self.use_text_guided_visual_router = use_text_guided_visual_router
         
         self.use_paa = use_paa
         
@@ -398,6 +418,12 @@ class MoECLIP(nn.Module):
                 "moe_adapters": moe_adapters,
             }
         )
+        if self.use_text_guided_visual_router:
+            self.image_adapter["text_router_projs"] = nn.ModuleList([
+                nn.Linear(768, d_model, bias=False) for _ in self.moe_layers
+            ])
+            for proj in self.image_adapter["text_router_projs"]:
+                nn.init.zeros_(proj.weight)
         self.text_adapter = nn.ModuleDict(
             {
                 "proj": SimpleProj(text_d_model, 768, relu=True),
@@ -416,7 +442,30 @@ class MoECLIP(nn.Module):
         # 训练过程中平滑地学习视觉引导，避免一开始扰乱文本路由。
         nn.init.zeros_(self.text_adapter["visual_router_proj"].weight)
         nn.init.zeros_(self.text_adapter["visual_router_proj"].bias)
-        
+
+    def load_text_adapter_checkpoint(self, state_dict):
+        state_dict = dict(state_dict)
+        allowed_missing = {"visual_router_proj.", "residual_gates."}
+        if not self.use_state_pools:
+            allowed_missing.add("moe_adapters_abnormal.")
+            legacy_keys = [key for key in state_dict if key.startswith("moe_adapters.")]
+            for source_key in legacy_keys:
+                target_key = source_key.replace("moe_adapters.", "moe_adapters_normal.", 1)
+                state_dict[target_key] = state_dict.pop(source_key)
+
+        incompatible = self.text_adapter.load_state_dict(state_dict, strict=False)
+        unexpected_missing = {
+            key for key in incompatible.missing_keys
+            if not key.startswith(tuple(allowed_missing))
+        }
+        if unexpected_missing or incompatible.unexpected_keys:
+            raise RuntimeError(
+                "Text adapter checkpoint is incompatible: "
+                f"missing={sorted(unexpected_missing)}, "
+                f"unexpected={sorted(incompatible.unexpected_keys)}"
+            )
+        return incompatible
+
     @staticmethod
     def _gaussian_kernel(size: int, sigma: float = 2.0) -> torch.Tensor:
         x_coords = torch.arange(size, dtype=torch.float32) - (size - 1) / 2
@@ -479,7 +528,16 @@ class MoECLIP(nn.Module):
         else:
             raise ValueError("modality must be visual")
 
-    def forward(self, x):
+    def forward(self, x, text_context=None):
+        if self.use_text_guided_visual_router and text_context is None:
+            raise ValueError("text_context is required when text-guided visual routing is enabled")
+        if not self.use_text_guided_visual_router and text_context is not None:
+            raise ValueError("text_context requires use_text_guided_visual_router=True")
+        if text_context is not None:
+            if text_context.dim() != 2 or text_context.shape != (x.shape[0], 768):
+                raise ValueError(
+                    f"text_context must have shape [B, 768], got {tuple(text_context.shape)}"
+                )
         x = self.image_encoder.conv1(x)
         x = x.reshape(x.shape[0], x.shape[1], -1)
         x = x.permute(0, 2, 1)
@@ -511,8 +569,21 @@ class MoECLIP(nn.Module):
             if i in self.moe_layers:
                 moe_idx = self.moe_layers.index(i)
                 
-                moe_output, moe_lb_loss, all_expert_outputs, selected_experts = \
-                    self.image_adapter["moe_adapters"][moe_idx](x)
+                router_context = None
+                if text_context is not None:
+                    router_context = self.image_adapter["text_router_projs"][moe_idx](
+                        text_context
+                    )
+                if router_context is None:
+                    moe_output, moe_lb_loss, all_expert_outputs, selected_experts = \
+                        self.image_adapter["moe_adapters"][moe_idx](x)
+                else:
+                    # 视觉主干采用 LND；条件路由需按 NLD 对齐样本维，计算后转回。
+                    moe_output, moe_lb_loss, all_expert_outputs, selected_experts = \
+                        self.image_adapter["moe_adapters"][moe_idx](
+                            x.permute(1, 0, 2), router_context=router_context
+                        )
+                    moe_output = moe_output.permute(1, 0, 2)
                 
                 if self.training and all_expert_outputs is not None:
                     moe_etf_l = etf_loss(all_expert_outputs)

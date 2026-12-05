@@ -18,6 +18,7 @@ from dataset import get_dataset, DOMAINS, DATA_PATH
 from forward_utils import (
     get_adapted_text_embedding,
     get_adapted_single_class_text_embedding,
+    get_anomaly_text_context,
     calculate_similarity_map,
     group_indices_by_variant,
     metrics_eval,
@@ -66,7 +67,11 @@ def get_predictions(
     img_size: int,
     dataset: str = "MVTec",
     use_visual_router: bool = False,
+    use_text_guided_visual_router: bool = False,
 ):
+    text_context = None
+    if use_text_guided_visual_router:
+        text_context = get_anomaly_text_context(class_text_embeddings).unsqueeze(0)
     masks = []
     labels = []
     preds = []
@@ -85,7 +90,12 @@ def get_predictions(
         labels.append(label)
         file_names.extend(file_name)
 
-        patch_features, det_feature, _, _ = model(image)
+        batch_text_context = None
+        if text_context is not None:
+            batch_text_context = text_context.expand(image.shape[0], -1)
+        patch_features, det_feature, _, _ = model(
+            image, text_context=batch_text_context
+        )
 
         if use_visual_router:
             # 第二次修改：视觉引导文本路由。逐样本用自身视觉上下文编码文本，
@@ -205,6 +215,11 @@ def main():
         help="Enable visually-guided text routing (v2, found to hurt ZSAD); default off",
     )
     parser.add_argument(
+        "--use_text_guided_visual_router",
+        action="store_true",
+        help="v6: condition visual MoE routing on stable normal/abnormal text directions",
+    )
+    parser.add_argument(
         "--no_state_pools",
         action="store_false",
         dest="use_state_pools",
@@ -227,6 +242,10 @@ def main():
     parser.add_argument("--text_adapt_weight", type=float, default=0.1)
     parser.add_argument("--save_path", default="ckpt/baseline")
     args = parser.parse_args()
+    if args.use_visual_router and args.use_text_guided_visual_router:
+        parser.error("V2 and V6 routing mechanisms are mutually exclusive")
+    if args.use_text_guided_visual_router and args.use_state_pools:
+        parser.error("V6 follows the V1 shared text pool; use --no_state_pools")
     # ========================================================
     setup_seed(args.seed)
     # check save_path and setting logger
@@ -289,6 +308,7 @@ def main():
         text_moe_layers=text_moe_layers,
         use_state_pools=args.use_state_pools,
         use_text_layer_gates=args.use_text_layer_gates,
+        use_text_guided_visual_router=args.use_text_guided_visual_router,
         use_fofs=args.no_use_fofs,
         relu=args.relu,
     ).to(device)
@@ -298,6 +318,10 @@ def main():
         glob(args.save_path + "/moe_epoch_*.pth"),
         key=extract_epoch_number
     )
+    if not files:
+        raise FileNotFoundError(
+            f"No epoch checkpoints found in {args.save_path}; expected moe_epoch_*.pth"
+        )
 
     logger.info("-----------------------------------------------")
     logger.info(f"dataset: {args.dataset}")
@@ -307,8 +331,7 @@ def main():
         checkpoint = torch.load(checkpoint_path, map_location=device)
         
         if "text_adapter" in checkpoint:
-            # strict=False 兼容 v1 checkpoint（无 visual_router_proj，该层保持零初始化）
-            model.text_adapter.load_state_dict(checkpoint["text_adapter"], strict=False)
+            model.load_text_adapter_checkpoint(checkpoint["text_adapter"])
             adapt_text = True
         else:
             adapt_text = False
@@ -371,6 +394,7 @@ def main():
                     img_size=args.img_size,
                     dataset=args.dataset,
                     use_visual_router=args.use_visual_router,
+                    use_text_guided_visual_router=args.use_text_guided_visual_router,
                 )
             # ========================================================
             variant_indices = group_indices_by_variant(file_names)
