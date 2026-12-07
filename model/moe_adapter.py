@@ -52,7 +52,7 @@ class SimpleLoraExpert(nn.Module):
         self.dtype_ = config.dtype_
         self.r_ = config.lora_r_
         self.alpha_ = config.lora_alpha_
-        self.device_ = torch.device("cuda:0")
+        self.device_ = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
         
         if config.use_rslora_:
             self.scaling_ = self.alpha_ / math.sqrt(self.r_)
@@ -178,24 +178,47 @@ class BaseIndependentMoE(nn.Module):
 
         return expert_outputs_dict
 
-    def forward(self, hidden_states: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor], Optional[torch.Tensor]]:
+    def forward(
+        self,
+        hidden_states: torch.Tensor,
+        token_mask: Optional[torch.Tensor] = None,
+    ) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor], Optional[torch.Tensor]]:
         batch_size, sequence_length, hidden_dim = hidden_states.shape
-        
+
         if self.jitter_noise > 0 and self.training:
             hidden_states *= torch.empty_like(hidden_states).uniform_(
                 1.0 - self.jitter_noise, 1.0 + self.jitter_noise
             )
-        
+
         input_dtype = hidden_states.dtype
         hidden_states_flat = hidden_states.reshape(-1, hidden_dim)
 
-        router_logits = self.gate(hidden_states_flat)
+        if token_mask is not None:
+            if token_mask.shape != hidden_states.shape[:2]:
+                raise ValueError("token_mask must match the first two dimensions of hidden_states")
+            flat_mask = token_mask.reshape(-1).bool()
+            valid_indices = flat_mask.nonzero(as_tuple=False).squeeze(-1)
+            router_hidden_states = hidden_states_flat.index_select(0, valid_indices)
+        else:
+            flat_mask = None
+            valid_indices = None
+            router_hidden_states = hidden_states_flat
+
+        if router_hidden_states.shape[0] == 0:
+            return (
+                torch.zeros_like(hidden_states),
+                hidden_states.new_zeros(()),
+                None,
+                None,
+            )
+
+        router_logits = self.gate(router_hidden_states)
         router_probs = F.softmax(router_logits, dim=1, dtype=torch.float32)
         routing_weights, selected_experts = torch.topk(router_probs, self.config.top_k_, dim=-1)
         routing_weights /= routing_weights.sum(dim=-1, keepdim=True)
         routing_weights = routing_weights.to(input_dtype)
 
-        final_hidden_states = torch.zeros_like(hidden_states_flat)
+        final_hidden_states = torch.zeros_like(router_hidden_states)
         load_balance_loss = torch.tensor(0.0, device=hidden_states.device)
         all_expert_outputs = None
 
@@ -208,11 +231,11 @@ class BaseIndependentMoE(nn.Module):
                 load_balance_loss = cv_squared
 
             all_expert_outputs = torch.stack(
-                [expert(hidden_states_flat) for expert in self.experts], 
-                dim=1 
+                [expert(router_hidden_states) for expert in self.experts],
+                dim=1
             )
-            
-            token_indices = torch.arange(hidden_states_flat.shape[0], device=hidden_states.device).unsqueeze(1)
+
+            token_indices = torch.arange(router_hidden_states.shape[0], device=hidden_states.device).unsqueeze(1)
             activated_outputs = all_expert_outputs[token_indices, selected_experts]
 
             weighted_outputs = activated_outputs * routing_weights.unsqueeze(-1)
@@ -220,22 +243,27 @@ class BaseIndependentMoE(nn.Module):
 
         else:
             expert_mask = F.one_hot(selected_experts, num_classes=self.config.num_experts_).permute(2, 1, 0)
-            expert_outputs_dict = self._vit_forward(expert_mask, hidden_states_flat)
+            expert_outputs_dict = self._vit_forward(expert_mask, router_hidden_states)
             per_token_expert_outputs = torch.zeros(
-                (hidden_states_flat.shape[0], self.config.top_k_, hidden_dim),
+                (router_hidden_states.shape[0], self.config.top_k_, hidden_dim),
                 dtype=input_dtype, device=hidden_states.device
             )
             for expert_idx, output_tensor in expert_outputs_dict.items():
                 top_k_idx, top_x = torch.where(expert_mask[expert_idx])
                 per_token_expert_outputs.index_put_((top_x, top_k_idx), output_tensor)
-            
+
             weighted_outputs = per_token_expert_outputs * routing_weights.unsqueeze(-1)
             final_hidden_states = weighted_outputs.sum(dim=1)
             all_expert_outputs, selected_experts = None, None
 
+        if flat_mask is not None:
+            final_hidden_states = torch.zeros_like(hidden_states_flat).index_copy(
+                0, valid_indices, final_hidden_states
+            )
+
         return (
-            final_hidden_states.reshape(batch_size, sequence_length, hidden_dim), 
-            load_balance_loss, 
+            final_hidden_states.reshape(batch_size, sequence_length, hidden_dim),
+            load_balance_loss,
             all_expert_outputs,
             selected_experts
         )
@@ -247,13 +275,20 @@ class MoECLIP(nn.Module):
         use_paa: bool = True,
         seg_proj_sharing_strategy: str = "shared",
         image_adapt_weight: float = 0.1,
+        text_adapt_weight: float = 0.1,
         levels: list = [6, 12, 18, 24],
         moe_r: int = 8,
         moe_lora_alpha: int = 16,
         moe_num_experts: int = 4,
         moe_top_k: int = 2,
+        text_moe_r: int = 8,
+        text_moe_lora_alpha: int = 16,
+        text_moe_num_experts: int = 4,
+        text_moe_top_k: int = 2,
         use_fofs: bool = True,
         moe_layers: Optional[List[int]] = None,
+        text_moe_layers: Optional[List[int]] = None,
+        text_variant: str = "baseline",
         relu: bool = True,
         **kwargs,
     ):
@@ -261,8 +296,15 @@ class MoECLIP(nn.Module):
         self.clipmodel = clip_model
         self.image_encoder = clip_model.visual
         self.i_w = image_adapt_weight
+        self.t_w = text_adapt_weight
         self.levels = levels
         self.moe_layers = moe_layers if moe_layers is not None else [5, 11, 17, 23]
+        self.text_moe_layers = text_moe_layers if text_moe_layers is not None else [8, 11]
+        self.text_variant = text_variant
+        if text_variant == "baseline":
+            self.text_moe_layers = []
+        elif text_variant not in ("single_lora", "dual_v1"):
+            raise ValueError(f"Unknown text variant: {text_variant}")
         
         self.use_paa = use_paa
         
@@ -306,12 +348,39 @@ class MoECLIP(nn.Module):
             for _ in self.moe_layers
         ])
 
+        # Initialize every shared trainable head before any variant-specific weights.
         seg_proj = nn.ModuleList(
             [SimpleProj(1024, 768, relu) for _ in range(num_seg_projs)]
         )
-        
-        
         det_proj = ConvAdapterProj(1024, 768)
+        text_d_model = self.clipmodel.transformer.width
+        text_proj = SimpleProj(text_d_model, 768, relu=True)
+
+        text_rank = text_moe_r
+        text_alpha = text_moe_lora_alpha
+        if text_variant == "single_lora":
+            if not use_fofs:
+                raise ValueError("The parameter-matched single LoRA control requires frozen A")
+            # Match all trainable B matrices plus the bias-free router in V1.
+            text_rank = text_moe_num_experts * (text_moe_r + 1)
+            text_alpha = round(text_moe_lora_alpha * text_rank / text_moe_r)
+        text_moe_config = MixLoraConfig.from_config(
+            {
+                "bias": "none",
+                "peft_type": "MIXLORA",
+                "r": text_rank,
+                "lora_alpha": text_alpha,
+                "lora_dropout": 0.05,
+                "target_modules": ["c_fc", "c_proj"],
+                "routing_strategy": "mixlora",
+                "num_experts": text_moe_num_experts,
+                "num_lora_experts": text_moe_num_experts,
+                "top_k": text_moe_top_k,
+                "act_fn": "silu",
+                "base_model_name_or_path": "CLIP_TEXT",
+                "task_type": "TEXT",
+            }
+        )
         self.image_adapter = nn.ModuleDict(
             {
                 "seg_proj": seg_proj,
@@ -319,9 +388,24 @@ class MoECLIP(nn.Module):
                 "moe_adapters": moe_adapters,
             }
         )
-        self.text_adapter = nn.ModuleList(
-            [SimpleProj(768, 768, relu=True)]
-        )
+        if text_variant == "baseline":
+            self.text_adapter = nn.ModuleList([text_proj])  # original checkpoint keys
+        elif text_variant == "dual_v1":
+            self.text_adapter = nn.ModuleDict({
+                "proj": text_proj,
+                "moe_adapters": nn.ModuleList([
+                    BaseIndependentMoE(text_d_model, text_moe_config, use_fofs)
+                    for _ in self.text_moe_layers
+                ]),
+            })
+        else:
+            adapters = nn.ModuleList()
+            for _ in self.text_moe_layers:
+                basis, _ = torch.linalg.qr(torch.randn(text_d_model, text_rank))
+                adapters.append(SimpleLoraExpert(
+                    text_d_model, text_d_model, text_moe_config, weight=(basis.T, None)
+                ))
+            self.text_adapter = nn.ModuleDict({"proj": text_proj, "single_adapters": adapters})
         
     @staticmethod
     def _gaussian_kernel(size: int, sigma: float = 2.0) -> torch.Tensor:
@@ -464,9 +548,13 @@ class MoECLIP(nn.Module):
         
         return seg_tokens, det_token, total_aux_loss, special_loss
 
-    def encode_text(self, text, adapt_text=True):
+    def encode_text(self, text, adapt_text=True, return_aux=False):
         if not adapt_text:
-            return self.clipmodel.encode_text(text)
+            text_features = self.clipmodel.encode_text(text)
+            if return_aux:
+                zero_loss = text_features.new_zeros(())
+                return text_features, zero_loss, zero_loss
+            return text_features
         cast_dtype = self.clipmodel.transformer.get_cast_dtype()
         x = self.clipmodel.token_embedding(text).to(
             cast_dtype
@@ -474,13 +562,44 @@ class MoECLIP(nn.Module):
 
         x = x + self.clipmodel.positional_embedding.to(cast_dtype)
         x = x.permute(1, 0, 2)  # NLD -> LND
+        valid_token_mask = text.ne(0).permute(1, 0)
+        total_load_balance_loss = torch.tensor(0.0, device=x.device)
+        total_etf_loss = torch.tensor(0.0, device=x.device)
 
         for i in range(12):
             x, attn, _ = self.clipmodel.transformer.resblocks[i](
                 x, attn_mask=self.clipmodel.attn_mask
             )
 
+            if i in self.text_moe_layers:
+                moe_idx = self.text_moe_layers.index(i)
+                if self.text_variant == "single_lora":
+                    expert = self.text_adapter["single_adapters"][moe_idx]
+                    moe_output = torch.zeros_like(x)
+                    moe_output[valid_token_mask] = expert(x[valid_token_mask])
+                else:
+                    moe_output, balance, outputs, _ = self.text_adapter["moe_adapters"][moe_idx](
+                        x, token_mask=valid_token_mask
+                    )
+                    total_load_balance_loss += balance
+                    if self.training and outputs is not None:
+                        total_etf_loss += etf_loss(outputs)
+                moe_output_normalized = (
+                    moe_output * x.norm(dim=-1, keepdim=True)
+                    / (moe_output.norm(dim=-1, keepdim=True) + 1e-6)
+                )
+                adapted_x = self.t_w * moe_output_normalized + (1 - self.t_w) * x
+                x = torch.where(valid_token_mask.unsqueeze(-1), adapted_x, x)
+
         x = x.permute(1, 0, 2)  # LND -> NLD
         x = self.clipmodel.ln_final(x)  # [batch_size, n_ctx, transformer.width]
-        x = self.text_adapter[-1](x[torch.arange(x.shape[0]), text.argmax(dim=-1)])
+        projection = self.text_adapter[0] if self.text_variant == "baseline" else self.text_adapter["proj"]
+        x = projection(x[torch.arange(x.shape[0]), text.argmax(dim=-1)])
+        if return_aux:
+            num_moe_layers = max(len(self.text_moe_layers), 1)
+            return (
+                x,
+                total_load_balance_loss / num_moe_layers,
+                total_etf_loss / num_moe_layers,
+            )
         return x

@@ -132,7 +132,9 @@ prompt_state = [prompt_normal, prompt_abnormal]
 prompt_templates = prompt["prompt_templates"]
 
 
-def get_adapted_single_class_text_embedding(model, dataset_name, class_name, device):
+def get_adapted_single_class_text_embedding(
+    model, dataset_name, class_name, device, return_aux=False
+):
     if class_name == "object":
         real_name = class_name
     else:
@@ -141,6 +143,9 @@ def get_adapted_single_class_text_embedding(model, dataset_name, class_name, dev
         )
         real_name = REAL_NAMES[dataset_name][class_name]
     text_features = []
+    total_load_balance_loss = torch.tensor(0.0, device=device)
+    total_etf_loss = torch.tensor(0.0, device=device)
+    num_encode_calls = 0
     for i in range(len(prompt_state)):
         prompted_state = [state.format(real_name) for state in prompt_state[i]]
         prompted_sentence = []
@@ -148,7 +153,15 @@ def get_adapted_single_class_text_embedding(model, dataset_name, class_name, dev
             for template in prompt_templates:
                 prompted_sentence.append(template.format(s))
         prompted_sentence = tokenize(prompted_sentence).to(device)
-        class_embeddings = model.encode_text(prompted_sentence)
+        if return_aux:
+            class_embeddings, load_balance_loss, etf_special_loss = model.encode_text(
+                prompted_sentence, return_aux=True
+            )
+            total_load_balance_loss += load_balance_loss
+            total_etf_loss += etf_special_loss
+            num_encode_calls += 1
+        else:
+            class_embeddings = model.encode_text(prompted_sentence)
         class_embeddings = class_embeddings / class_embeddings.norm(
             dim=-1, keepdim=True
         )
@@ -156,6 +169,13 @@ def get_adapted_single_class_text_embedding(model, dataset_name, class_name, dev
         class_embedding = class_embedding / class_embedding.norm()
         text_features.append(class_embedding)
     text_features = torch.stack(text_features, dim=1).to(device)
+    if return_aux:
+        num_encode_calls = max(num_encode_calls, 1)
+        return (
+            text_features,
+            total_load_balance_loss / num_encode_calls,
+            total_etf_loss / num_encode_calls,
+        )
     return text_features
 
 

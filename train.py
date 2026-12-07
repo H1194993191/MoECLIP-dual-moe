@@ -44,6 +44,7 @@ def save_checkpoint(model: nn.Module, optimizer: torch.optim.Optimizer, epoch: i
     
     checkpoint = {
         "epoch": epoch + 1,
+        "text_variant": model.text_variant,
         "optimizer_state_dict": optimizer.state_dict(),
         "text_adapter": model.text_adapter.state_dict(),
         "image_adapter": model.image_adapter.state_dict(),
@@ -69,7 +70,10 @@ def train_adapter(
     img_size: int,
     logger: logging.Logger,
     balance_loss_lambda: float,
-    etf_loss_lambda: float, 
+    etf_loss_lambda: float,
+    text_balance_loss_lambda: float,
+    text_etf_loss_lambda: float,
+    smoke: bool = False,
 ):
 
     for epoch in range(start_epoch, end_epoch):
@@ -87,15 +91,22 @@ def train_adapter(
             class_names = input_data["class_name"]
 
             epoch_text_feature_dict = {}
-            for class_name in list(set(class_names)):
-                text_embedding = get_adapted_single_class_text_embedding(
-                    adapted_model, dataset_name, class_name, device
-                )
+            text_balance_losses = []
+            text_etf_losses = []
+            for class_name in dict.fromkeys(class_names):
+                text_embedding, text_balance_loss, text_etf_loss = \
+                    get_adapted_single_class_text_embedding(
+                        adapted_model, dataset_name, class_name, device, return_aux=True
+                    )
                 epoch_text_feature_dict[class_name] = text_embedding
+                text_balance_losses.append(text_balance_loss)
+                text_etf_losses.append(text_etf_loss)
             epoch_text_feature = torch.stack(
                 [epoch_text_feature_dict[class_name] for class_name in class_names],
                 dim=0,
             )
+            text_balance_loss = torch.stack(text_balance_losses).mean()
+            text_etf_loss = torch.stack(text_etf_losses).mean()
             
             patch_features, det_feature, aux_loss, special_loss = adapted_model(image)
             loss = 0.0
@@ -111,9 +122,17 @@ def train_adapter(
 
             loss += aux_loss * balance_loss_lambda
             loss += special_loss * etf_loss_lambda
+            loss += text_balance_loss * text_balance_loss_lambda
+            loss += text_etf_loss * text_etf_loss_lambda
             # backward
             optimizer.zero_grad()
             loss.backward()
+            if smoke:
+                for name, param in adapted_model.text_adapter.named_parameters():
+                    if param.requires_grad and (param.grad is None or not torch.isfinite(param.grad).all()):
+                        raise RuntimeError(f"Missing or nonfinite text gradient: {name}")
+                if not torch.isfinite(loss):
+                    raise RuntimeError("Nonfinite smoke-test loss")
             optimizer.step()
             
             if scheduler:
@@ -122,6 +141,8 @@ def train_adapter(
             loss_item = loss.item()
             loss_list.append(loss_item)
             pbar.set_postfix({"loss": loss_item})
+            if smoke:
+                break
 
         avg_epoch_loss = np.mean(loss_list)
         logger.info(f"Average loss for epoch {epoch+1}: {avg_epoch_loss}")
@@ -139,6 +160,8 @@ def train_adapter(
 def main():
     
     parser = argparse.ArgumentParser(description="Training")
+    parser.add_argument("--text_variant", choices=("baseline", "single_lora", "dual_v1"), default="baseline")
+    parser.add_argument("--smoke", action="store_true", help="Train one batch in a fresh directory")
     # model
     parser.add_argument(
         "--model_name",
@@ -149,18 +172,30 @@ def main():
     parser.add_argument("--img_size", type=int, default=518)
     parser.add_argument("--relu", action="store_true", help="use relu after projection")
     # MoE hyperparameters
-    parser.add_argument("--moe_r", type=int, default=8, help="LoRA rank r for MoE experts")
-    parser.add_argument("--moe_lora_alpha", type=int, default=16, help="LoRA alpha for MoE experts")
-    parser.add_argument("--moe_num_experts", type=int, default=4, help="Number of experts in MoE")
-    parser.add_argument("--moe_top_k", type=int, default=2, help="Top-k experts to route to")
+    parser.add_argument("--moe_r", type=int, default=8, help="LoRA rank r for vision MoE experts")
+    parser.add_argument("--moe_lora_alpha", type=int, default=16, help="LoRA alpha for vision MoE experts")
+    parser.add_argument("--moe_num_experts", type=int, default=4, help="Number of vision MoE experts")
+    parser.add_argument("--moe_top_k", type=int, default=2, help="Top-k vision experts to route to")
+    parser.add_argument("--text_moe_r", type=int, default=8, help="LoRA rank r for text MoE experts")
+    parser.add_argument("--text_moe_lora_alpha", type=int, default=16, help="LoRA alpha for text MoE experts")
+    parser.add_argument("--text_moe_num_experts", type=int, default=4, help="Number of text MoE experts")
+    parser.add_argument("--text_moe_top_k", type=int, default=2, help="Top-k text experts to route to")
     parser.add_argument("--no_use_fofs", action="store_false", help="Use fixed-A LoRA partitioning (default: True)")
-    parser.add_argument("--balance_loss_lambda", type=float, default=0.01, help="Weight for auxiliary (load balancing) loss")
-    parser.add_argument("--etf_loss_lambda", type=float, default=0.01, help="Weight for ETF Loss")
+    parser.add_argument("--balance_loss_lambda", type=float, default=0.01, help="Weight for vision load balancing loss")
+    parser.add_argument("--etf_loss_lambda", type=float, default=0.01, help="Weight for vision ETF loss")
+    parser.add_argument("--text_balance_loss_lambda", type=float, default=0.01, help="Weight for text load balancing loss")
+    parser.add_argument("--text_etf_loss_lambda", type=float, default=0.01, help="Weight for text ETF loss")
     parser.add_argument(
         "--moe_layers",
         type=str,
         default="5,11,17,23",
-        help="Comma-separated layer indices where MoE is applied (e.g., '5,11,17,23')",
+        help="Comma-separated vision layer indices where MoE is applied",
+    )
+    parser.add_argument(
+        "--text_moe_layers",
+        type=str,
+        default="8,11",
+        help="Comma-separated text layer indices where MoE is applied; empty disables text MoE",
     )
     # training
     parser.add_argument("--dataset", type=str, default="VisA")
@@ -179,6 +214,7 @@ def main():
     parser.add_argument("--save_path", type=str, default="ckpt/baseline")
     # hyper-parameters
     parser.add_argument("--image_adapt_weight", type=float, default=0.1)
+    parser.add_argument("--text_adapt_weight", type=float, default=0.1)
     parser.add_argument("--image_adapt_until", type=int, default=6)
     # spatial aggregation controls
     parser.add_argument(
@@ -194,6 +230,8 @@ def main():
         help="Projector sharing strategy when using spatial aggregation",
     )
     args = parser.parse_args()
+    if args.smoke and (args.epoch != 1 or os.path.exists(os.path.join(args.save_path, "moe_last.pth"))):
+        parser.error("--smoke requires --epoch 1 and a fresh checkpoint directory")
     # ========================================================
 
     setup_seed(args.seed)
@@ -237,18 +275,29 @@ def main():
         moe_layers = [int(x.strip()) for x in args.moe_layers.split(',') if x.strip() != ""]
     except Exception:
         moe_layers = [5, 11, 17, 23]
+    try:
+        text_moe_layers = [int(x.strip()) for x in args.text_moe_layers.split(',') if x.strip() != ""]
+    except Exception:
+        text_moe_layers = [8, 11]
 
-    model = MoECLIP( 
+    model = MoECLIP(
+        text_variant=args.text_variant,
         clip_model=clip_model,
         use_paa=args.no_use_paa,
         seg_proj_sharing_strategy=args.seg_proj_sharing_strategy,
         image_adapt_weight=args.image_adapt_weight,
+        text_adapt_weight=args.text_adapt_weight,
         moe_r=args.moe_r,
         use_fofs=args.no_use_fofs,
         moe_lora_alpha=args.moe_lora_alpha,
         moe_num_experts=args.moe_num_experts,
         moe_top_k=args.moe_top_k,
+        text_moe_r=args.text_moe_r,
+        text_moe_lora_alpha=args.text_moe_lora_alpha,
+        text_moe_num_experts=args.text_moe_num_experts,
+        text_moe_top_k=args.text_moe_top_k,
         moe_layers=moe_layers,
+        text_moe_layers=text_moe_layers,
         relu=args.relu,
     ).to(device)
     model.eval()
@@ -257,9 +306,11 @@ def main():
         param.requires_grad = False
     params_to_train = []
     
-    for param in model.text_adapter.parameters():
-        param.requires_grad = True
-    params_to_train.append({"params": model.text_adapter.parameters()})    
+    for name, param in model.text_adapter.named_parameters():
+        param.requires_grad = not (args.no_use_fofs and "lora_A" in name)
+    params_to_train.append(
+        {"params": [param for param in model.text_adapter.parameters() if param.requires_grad]}
+    )
 
     image_params = []
     if args.no_use_fofs:
@@ -280,6 +331,9 @@ def main():
             param.requires_grad = True
         params_to_train.append({"params": model.image_adapter.parameters()})
     
+    extra_params = sum(p.numel() for n, p in model.text_adapter.named_parameters()
+                       if "adapters." in n and p.requires_grad)
+    logger.info("Additional trainable text parameters: %d", extra_params)
     optimizer = torch.optim.Adam(
         params_to_train,
         lr=args.lr,
@@ -294,6 +348,8 @@ def main():
     if os.path.exists(last_ckp_path):
         logger.info(f"Resuming from checkpoint: {last_ckp_path}")
         checkpoint = torch.load(last_ckp_path, map_location=device)
+        if checkpoint.get("text_variant", args.text_variant) != args.text_variant:
+            raise ValueError("Existing checkpoint uses a different text variant")
         
         model.text_adapter.load_state_dict(checkpoint["text_adapter"])
         model.image_adapter.load_state_dict(checkpoint["image_adapter"])
@@ -321,8 +377,10 @@ def main():
     )
     
     logger.info("loading image adaptation dataset ...")
+    data_generator = torch.Generator().manual_seed(args.seed)
+    setup_seed(args.seed)
     all_dataloader = torch.utils.data.DataLoader(
-        image_dataset, batch_size=args.image_batch_size, shuffle=True, **kwargs
+        image_dataset, batch_size=args.image_batch_size, shuffle=True, generator=data_generator, **kwargs
     )
     # ========================================================
     # training
@@ -342,6 +400,9 @@ def main():
         logger=logger,
         balance_loss_lambda=args.balance_loss_lambda,
         etf_loss_lambda=args.etf_loss_lambda,
+        text_balance_loss_lambda=args.text_balance_loss_lambda,
+        text_etf_loss_lambda=args.text_etf_loss_lambda,
+        smoke=args.smoke,
     )
 
 

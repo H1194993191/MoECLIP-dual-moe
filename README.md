@@ -1,4 +1,7 @@
 # MoECLIP: Patch-Specialized Experts for Zero-shot Anomaly Detection
+
+本分支用于 VisA → MVTec 的第一轮文本适配对照。服务器命令与分组见[实验说明](AGENTS.md)。
+
 <p align="center">
   <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Park_MoECLIP_Patch-Specialized_Experts_for_Zero-shot_Anomaly_Detection_CVPR_2026_paper.html"><img src="https://img.shields.io/badge/CVPR-2026-blue" alt="CVPR 2026"></a>
   <a href="https://arxiv.org/abs/2603.03101"><img src="https://img.shields.io/badge/arXiv-2603.07952-b31b1b" alt="arXiv"></a>

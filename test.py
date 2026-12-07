@@ -138,7 +138,11 @@ def get_predictions(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Training")
+    parser = argparse.ArgumentParser(description="Evaluate MoECLIP checkpoints")
+    parser.add_argument("--text_variant", choices=("baseline", "single_lora", "dual_v1"), default="baseline")
+    parser.add_argument("--checkpoint", help="Evaluate exactly one checkpoint; save_path controls the log directory")
+    parser.add_argument("--expect_epoch", type=int, help="Verify epoch stored in a selected checkpoint")
+    parser.add_argument("--smoke", action="store_true", help="Check finite predictions for one sample, then exit")
     # model
     parser.add_argument(
         "--model_name",
@@ -165,11 +169,21 @@ def main():
     parser.add_argument("--moe_lora_alpha", type=int, default=16)
     parser.add_argument("--moe_num_experts", type=int, default=4)
     parser.add_argument("--moe_top_k", type=int, default=2)
+    parser.add_argument("--text_moe_r", type=int, default=8)
+    parser.add_argument("--text_moe_lora_alpha", type=int, default=16)
+    parser.add_argument("--text_moe_num_experts", type=int, default=4)
+    parser.add_argument("--text_moe_top_k", type=int, default=2)
     parser.add_argument(
         "--moe_layers",
         type=str,
         default="5,11,17,23",
-        help="Comma-separated layer indices for MoE application",
+        help="Comma-separated vision layer indices for MoE application",
+    )
+    parser.add_argument(
+        "--text_moe_layers",
+        type=str,
+        default="8,11",
+        help="Comma-separated text layer indices for MoE application",
     )
     parser.add_argument("--no_use_fofs", action="store_false", help="Use fixed-A LoRA partitioning (default: True)")
     # testing
@@ -181,6 +195,7 @@ def main():
     parser.add_argument("--visual_path", type=str, default="ckpt/baseline")
     parser.add_argument("--visualize", action="store_true")
     parser.add_argument("--image_adapt_weight", type=float, default=0.1)
+    parser.add_argument("--text_adapt_weight", type=float, default=0.1)
     parser.add_argument("--save_path", default="ckpt/baseline")
     args = parser.parse_args()
     # ========================================================
@@ -222,23 +237,34 @@ def main():
         moe_layers = [int(x.strip()) for x in args.moe_layers.split(',') if x.strip() != ""]
     except Exception:
         moe_layers = [5, 11, 17, 23]
+    try:
+        text_moe_layers = [int(x.strip()) for x in args.text_moe_layers.split(',') if x.strip() != ""]
+    except Exception:
+        text_moe_layers = [8, 11]
 
     model = MoECLIP(
+        text_variant=args.text_variant,
         clip_model=clip_model,
         use_paa=args.no_use_paa,
         seg_proj_sharing_strategy=args.seg_proj_sharing_strategy,
         image_adapt_weight=args.image_adapt_weight,
+        text_adapt_weight=args.text_adapt_weight,
         moe_r=args.moe_r,
         moe_lora_alpha=args.moe_lora_alpha,
         moe_num_experts=args.moe_num_experts,
         moe_top_k=args.moe_top_k,
+        text_moe_r=args.text_moe_r,
+        text_moe_lora_alpha=args.text_moe_lora_alpha,
+        text_moe_num_experts=args.text_moe_num_experts,
+        text_moe_top_k=args.text_moe_top_k,
         moe_layers=moe_layers,
+        text_moe_layers=text_moe_layers,
         use_fofs=args.no_use_fofs,
         relu=args.relu,
     ).to(device)
     model.eval()
     # load checkpoints if exists
-    files = sorted(
+    files = [args.checkpoint] if args.checkpoint else sorted(
         glob(args.save_path + "/moe_epoch_*.pth"),
         key=extract_epoch_number
     )
@@ -249,6 +275,10 @@ def main():
     for checkpoint_path in files:
         logger.info(checkpoint_path)
         checkpoint = torch.load(checkpoint_path, map_location=device)
+        if checkpoint.get("text_variant", args.text_variant) != args.text_variant:
+            raise ValueError("Checkpoint uses a different text variant")
+        if args.checkpoint and not {"image_adapter", "text_adapter", "epoch"} <= checkpoint.keys():
+            raise ValueError("Expected trained image and text adapters in checkpoint")
         
         if "text_adapter" in checkpoint: 
             model.text_adapter.load_state_dict(checkpoint["text_adapter"])
@@ -260,6 +290,8 @@ def main():
             model.image_adapter.load_state_dict(checkpoint["image_adapter"])
 
         test_epoch = checkpoint["epoch"]
+        if args.expect_epoch is not None and args.expect_epoch != test_epoch:
+            raise ValueError(f"Expected epoch {args.expect_epoch}, loaded {test_epoch}")
         logger.info("-----------------------------------------------")
         logger.info(f"Successfully loaded model from epoch {test_epoch} from {checkpoint_path}")
         logger.info("-----------------------------------------------")
@@ -296,6 +328,8 @@ def main():
 
         combined_results = {"cls_names": [], "imgs_masks": [], "anomaly_maps": [], "path": []}
         for class_name, image_dataset in image_datasets.items():
+            if args.smoke:
+                image_dataset = torch.utils.data.Subset(image_dataset, [0])
             image_dataloader = torch.utils.data.DataLoader(
                 image_dataset, batch_size=args.batch_size, shuffle=False, **kwargs
             )
@@ -312,6 +346,11 @@ def main():
                     img_size=args.img_size,
                     dataset=args.dataset,
                 )
+            if args.smoke:
+                if not (np.isfinite(preds).all() and np.isfinite(preds_image).all()):
+                    raise RuntimeError("Nonfinite smoke-test predictions")
+                logger.info("Smoke test passed: reloaded checkpoint, finite pixel and image predictions")
+                return
             # ========================================================
             variant_indices = group_indices_by_variant(file_names)
             if args.visualize:
