@@ -1,0 +1,166 @@
+2026-12-03 13:34:46,049 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'Colon_cvc300', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-03 13:34:46,051 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-03 13:34:55,007 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-03 13:34:55,598 [INFO] -----------------------------------------------
+2026-12-03 13:34:55,599 [INFO] dataset: Colon_cvc300
+2026-12-03 13:34:55,599 [INFO] -----------------------------------------------
+2026-12-03 13:34:55,599 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 13:34:55,647 [INFO] -----------------------------------------------
+2026-12-03 13:34:55,647 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 13:34:55,647 [INFO] -----------------------------------------------
+2026-12-03 13:35:13,315 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.16    65.94      0.0      0.0  
+ Average      97.16    65.94      0.0      0.0  
+2026-12-03 13:35:13,315 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 13:35:13,399 [INFO] -----------------------------------------------
+2026-12-03 13:35:13,399 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 13:35:13,399 [INFO] -----------------------------------------------
+2026-12-03 13:35:29,711 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.84    63.55      0.0      0.0  
+ Average      96.84    63.55      0.0      0.0  
+2026-12-03 13:35:29,711 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 13:35:29,798 [INFO] -----------------------------------------------
+2026-12-03 13:35:29,798 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 13:35:29,798 [INFO] -----------------------------------------------
+2026-12-03 13:35:46,227 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.8     63.76      0.0      0.0  
+ Average      96.8     63.76      0.0      0.0  
+2026-12-03 13:35:46,227 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 13:35:46,320 [INFO] -----------------------------------------------
+2026-12-03 13:35:46,320 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 13:35:46,320 [INFO] -----------------------------------------------
+2026-12-03 13:36:02,759 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.63    57.73      0.0      0.0  
+ Average      96.63    57.73      0.0      0.0  
+2026-12-03 13:36:02,759 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 13:36:02,848 [INFO] -----------------------------------------------
+2026-12-03 13:36:02,848 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 13:36:02,848 [INFO] -----------------------------------------------
+2026-12-03 13:36:19,223 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.74    55.46      0.0      0.0  
+ Average      96.74    55.46      0.0      0.0  
+2026-12-03 13:36:19,224 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 13:36:19,317 [INFO] -----------------------------------------------
+2026-12-03 13:36:19,317 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 13:36:19,318 [INFO] -----------------------------------------------
+2026-12-03 13:36:35,849 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.4     52.01      0.0      0.0  
+ Average      96.4     52.01      0.0      0.0  
+2026-12-03 13:36:35,849 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 13:36:35,932 [INFO] -----------------------------------------------
+2026-12-03 13:36:35,933 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 13:36:35,933 [INFO] -----------------------------------------------
+2026-12-03 13:36:52,482 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.43    54.92      0.0      0.0  
+ Average      96.43    54.92      0.0      0.0  
+2026-12-03 13:36:52,482 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 13:36:52,563 [INFO] -----------------------------------------------
+2026-12-03 13:36:52,563 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 13:36:52,563 [INFO] -----------------------------------------------
+2026-12-03 13:37:09,198 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.89    57.9       0.0      0.0  
+ Average      96.89    57.9       0.0      0.0  
+2026-12-03 13:37:09,199 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 13:37:09,296 [INFO] -----------------------------------------------
+2026-12-03 13:37:09,297 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 13:37:09,297 [INFO] -----------------------------------------------
+2026-12-03 13:37:25,805 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.98    57.36      0.0      0.0  
+ Average      96.98    57.36      0.0      0.0  
+2026-12-03 13:37:25,805 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 13:37:25,884 [INFO] -----------------------------------------------
+2026-12-03 13:37:25,884 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 13:37:25,885 [INFO] -----------------------------------------------
+2026-12-03 13:37:42,346 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.29    59.96      0.0      0.0  
+ Average      97.29    59.96      0.0      0.0  
+2026-12-03 13:37:42,347 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 13:37:42,429 [INFO] -----------------------------------------------
+2026-12-03 13:37:42,429 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 13:37:42,430 [INFO] -----------------------------------------------
+2026-12-03 13:37:58,875 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.14    58.62      0.0      0.0  
+ Average      97.14    58.62      0.0      0.0  
+2026-12-03 13:37:58,875 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 13:37:58,958 [INFO] -----------------------------------------------
+2026-12-03 13:37:58,958 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 13:37:58,958 [INFO] -----------------------------------------------
+2026-12-03 13:38:15,273 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.37    57.81      0.0      0.0  
+ Average      97.37    57.81      0.0      0.0  
+2026-12-03 13:38:15,273 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 13:38:15,360 [INFO] -----------------------------------------------
+2026-12-03 13:38:15,360 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 13:38:15,361 [INFO] -----------------------------------------------
+2026-12-03 13:38:31,669 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.3     57.08      0.0      0.0  
+ Average      97.3     57.08      0.0      0.0  
+2026-12-03 13:38:31,669 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 13:38:31,756 [INFO] -----------------------------------------------
+2026-12-03 13:38:31,756 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 13:38:31,757 [INFO] -----------------------------------------------
+2026-12-03 13:38:48,169 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.33    59.56      0.0      0.0  
+ Average      97.33    59.56      0.0      0.0  
+2026-12-03 13:38:48,170 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 13:38:48,255 [INFO] -----------------------------------------------
+2026-12-03 13:38:48,255 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 13:38:48,256 [INFO] -----------------------------------------------
+2026-12-03 13:39:04,661 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.21    58.06      0.0      0.0  
+ Average      97.21    58.06      0.0      0.0  
+2026-12-03 13:39:04,662 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 13:39:04,748 [INFO] -----------------------------------------------
+2026-12-03 13:39:04,748 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 13:39:04,748 [INFO] -----------------------------------------------
+2026-12-03 13:39:21,089 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.09    53.49      0.0      0.0  
+ Average      97.09    53.49      0.0      0.0  
+2026-12-03 13:39:21,089 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 13:39:21,177 [INFO] -----------------------------------------------
+2026-12-03 13:39:21,177 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 13:39:21,177 [INFO] -----------------------------------------------
+2026-12-03 13:39:37,616 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.1     56.3       0.0      0.0  
+ Average      97.1     56.3       0.0      0.0  
+2026-12-03 13:39:37,616 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 13:39:37,700 [INFO] -----------------------------------------------
+2026-12-03 13:39:37,700 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 13:39:37,700 [INFO] -----------------------------------------------
+2026-12-03 13:39:54,220 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.09    53.38      0.0      0.0  
+ Average      97.09    53.38      0.0      0.0  
+2026-12-03 13:39:54,220 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 13:39:54,310 [INFO] -----------------------------------------------
+2026-12-03 13:39:54,310 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 13:39:54,310 [INFO] -----------------------------------------------
+2026-12-03 13:40:10,759 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      96.96    55.6       0.0      0.0  
+ Average      96.96    55.6       0.0      0.0  
+2026-12-03 13:40:10,759 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 13:40:10,843 [INFO] -----------------------------------------------
+2026-12-03 13:40:10,843 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 13:40:10,843 [INFO] -----------------------------------------------
+2026-12-03 13:40:27,328 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+ CVC-300      97.01    54.21      0.0      0.0  
+ Average      97.01    54.21      0.0      0.0  

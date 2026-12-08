@@ -6,7 +6,7 @@ rem Keep the trainable vision seg/det projections for a fair V1 comparison.
 rem Text: shared pool, 4 experts, Top-2, layers 8 and 11; 20 epochs.
 pushd "%~dp0"
 call conda activate moeclip
-set "CUDA_VISIBLE_DEVICES=0"
+set "CUDA_VISIBLE_DEVICES=1"
 
 set "CKPT_VISA=ckpt\v1_text_only\VisA"
 set "CKPT_MVTEC=ckpt\v1_text_only\MVTec"

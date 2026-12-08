@@ -1,0 +1,166 @@
+2026-12-03 05:48:30,957 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'Liver', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-03 05:48:30,958 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-03 05:48:43,674 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-03 05:48:44,316 [INFO] -----------------------------------------------
+2026-12-03 05:48:44,316 [INFO] dataset: Liver
+2026-12-03 05:48:44,317 [INFO] -----------------------------------------------
+2026-12-03 05:48:44,317 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 05:48:44,654 [INFO] -----------------------------------------------
+2026-12-03 05:48:44,654 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 05:48:44,654 [INFO] -----------------------------------------------
+2026-12-03 05:57:02,171 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      96.55    7.62      70.21    59.78 
+ Average      96.55    7.62      70.21    59.78 
+2026-12-03 05:57:02,171 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 05:57:02,676 [INFO] -----------------------------------------------
+2026-12-03 05:57:02,676 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 05:57:02,677 [INFO] -----------------------------------------------
+2026-12-03 06:04:55,436 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      96.59    7.02      69.34    58.25 
+ Average      96.59    7.02      69.34    58.25 
+2026-12-03 06:04:55,436 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 06:04:55,867 [INFO] -----------------------------------------------
+2026-12-03 06:04:55,868 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 06:04:55,868 [INFO] -----------------------------------------------
+2026-12-03 06:12:59,431 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      96.76    6.87      66.53    56.61 
+ Average      96.76    6.87      66.53    56.61 
+2026-12-03 06:12:59,432 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 06:13:00,055 [INFO] -----------------------------------------------
+2026-12-03 06:13:00,056 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 06:13:00,056 [INFO] -----------------------------------------------
+2026-12-03 06:20:47,973 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.04    7.48      67.28    57.65 
+ Average      97.04    7.48      67.28    57.65 
+2026-12-03 06:20:47,973 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 06:20:48,528 [INFO] -----------------------------------------------
+2026-12-03 06:20:48,529 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 06:20:48,529 [INFO] -----------------------------------------------
+2026-12-03 06:28:48,523 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.02    7.19      62.16    54.79 
+ Average      97.02    7.19      62.16    54.79 
+2026-12-03 06:28:48,523 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 06:28:48,990 [INFO] -----------------------------------------------
+2026-12-03 06:28:48,990 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 06:28:48,991 [INFO] -----------------------------------------------
+2026-12-03 06:36:40,303 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      96.97    6.94      62.47    54.43 
+ Average      96.97    6.94      62.47    54.43 
+2026-12-03 06:36:40,303 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 06:36:40,654 [INFO] -----------------------------------------------
+2026-12-03 06:36:40,654 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 06:36:40,654 [INFO] -----------------------------------------------
+2026-12-03 06:44:31,307 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.03    7.07      62.94    54.55 
+ Average      97.03    7.07      62.94    54.55 
+2026-12-03 06:44:31,308 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 06:44:31,663 [INFO] -----------------------------------------------
+2026-12-03 06:44:31,663 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 06:44:31,663 [INFO] -----------------------------------------------
+2026-12-03 06:52:21,141 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.28    7.83      63.98    55.46 
+ Average      97.28    7.83      63.98    55.46 
+2026-12-03 06:52:21,141 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 06:52:21,489 [INFO] -----------------------------------------------
+2026-12-03 06:52:21,490 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 06:52:21,490 [INFO] -----------------------------------------------
+2026-12-03 07:00:08,850 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.22    7.55      63.7     55.13 
+ Average      97.22    7.55      63.7     55.13 
+2026-12-03 07:00:08,850 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 07:00:09,094 [INFO] -----------------------------------------------
+2026-12-03 07:00:09,095 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 07:00:09,095 [INFO] -----------------------------------------------
+2026-12-03 07:08:03,268 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.42    8.25      62.41    54.42 
+ Average      97.42    8.25      62.41    54.42 
+2026-12-03 07:08:03,269 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 07:08:03,613 [INFO] -----------------------------------------------
+2026-12-03 07:08:03,614 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 07:08:03,614 [INFO] -----------------------------------------------
+2026-12-03 07:16:04,616 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.23    7.52      63.16    54.92 
+ Average      97.23    7.52      63.16    54.92 
+2026-12-03 07:16:04,617 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 07:16:04,852 [INFO] -----------------------------------------------
+2026-12-03 07:16:04,852 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 07:16:04,853 [INFO] -----------------------------------------------
+2026-12-03 07:24:00,097 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.23    7.32      62.42    54.0  
+ Average      97.23    7.32      62.42    54.0  
+2026-12-03 07:24:00,098 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 07:24:00,446 [INFO] -----------------------------------------------
+2026-12-03 07:24:00,447 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 07:24:00,447 [INFO] -----------------------------------------------
+2026-12-03 07:31:49,250 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.23    7.41      62.39    53.92 
+ Average      97.23    7.41      62.39    53.92 
+2026-12-03 07:31:49,250 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 07:31:49,613 [INFO] -----------------------------------------------
+2026-12-03 07:31:49,613 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 07:31:49,614 [INFO] -----------------------------------------------
+2026-12-03 07:39:36,861 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.31    7.45      62.26    53.61 
+ Average      97.31    7.45      62.26    53.61 
+2026-12-03 07:39:36,861 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 07:39:37,234 [INFO] -----------------------------------------------
+2026-12-03 07:39:37,234 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 07:39:37,235 [INFO] -----------------------------------------------
+2026-12-03 07:47:36,370 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.21    7.16      62.76    53.26 
+ Average      97.21    7.16      62.76    53.26 
+2026-12-03 07:47:36,371 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 07:47:36,769 [INFO] -----------------------------------------------
+2026-12-03 07:47:36,769 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 07:47:36,769 [INFO] -----------------------------------------------
+2026-12-03 07:55:25,816 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.16    6.97      61.91    52.45 
+ Average      97.16    6.97      61.91    52.45 
+2026-12-03 07:55:25,816 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 07:55:26,217 [INFO] -----------------------------------------------
+2026-12-03 07:55:26,217 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 07:55:26,218 [INFO] -----------------------------------------------
+2026-12-03 08:03:24,905 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.31    7.58      65.02    55.19 
+ Average      97.31    7.58      65.02    55.19 
+2026-12-03 08:03:24,906 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 08:03:25,140 [INFO] -----------------------------------------------
+2026-12-03 08:03:25,140 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 08:03:25,141 [INFO] -----------------------------------------------
+2026-12-03 08:11:17,036 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.39    7.92      66.17    55.87 
+ Average      97.39    7.92      66.17    55.87 
+2026-12-03 08:11:17,036 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 08:11:17,426 [INFO] -----------------------------------------------
+2026-12-03 08:11:17,427 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 08:11:17,427 [INFO] -----------------------------------------------
+2026-12-03 08:19:22,555 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.38    7.72      65.38    55.59 
+ Average      97.38    7.72      65.38    55.59 
+2026-12-03 08:19:22,556 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 08:19:22,789 [INFO] -----------------------------------------------
+2026-12-03 08:19:22,790 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 08:19:22,790 [INFO] -----------------------------------------------
+2026-12-03 08:27:13,919 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Liver      97.44    7.97      65.61    55.38 
+ Average      97.44    7.97      65.61    55.38 

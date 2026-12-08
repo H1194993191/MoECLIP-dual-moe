@@ -1,0 +1,166 @@
+2026-12-03 08:27:28,135 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'Retina', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-03 08:27:28,138 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-03 08:27:37,294 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-03 08:27:37,897 [INFO] -----------------------------------------------
+2026-12-03 08:27:37,897 [INFO] dataset: Retina
+2026-12-03 08:27:37,898 [INFO] -----------------------------------------------
+2026-12-03 08:27:37,898 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 08:27:37,956 [INFO] -----------------------------------------------
+2026-12-03 08:27:37,956 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 08:27:37,957 [INFO] -----------------------------------------------
+2026-12-03 08:39:04,539 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.4     49.86     79.59    78.55 
+ Average      94.4     49.86     79.59    78.55 
+2026-12-03 08:39:04,539 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 08:39:04,850 [INFO] -----------------------------------------------
+2026-12-03 08:39:04,851 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 08:39:04,851 [INFO] -----------------------------------------------
+2026-12-03 08:49:34,719 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.06    59.67     81.67    80.98 
+ Average      95.06    59.67     81.67    80.98 
+2026-12-03 08:49:34,720 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 08:49:35,055 [INFO] -----------------------------------------------
+2026-12-03 08:49:35,056 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 08:49:35,056 [INFO] -----------------------------------------------
+2026-12-03 08:59:41,844 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.27    60.59     82.76    81.87 
+ Average      95.27    60.59     82.76    81.87 
+2026-12-03 08:59:41,845 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 08:59:42,133 [INFO] -----------------------------------------------
+2026-12-03 08:59:42,133 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 08:59:42,134 [INFO] -----------------------------------------------
+2026-12-03 09:09:38,785 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.12    62.93     82.61    82.12 
+ Average      95.12    62.93     82.61    82.12 
+2026-12-03 09:09:38,786 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 09:09:39,076 [INFO] -----------------------------------------------
+2026-12-03 09:09:39,077 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 09:09:39,077 [INFO] -----------------------------------------------
+2026-12-03 09:19:48,182 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      93.52    64.7      85.05    84.82 
+ Average      93.52    64.7      85.05    84.82 
+2026-12-03 09:19:48,182 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 09:19:48,437 [INFO] -----------------------------------------------
+2026-12-03 09:19:48,437 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 09:19:48,439 [INFO] -----------------------------------------------
+2026-12-03 09:29:49,610 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.14    64.02     85.09    84.66 
+ Average      94.14    64.02     85.09    84.66 
+2026-12-03 09:29:49,611 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 09:29:49,895 [INFO] -----------------------------------------------
+2026-12-03 09:29:49,895 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 09:29:49,896 [INFO] -----------------------------------------------
+2026-12-03 09:40:09,323 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.95    63.42     84.68    84.56 
+ Average      94.95    63.42     84.68    84.56 
+2026-12-03 09:40:09,323 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 09:40:09,567 [INFO] -----------------------------------------------
+2026-12-03 09:40:09,567 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 09:40:09,567 [INFO] -----------------------------------------------
+2026-12-03 09:50:07,716 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.38    63.31     85.0     84.62 
+ Average      95.38    63.31     85.0     84.62 
+2026-12-03 09:50:07,717 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 09:50:07,980 [INFO] -----------------------------------------------
+2026-12-03 09:50:07,981 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 09:50:07,981 [INFO] -----------------------------------------------
+2026-12-03 10:00:18,170 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.44    64.05     85.65    85.58 
+ Average      94.44    64.05     85.65    85.58 
+2026-12-03 10:00:18,171 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 10:00:18,401 [INFO] -----------------------------------------------
+2026-12-03 10:00:18,402 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 10:00:18,402 [INFO] -----------------------------------------------
+2026-12-03 10:10:33,068 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.08    68.53     87.96    87.64 
+ Average      95.08    68.53     87.96    87.64 
+2026-12-03 10:10:33,068 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 10:10:33,406 [INFO] -----------------------------------------------
+2026-12-03 10:10:33,406 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 10:10:33,407 [INFO] -----------------------------------------------
+2026-12-03 10:20:46,749 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.6     67.7      87.19    86.64 
+ Average      95.6     67.7      87.19    86.64 
+2026-12-03 10:20:46,750 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 10:20:47,032 [INFO] -----------------------------------------------
+2026-12-03 10:20:47,033 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 10:20:47,033 [INFO] -----------------------------------------------
+2026-12-03 10:30:45,597 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      92.85    69.31     88.6     88.12 
+ Average      92.85    69.31     88.6     88.12 
+2026-12-03 10:30:45,597 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 10:30:45,849 [INFO] -----------------------------------------------
+2026-12-03 10:30:45,849 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 10:30:45,850 [INFO] -----------------------------------------------
+2026-12-03 10:40:50,904 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      93.5     66.17     87.03    86.92 
+ Average      93.5     66.17     87.03    86.92 
+2026-12-03 10:40:50,904 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 10:40:51,173 [INFO] -----------------------------------------------
+2026-12-03 10:40:51,173 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 10:40:51,174 [INFO] -----------------------------------------------
+2026-12-03 10:51:00,576 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.49    65.27     87.51    87.13 
+ Average      94.49    65.27     87.51    87.13 
+2026-12-03 10:51:00,577 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 10:51:00,846 [INFO] -----------------------------------------------
+2026-12-03 10:51:00,847 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 10:51:00,847 [INFO] -----------------------------------------------
+2026-12-03 11:01:02,014 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.88    64.71     87.12    86.74 
+ Average      94.88    64.71     87.12    86.74 
+2026-12-03 11:01:02,015 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 11:01:02,259 [INFO] -----------------------------------------------
+2026-12-03 11:01:02,259 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 11:01:02,260 [INFO] -----------------------------------------------
+2026-12-03 11:10:50,375 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      94.66    65.06     87.24    86.67 
+ Average      94.66    65.06     87.24    86.67 
+2026-12-03 11:10:50,375 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 11:10:50,606 [INFO] -----------------------------------------------
+2026-12-03 11:10:50,606 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 11:10:50,606 [INFO] -----------------------------------------------
+2026-12-03 11:20:55,860 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.39    61.63     85.83    85.54 
+ Average      95.39    61.63     85.83    85.54 
+2026-12-03 11:20:55,861 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 11:20:56,106 [INFO] -----------------------------------------------
+2026-12-03 11:20:56,107 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 11:20:56,107 [INFO] -----------------------------------------------
+2026-12-03 11:30:46,630 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.7     63.32     86.81    86.48 
+ Average      95.7     63.32     86.81    86.48 
+2026-12-03 11:30:46,630 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 11:30:46,914 [INFO] -----------------------------------------------
+2026-12-03 11:30:46,915 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 11:30:46,915 [INFO] -----------------------------------------------
+2026-12-03 11:40:52,319 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.5     61.52     85.87    85.57 
+ Average      95.5     61.52     85.87    85.57 
+2026-12-03 11:40:52,319 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 11:40:52,561 [INFO] -----------------------------------------------
+2026-12-03 11:40:52,561 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 11:40:52,562 [INFO] -----------------------------------------------
+2026-12-03 11:50:38,146 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  Retina      95.86    65.09     87.37    86.84 
+ Average      95.86    65.09     87.37    86.84 

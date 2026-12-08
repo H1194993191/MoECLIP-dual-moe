@@ -1,0 +1,166 @@
+2026-12-03 11:51:35,805 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'Colon_clinicDB', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-03 11:51:35,805 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-03 11:51:44,739 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-03 11:51:45,350 [INFO] -----------------------------------------------
+2026-12-03 11:51:45,350 [INFO] dataset: Colon_clinicDB
+2026-12-03 11:51:45,350 [INFO] -----------------------------------------------
+2026-12-03 11:51:45,350 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 11:51:45,399 [INFO] -----------------------------------------------
+2026-12-03 11:51:45,399 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 11:51:45,399 [INFO] -----------------------------------------------
+2026-12-03 11:55:01,621 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.06    52.46      0.0      0.0  
+       Average    89.06    52.46      0.0      0.0  
+2026-12-03 11:55:01,622 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 11:55:01,777 [INFO] -----------------------------------------------
+2026-12-03 11:55:01,777 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 11:55:01,778 [INFO] -----------------------------------------------
+2026-12-03 11:58:12,090 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    88.79    50.5       0.0      0.0  
+       Average    88.79    50.5       0.0      0.0  
+2026-12-03 11:58:12,090 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 11:58:12,316 [INFO] -----------------------------------------------
+2026-12-03 11:58:12,316 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 11:58:12,317 [INFO] -----------------------------------------------
+2026-12-03 12:01:22,232 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.27    51.76      0.0      0.0  
+       Average    89.27    51.76      0.0      0.0  
+2026-12-03 12:01:22,233 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 12:01:22,444 [INFO] -----------------------------------------------
+2026-12-03 12:01:22,444 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 12:01:22,444 [INFO] -----------------------------------------------
+2026-12-03 12:04:32,270 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.21    50.47      0.0      0.0  
+       Average    89.21    50.47      0.0      0.0  
+2026-12-03 12:04:32,271 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 12:04:32,476 [INFO] -----------------------------------------------
+2026-12-03 12:04:32,476 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 12:04:32,477 [INFO] -----------------------------------------------
+2026-12-03 12:07:43,124 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.62    51.29      0.0      0.0  
+       Average    89.62    51.29      0.0      0.0  
+2026-12-03 12:07:43,124 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 12:07:43,360 [INFO] -----------------------------------------------
+2026-12-03 12:07:43,361 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 12:07:43,361 [INFO] -----------------------------------------------
+2026-12-03 12:10:53,345 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    88.75    47.61      0.0      0.0  
+       Average    88.75    47.61      0.0      0.0  
+2026-12-03 12:10:53,345 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 12:10:53,557 [INFO] -----------------------------------------------
+2026-12-03 12:10:53,558 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 12:10:53,558 [INFO] -----------------------------------------------
+2026-12-03 12:14:04,026 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    88.95    49.53      0.0      0.0  
+       Average    88.95    49.53      0.0      0.0  
+2026-12-03 12:14:04,026 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 12:14:04,233 [INFO] -----------------------------------------------
+2026-12-03 12:14:04,233 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 12:14:04,233 [INFO] -----------------------------------------------
+2026-12-03 12:17:15,236 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.17    50.39      0.0      0.0  
+       Average    89.17    50.39      0.0      0.0  
+2026-12-03 12:17:15,236 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 12:17:15,443 [INFO] -----------------------------------------------
+2026-12-03 12:17:15,444 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 12:17:15,444 [INFO] -----------------------------------------------
+2026-12-03 12:20:25,446 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.44    50.38      0.0      0.0  
+       Average    89.44    50.38      0.0      0.0  
+2026-12-03 12:20:25,447 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 12:20:25,682 [INFO] -----------------------------------------------
+2026-12-03 12:20:25,683 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 12:20:25,683 [INFO] -----------------------------------------------
+2026-12-03 12:23:35,095 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.57    50.91      0.0      0.0  
+       Average    89.57    50.91      0.0      0.0  
+2026-12-03 12:23:35,095 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 12:23:35,293 [INFO] -----------------------------------------------
+2026-12-03 12:23:35,293 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 12:23:35,293 [INFO] -----------------------------------------------
+2026-12-03 12:26:45,094 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.13    49.03      0.0      0.0  
+       Average    89.13    49.03      0.0      0.0  
+2026-12-03 12:26:45,095 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 12:26:45,300 [INFO] -----------------------------------------------
+2026-12-03 12:26:45,300 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 12:26:45,300 [INFO] -----------------------------------------------
+2026-12-03 12:29:54,466 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.27    48.46      0.0      0.0  
+       Average    89.27    48.46      0.0      0.0  
+2026-12-03 12:29:54,467 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 12:29:54,679 [INFO] -----------------------------------------------
+2026-12-03 12:29:54,679 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 12:29:54,679 [INFO] -----------------------------------------------
+2026-12-03 12:33:04,144 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.18    49.21      0.0      0.0  
+       Average    89.18    49.21      0.0      0.0  
+2026-12-03 12:33:04,145 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 12:33:04,353 [INFO] -----------------------------------------------
+2026-12-03 12:33:04,353 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 12:33:04,354 [INFO] -----------------------------------------------
+2026-12-03 12:36:14,274 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.54    50.28      0.0      0.0  
+       Average    89.54    50.28      0.0      0.0  
+2026-12-03 12:36:14,275 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 12:36:14,506 [INFO] -----------------------------------------------
+2026-12-03 12:36:14,506 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 12:36:14,506 [INFO] -----------------------------------------------
+2026-12-03 12:39:24,422 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.52    50.52      0.0      0.0  
+       Average    89.52    50.52      0.0      0.0  
+2026-12-03 12:39:24,423 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 12:39:24,661 [INFO] -----------------------------------------------
+2026-12-03 12:39:24,661 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 12:39:24,662 [INFO] -----------------------------------------------
+2026-12-03 12:42:34,894 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.41    49.22      0.0      0.0  
+       Average    89.41    49.22      0.0      0.0  
+2026-12-03 12:42:34,894 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 12:42:35,128 [INFO] -----------------------------------------------
+2026-12-03 12:42:35,129 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 12:42:35,129 [INFO] -----------------------------------------------
+2026-12-03 12:45:45,491 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.55    51.67      0.0      0.0  
+       Average    89.55    51.67      0.0      0.0  
+2026-12-03 12:45:45,491 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 12:45:45,721 [INFO] -----------------------------------------------
+2026-12-03 12:45:45,722 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 12:45:45,722 [INFO] -----------------------------------------------
+2026-12-03 12:48:57,049 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.67    51.78      0.0      0.0  
+       Average    89.67    51.78      0.0      0.0  
+2026-12-03 12:48:57,050 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 12:48:57,261 [INFO] -----------------------------------------------
+2026-12-03 12:48:57,262 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 12:48:57,262 [INFO] -----------------------------------------------
+2026-12-03 12:52:06,983 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.84    52.9       0.0      0.0  
+       Average    89.84    52.9       0.0      0.0  
+2026-12-03 12:52:06,984 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 12:52:07,214 [INFO] -----------------------------------------------
+2026-12-03 12:52:07,215 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 12:52:07,215 [INFO] -----------------------------------------------
+2026-12-03 12:55:16,868 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    89.69    52.25      0.0      0.0  
+       Average    89.69    52.25      0.0      0.0  

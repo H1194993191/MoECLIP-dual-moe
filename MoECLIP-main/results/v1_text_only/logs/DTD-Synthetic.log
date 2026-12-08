@@ -1,0 +1,386 @@
+2026-12-02 20:26:33,947 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'DTD-Synthetic', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-02 20:26:33,948 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-02 20:26:43,126 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-02 20:26:43,721 [INFO] -----------------------------------------------
+2026-12-02 20:26:43,721 [INFO] dataset: DTD-Synthetic
+2026-12-02 20:26:43,722 [INFO] -----------------------------------------------
+2026-12-02 20:26:43,722 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-02 20:26:43,779 [INFO] -----------------------------------------------
+2026-12-02 20:26:43,779 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-02 20:26:43,780 [INFO] -----------------------------------------------
+2026-12-02 20:33:01,099 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC image AP
+   Blotchy    99.28       68.59    92.94     98.14
+   Fibrous    99.38       71.31    99.88     99.97
+   Marbled    99.16       67.91    97.56     99.46
+    Matted    98.39       48.61    88.48     96.96
+      Mesh    93.79       49.76    83.85     93.44
+Perforated    93.13       48.34    78.81      94.5
+Stratified    99.38       74.16    93.44     98.61
+ Woven_001    99.68        69.6    96.81     98.93
+ Woven_068    98.41        53.9    96.45     98.23
+ Woven_104    97.24       66.08    96.63     99.21
+ Woven_125    99.43       72.19    99.43     99.86
+ Woven_127    94.59       54.53    95.44     96.62
+   Average   97.655   62.081667    93.31   97.8275
+2026-12-02 20:33:01,112 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-02 20:33:01,277 [INFO] -----------------------------------------------
+2026-12-02 20:33:01,277 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-02 20:33:01,278 [INFO] -----------------------------------------------
+2026-12-02 20:39:03,489 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP 
+   Blotchy      99.19      67.15      94.0      98.44
+   Fibrous       99.4      71.08     99.94      99.98
+   Marbled      99.27      67.88     98.88      99.77
+    Matted      98.44      52.44     91.08      97.71
+      Mesh       94.3       49.7     86.08      94.81
+Perforated      95.46      53.53     80.25      95.07
+Stratified      99.48      72.95     93.69      98.67
+ Woven_001      99.69      68.65     98.19      99.36
+ Woven_068      98.53      54.01     96.97      98.54
+ Woven_104      97.55      66.74     98.13      99.59
+ Woven_125       99.4      70.29     99.68      99.92
+ Woven_127      95.16      56.31     97.38      98.15
+   Average  97.989167  62.560833   94.5225  98.334167
+2026-12-02 20:39:03,489 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-02 20:39:03,621 [INFO] -----------------------------------------------
+2026-12-02 20:39:03,622 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-02 20:39:03,622 [INFO] -----------------------------------------------
+2026-12-02 20:45:05,092 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC image AP
+   Blotchy      99.11      66.58     91.5    97.83 
+   Fibrous      99.28      69.48    99.38    99.85 
+   Marbled       99.2      67.57    98.75    99.74 
+    Matted      97.71      48.36    88.54    97.08 
+      Mesh      94.37      48.69     83.3    93.39 
+Perforated      94.28      51.87     80.0    95.09 
+Stratified      99.45      72.52    94.94     98.9 
+ Woven_001      99.71      69.54    98.14    99.34 
+ Woven_068      98.29      54.28     95.9    98.03 
+ Woven_104      96.94      65.65     97.0    99.33 
+ Woven_125      99.39      69.77    99.49    99.88 
+ Woven_127      95.08      57.87    97.28    98.02 
+   Average  97.734167  61.848333   93.685    98.04 
+2026-12-02 20:45:05,092 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-02 20:45:05,262 [INFO] -----------------------------------------------
+2026-12-02 20:45:05,262 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-02 20:45:05,262 [INFO] -----------------------------------------------
+2026-12-02 20:51:07,821 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP
+   Blotchy       99.0      65.68       90.5    97.53
+   Fibrous      99.24      68.67      98.81    99.71
+   Marbled       99.3      68.47       99.0    99.79
+    Matted      97.53      49.85       90.0    97.47
+      Mesh      94.26      49.36      82.67    93.14
+Perforated      94.52      53.14      81.56     95.5
+Stratified      99.45      72.77      94.94     98.9
+ Woven_001      99.72      70.25      97.57    99.15
+ Woven_068      98.25      54.19      94.91    97.52
+ Woven_104      96.84      65.27      97.19    99.37
+ Woven_125      99.44      70.08      99.49    99.88
+ Woven_127      95.14      57.85      96.94    97.59
+   Average  97.724167  62.131667  93.631667  97.9625
+2026-12-02 20:51:07,821 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-02 20:51:07,967 [INFO] -----------------------------------------------
+2026-12-02 20:51:07,967 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-02 20:51:07,968 [INFO] -----------------------------------------------
+2026-12-02 20:57:14,858 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP
+   Blotchy      98.76      64.48      90.38   97.48 
+   Fibrous      98.94      68.03      96.63   99.19 
+   Marbled      99.24      68.22      99.31   99.85 
+    Matted      95.92      43.39      83.29   95.61 
+      Mesh       93.4      47.95      81.46   92.67 
+Perforated      94.03      52.55      83.19   95.94 
+Stratified      99.39      71.05      94.88   98.88 
+ Woven_001      99.72      70.37      97.38   99.12 
+ Woven_068      97.23      52.11      90.97   95.44 
+ Woven_104      96.05      63.45      95.75   99.04 
+ Woven_125      99.32       68.8      99.37   99.85 
+ Woven_127      94.78      55.19      94.77   96.09 
+   Average  97.231667  60.465833  92.281667   97.43 
+2026-12-02 20:57:14,859 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-02 20:57:14,990 [INFO] -----------------------------------------------
+2026-12-02 20:57:14,991 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-02 20:57:14,993 [INFO] -----------------------------------------------
+2026-12-02 21:03:16,400 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP
+   Blotchy      98.99      65.98       93.5   98.35 
+   Fibrous      99.04      68.01      97.25   99.33 
+   Marbled      99.34       68.7      99.63   99.91 
+    Matted       96.6      45.84      86.01   96.34 
+      Mesh      94.45      49.72      82.57   93.01 
+Perforated      94.96      54.74      85.25   96.47 
+Stratified      99.44      70.05      95.87   99.08 
+ Woven_001      99.73      70.44       96.9   98.99 
+ Woven_068      97.91      53.81      91.59   95.75 
+ Woven_104      96.27      62.81      96.12   99.14 
+ Woven_125      99.42      69.38       99.3   99.84 
+ Woven_127       95.0      55.35      95.05   96.43 
+   Average  97.595833  61.235833  93.253333   97.72 
+2026-12-02 21:03:16,401 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-02 21:03:16,561 [INFO] -----------------------------------------------
+2026-12-02 21:03:16,562 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-02 21:03:16,562 [INFO] -----------------------------------------------
+2026-12-02 21:09:16,861 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+   Blotchy      98.97    65.86      92.81      98.17
+   Fibrous      99.23    69.32      98.94      99.74
+   Marbled      99.36    69.31      99.44      99.87
+    Matted      97.76    49.14      90.32      97.54
+      Mesh      95.62    51.19      85.49      94.27
+Perforated      93.94    54.27      83.69      96.12
+Stratified      99.48    72.07      95.69      99.03
+ Woven_001      99.74    70.79      97.24       99.1
+ Woven_068       98.1    55.36      92.75      96.38
+ Woven_104       95.8    63.07      95.81      99.05
+ Woven_125      99.41    69.96      99.05      99.79
+ Woven_127      95.33    57.71      96.19      97.26
+   Average  97.728333  62.3375  93.951667  98.026667
+2026-12-02 21:09:16,861 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-02 21:09:16,998 [INFO] -----------------------------------------------
+2026-12-02 21:09:16,998 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-02 21:09:16,999 [INFO] -----------------------------------------------
+2026-12-02 21:15:17,300 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+   Blotchy      99.06    66.9       93.75      98.38
+   Fibrous      99.29   69.98       98.81      99.72
+   Marbled      99.41   69.78       99.81      99.95
+    Matted      98.11   50.77       92.03      98.02
+      Mesh      96.07   51.11       84.65      93.87
+Perforated      94.19   53.58       82.88      95.85
+Stratified      99.51   72.25       96.12      99.13
+ Woven_001      99.72   70.37       96.81      98.97
+ Woven_068       98.2   55.13       93.05      96.58
+ Woven_104      96.16   63.63       97.06      99.35
+ Woven_125      99.43   70.22       99.18      99.82
+ Woven_127      95.45    58.5       96.36       97.3
+   Average  97.883333  62.685   94.209167  98.078333
+2026-12-02 21:15:17,301 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-02 21:15:17,433 [INFO] -----------------------------------------------
+2026-12-02 21:15:17,434 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-02 21:15:17,434 [INFO] -----------------------------------------------
+2026-12-02 21:21:16,455 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+   Blotchy      99.14   67.57       95.37       98.8
+   Fibrous      99.31   69.62       99.31      99.84
+   Marbled      99.45   70.16       100.0      100.0
+    Matted      98.26   54.46       92.41      98.22
+      Mesh      95.17   50.89       84.41      93.84
+Perforated       93.8   54.26       82.31      95.79
+Stratified      99.53   71.82       96.63      99.23
+ Woven_001      99.73   70.56        96.9      98.98
+ Woven_068       98.2   56.18       93.55      96.74
+ Woven_104      96.15   64.05       96.81      99.28
+ Woven_125      99.43   70.27       99.43      99.87
+ Woven_127      95.42   61.32       96.92      97.74
+   Average  97.799167   63.43   94.504167  98.194167
+2026-12-02 21:21:16,455 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-02 21:21:16,592 [INFO] -----------------------------------------------
+2026-12-02 21:21:16,592 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-02 21:21:16,592 [INFO] -----------------------------------------------
+2026-12-02 21:27:15,948 [INFO] final results:
+class name pixel AUC  pixel AP image AUC  image AP 
+   Blotchy      99.08     66.9     94.06      98.47
+   Fibrous      99.27     69.5     99.25      99.83
+   Marbled      99.45    69.97     100.0      100.0
+    Matted      97.94    52.18     91.71      97.97
+      Mesh       95.7    51.61     84.83      93.98
+Perforated      95.37    56.61     86.44      96.73
+Stratified      99.53    70.69     96.81      99.27
+ Woven_001      99.73    70.85      97.0      99.02
+ Woven_068      98.24    56.35     93.55      96.75
+ Woven_104      96.49    64.07     96.94      99.32
+ Woven_125      99.45    69.91      99.3      99.85
+ Woven_127      95.28    58.17     95.34      96.56
+   Average  97.960833  63.0675   94.6025  98.145833
+2026-12-02 21:27:15,949 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-02 21:27:16,110 [INFO] -----------------------------------------------
+2026-12-02 21:27:16,110 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-02 21:27:16,110 [INFO] -----------------------------------------------
+2026-12-02 21:33:15,917 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP
+   Blotchy      99.09      66.83      93.06    98.26
+   Fibrous      99.24      68.88      99.12     99.8
+   Marbled      99.46      70.09      100.0    100.0
+    Matted      98.05       51.9      90.76    97.75
+      Mesh      96.48       51.8      84.83    93.98
+Perforated      95.74       56.8      86.81    96.81
+Stratified      99.55      71.22      96.81    99.26
+ Woven_001      99.74       71.1      97.81    99.26
+ Woven_068      98.51      57.16      95.16    97.55
+ Woven_104      97.06      65.09      97.63    99.47
+ Woven_125       99.5       70.6      99.81    99.95
+ Woven_127      95.52      60.31      95.97    97.12
+   Average  98.161667  63.481667  94.814167  98.2675
+2026-12-02 21:33:15,918 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-02 21:33:16,057 [INFO] -----------------------------------------------
+2026-12-02 21:33:16,058 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-02 21:33:16,059 [INFO] -----------------------------------------------
+2026-12-02 21:39:16,745 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC   image AP 
+   Blotchy     98.59      61.85      86.87      96.65
+   Fibrous     98.97       66.8      97.94       99.5
+   Marbled     99.42      69.15      99.69      99.92
+    Matted     96.99      48.13      86.84      96.54
+      Mesh      96.1      51.88      83.54      93.47
+Perforated     97.02      58.91      87.25      96.96
+Stratified     99.56      71.57      98.44      99.65
+ Woven_001     99.73       71.1      97.62       99.2
+ Woven_068     98.45      55.63      96.87      98.32
+ Woven_104     97.45      65.74      97.75      99.51
+ Woven_125     99.47      69.23      100.0      100.0
+ Woven_127     95.84      59.84      96.17      97.22
+   Average   98.1325  62.485833  94.081667  98.078333
+2026-12-02 21:39:16,746 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-02 21:39:16,884 [INFO] -----------------------------------------------
+2026-12-02 21:39:16,885 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-02 21:39:16,885 [INFO] -----------------------------------------------
+2026-12-02 21:45:15,547 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+   Blotchy      98.88      64.67       87.5      96.78
+   Fibrous      99.26      69.88      98.56      99.67
+   Marbled      99.46      70.41      99.88      99.97
+    Matted       98.0      51.43      89.81      97.24
+      Mesh      96.71      52.71      84.72      93.98
+Perforated      96.74      58.51      86.38      96.74
+Stratified      99.57      72.53      97.13      99.34
+ Woven_001      99.74      71.72       98.0      99.32
+ Woven_068      98.63      57.26       96.1      97.99
+ Woven_104      97.07      65.35      97.31      99.41
+ Woven_125       99.5      70.65      100.0      100.0
+ Woven_127      95.82      60.94      95.98      97.11
+   Average  98.281667  63.838333  94.280833  98.129167
+2026-12-02 21:45:15,547 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-02 21:45:15,679 [INFO] -----------------------------------------------
+2026-12-02 21:45:15,679 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-02 21:45:15,680 [INFO] -----------------------------------------------
+2026-12-02 21:51:14,108 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC  image AP
+   Blotchy    98.96        66.5      92.13    97.95
+   Fibrous    99.24       70.08      99.06    99.79
+   Marbled    99.45       70.72      99.88    99.97
+    Matted     98.1       51.37       90.7    97.52
+      Mesh     96.4       52.79      84.31    93.74
+Perforated    96.27       57.21      85.25    96.42
+Stratified    99.56       73.32      96.81    99.27
+ Woven_001    99.73       71.86      97.19    99.11
+ Woven_068    98.56       58.51      96.82    98.36
+ Woven_104     96.6       65.25      96.56    99.25
+ Woven_125    99.51       71.28      99.87    99.97
+ Woven_127    95.78       61.61      96.39     97.5
+   Average    98.18   64.208333  94.580833  98.2375
+2026-12-02 21:51:14,109 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-02 21:51:14,276 [INFO] -----------------------------------------------
+2026-12-02 21:51:14,277 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-02 21:51:14,277 [INFO] -----------------------------------------------
+2026-12-02 21:57:12,622 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC  image AP
+   Blotchy    98.95       66.02      90.62    97.59
+   Fibrous    99.24       70.11      99.19    99.81
+   Marbled    99.45       70.74      99.88    99.97
+    Matted    97.96       50.62      89.94    97.39
+      Mesh    96.55       52.77      84.44    93.84
+Perforated    96.33       57.62       85.0     96.4
+Stratified    99.56       73.51       97.5    99.42
+ Woven_001    99.73        71.7      97.52    99.19
+ Woven_068    98.49       57.77      96.38     98.1
+ Woven_104    96.98       66.12      97.12    99.38
+ Woven_125     99.5       71.06      100.0    100.0
+ Woven_127     95.6       59.98      96.28    97.34
+   Average   98.195   64.001667  94.489167  98.2025
+2026-12-02 21:57:12,622 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-02 21:57:12,765 [INFO] -----------------------------------------------
+2026-12-02 21:57:12,765 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-02 21:57:12,765 [INFO] -----------------------------------------------
+2026-12-02 22:03:11,262 [INFO] final results:
+class name pixel AUC  pixel AP image AUC  image AP 
+   Blotchy      99.01   66.77     91.81       97.88
+   Fibrous      99.24   70.81     98.81       99.73
+   Marbled      99.47    71.2     100.0       100.0
+    Matted      98.02   52.76     90.06       97.42
+      Mesh      96.68   53.32     84.44        93.8
+Perforated      96.46   58.36     85.19       96.47
+Stratified      99.59   73.66     97.88        99.5
+ Woven_001      99.72   72.14     96.67       98.93
+ Woven_068      98.47   58.37     95.78       97.78
+ Woven_104      96.82   66.31     97.13       99.38
+ Woven_125      99.52    71.4     100.0       100.0
+ Woven_127      95.48    59.5     95.81       96.89
+   Average  98.206667   64.55    94.465   98.148333
+2026-12-02 22:03:11,262 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-02 22:03:11,410 [INFO] -----------------------------------------------
+2026-12-02 22:03:11,410 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-02 22:03:11,410 [INFO] -----------------------------------------------
+2026-12-02 22:09:12,057 [INFO] final results:
+class name pixel AUC  pixel AP image AUC   image AP 
+   Blotchy      98.97   66.29       90.75      97.57
+   Fibrous      99.22   69.68        99.0      99.77
+   Marbled      99.44   70.85       99.69      99.92
+    Matted       98.0    51.9       88.86      96.96
+      Mesh      96.54   53.31       84.83      93.98
+Perforated      96.42   57.84       84.25      96.19
+Stratified      99.63   76.15       97.25      99.36
+ Woven_001      99.72   71.95       96.71      98.92
+ Woven_068      98.55   58.08        95.9      97.87
+ Woven_104      96.74   65.47        97.5      99.45
+ Woven_125      99.52   72.07       100.0      100.0
+ Woven_127      95.34   58.85       94.89      96.23
+   Average  98.174167   64.37   94.135833  98.018333
+2026-12-02 22:09:12,057 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-02 22:09:12,226 [INFO] -----------------------------------------------
+2026-12-02 22:09:12,226 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-02 22:09:12,227 [INFO] -----------------------------------------------
+2026-12-02 22:15:13,013 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC   image AP 
+   Blotchy      98.97      66.23      89.88      97.39
+   Fibrous      99.27      70.29      98.81      99.73
+   Marbled      99.46      71.53      99.75      99.94
+    Matted      98.33      54.43      89.49      97.21
+      Mesh      97.18      54.48      85.97      94.49
+Perforated      97.27      59.99      85.62      96.51
+Stratified      99.66      76.86      97.69      99.46
+ Woven_001      99.74      72.57       97.9      99.29
+ Woven_068      98.98      59.75      97.29      98.61
+ Woven_104      97.38      66.03      98.19       99.6
+ Woven_125      99.55      72.83      100.0      100.0
+ Woven_127       95.6      59.29      95.83      96.94
+   Average  98.449167  65.356667  94.701667  98.264167
+2026-12-02 22:15:13,015 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-02 22:15:13,185 [INFO] -----------------------------------------------
+2026-12-02 22:15:13,185 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-02 22:15:13,185 [INFO] -----------------------------------------------
+2026-12-02 22:21:12,926 [INFO] final results:
+class name pixel AUC pixel AP image AUC  image AP
+   Blotchy    99.07    67.43       90.25   97.51 
+   Fibrous    99.24    70.28       99.38   99.85 
+   Marbled    99.44    71.47       99.44   99.87 
+    Matted    98.24    53.32       88.61   96.97 
+      Mesh    97.02    53.98       85.87   94.45 
+Perforated    97.03    59.06       85.06   96.43 
+Stratified    99.66    77.52       97.13   99.34 
+ Woven_001    99.73    72.46       97.14   99.03 
+ Woven_068    98.86     59.9       96.92   98.46 
+ Woven_104    96.86    65.34       97.44   99.44 
+ Woven_125    99.54    72.97       100.0   100.0 
+ Woven_127    95.63    58.85       95.42   96.57 
+   Average    98.36   65.215   94.388333   98.16 
+2026-12-02 22:21:12,926 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-02 22:21:13,073 [INFO] -----------------------------------------------
+2026-12-02 22:21:13,073 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-02 22:21:13,074 [INFO] -----------------------------------------------
+2026-12-02 22:27:14,538 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP 
+   Blotchy      98.93      65.48    86.94       96.58
+   Fibrous      99.17      69.66    98.81       99.73
+   Marbled      99.45      71.74    99.56       99.89
+    Matted      97.92      52.89    88.29       96.77
+      Mesh      97.34       55.0    86.04       94.49
+Perforated      97.55      60.38    85.94       96.63
+Stratified      99.67       77.4    97.69       99.46
+ Woven_001      99.73      72.83    97.19       99.06
+ Woven_068       98.9       60.2    97.42       98.65
+ Woven_104       97.4      66.17    98.12       99.59
+ Woven_125      99.55      73.35    100.0       100.0
+ Woven_127      95.83      59.35    95.66       96.57
+   Average  98.453333  65.370833   94.305   98.118333

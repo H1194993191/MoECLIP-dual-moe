@@ -1,0 +1,166 @@
+2026-12-03 15:54:47,348 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'headct', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-03 15:54:47,349 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-03 15:54:56,350 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-03 15:54:56,936 [INFO] -----------------------------------------------
+2026-12-03 15:54:56,936 [INFO] dataset: headct
+2026-12-03 15:54:56,936 [INFO] -----------------------------------------------
+2026-12-03 15:54:56,937 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 15:54:56,989 [INFO] -----------------------------------------------
+2026-12-03 15:54:56,989 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-03 15:54:56,989 [INFO] -----------------------------------------------
+2026-12-03 15:55:38,858 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      92.01    91.28 
+ Average      NaN       0.0      92.01    91.28 
+2026-12-03 15:55:38,858 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 15:55:38,953 [INFO] -----------------------------------------------
+2026-12-03 15:55:38,954 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-03 15:55:38,954 [INFO] -----------------------------------------------
+2026-12-03 15:56:19,977 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.92    93.21 
+ Average      NaN       0.0      93.92    93.21 
+2026-12-03 15:56:19,977 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 15:56:20,091 [INFO] -----------------------------------------------
+2026-12-03 15:56:20,091 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-03 15:56:20,091 [INFO] -----------------------------------------------
+2026-12-03 15:57:01,485 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.41    92.74 
+ Average      NaN       0.0      94.41    92.74 
+2026-12-03 15:57:01,485 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 15:57:01,617 [INFO] -----------------------------------------------
+2026-12-03 15:57:01,617 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-03 15:57:01,617 [INFO] -----------------------------------------------
+2026-12-03 15:57:42,648 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.24    93.53 
+ Average      NaN       0.0      95.24    93.53 
+2026-12-03 15:57:42,649 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 15:57:42,763 [INFO] -----------------------------------------------
+2026-12-03 15:57:42,763 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-03 15:57:42,763 [INFO] -----------------------------------------------
+2026-12-03 15:58:23,897 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.99    92.1  
+ Average      NaN       0.0      94.99    92.1  
+2026-12-03 15:58:23,897 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 15:58:24,011 [INFO] -----------------------------------------------
+2026-12-03 15:58:24,011 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 15:58:24,011 [INFO] -----------------------------------------------
+2026-12-03 15:59:04,738 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.81    90.88 
+ Average      NaN       0.0      94.81    90.88 
+2026-12-03 15:59:04,738 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 15:59:04,849 [INFO] -----------------------------------------------
+2026-12-03 15:59:04,849 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 15:59:04,849 [INFO] -----------------------------------------------
+2026-12-03 15:59:45,791 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.84    91.67 
+ Average      NaN       0.0      94.84    91.67 
+2026-12-03 15:59:45,791 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 15:59:45,905 [INFO] -----------------------------------------------
+2026-12-03 15:59:45,905 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 15:59:45,905 [INFO] -----------------------------------------------
+2026-12-03 16:00:26,672 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.92    91.93 
+ Average      NaN       0.0      94.92    91.93 
+2026-12-03 16:00:26,673 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 16:00:26,781 [INFO] -----------------------------------------------
+2026-12-03 16:00:26,781 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 16:00:26,781 [INFO] -----------------------------------------------
+2026-12-03 16:01:07,833 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      93.99    90.12 
+ Average      NaN       0.0      93.99    90.12 
+2026-12-03 16:01:07,833 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 16:01:07,940 [INFO] -----------------------------------------------
+2026-12-03 16:01:07,940 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 16:01:07,941 [INFO] -----------------------------------------------
+2026-12-03 16:01:48,981 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.43    90.74 
+ Average      NaN       0.0      94.43    90.74 
+2026-12-03 16:01:48,981 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 16:01:49,092 [INFO] -----------------------------------------------
+2026-12-03 16:01:49,092 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 16:01:49,092 [INFO] -----------------------------------------------
+2026-12-03 16:02:29,988 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.74    90.82 
+ Average      NaN       0.0      94.74    90.82 
+2026-12-03 16:02:29,989 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 16:02:30,102 [INFO] -----------------------------------------------
+2026-12-03 16:02:30,102 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 16:02:30,102 [INFO] -----------------------------------------------
+2026-12-03 16:03:11,723 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.48    91.63 
+ Average      NaN       0.0      95.48    91.63 
+2026-12-03 16:03:11,724 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 16:03:11,849 [INFO] -----------------------------------------------
+2026-12-03 16:03:11,849 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 16:03:11,849 [INFO] -----------------------------------------------
+2026-12-03 16:03:52,354 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.18    91.29 
+ Average      NaN       0.0      95.18    91.29 
+2026-12-03 16:03:52,355 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 16:03:52,482 [INFO] -----------------------------------------------
+2026-12-03 16:03:52,483 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 16:03:52,483 [INFO] -----------------------------------------------
+2026-12-03 16:04:33,258 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.57    92.16 
+ Average      NaN       0.0      95.57    92.16 
+2026-12-03 16:04:33,258 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 16:04:33,395 [INFO] -----------------------------------------------
+2026-12-03 16:04:33,395 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 16:04:33,395 [INFO] -----------------------------------------------
+2026-12-03 16:05:13,693 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      96.03    92.83 
+ Average      NaN       0.0      96.03    92.83 
+2026-12-03 16:05:13,693 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 16:05:13,811 [INFO] -----------------------------------------------
+2026-12-03 16:05:13,812 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 16:05:13,812 [INFO] -----------------------------------------------
+2026-12-03 16:05:54,137 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.6     92.35 
+ Average      NaN       0.0      95.6     92.35 
+2026-12-03 16:05:54,137 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 16:05:54,260 [INFO] -----------------------------------------------
+2026-12-03 16:05:54,261 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 16:05:54,261 [INFO] -----------------------------------------------
+2026-12-03 16:06:35,707 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.48    92.26 
+ Average      NaN       0.0      95.48    92.26 
+2026-12-03 16:06:35,707 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 16:06:35,824 [INFO] -----------------------------------------------
+2026-12-03 16:06:35,825 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 16:06:35,825 [INFO] -----------------------------------------------
+2026-12-03 16:07:16,931 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.39    91.93 
+ Average      NaN       0.0      95.39    91.93 
+2026-12-03 16:07:16,932 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 16:07:17,047 [INFO] -----------------------------------------------
+2026-12-03 16:07:17,047 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 16:07:17,048 [INFO] -----------------------------------------------
+2026-12-03 16:07:58,209 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      95.47    91.94 
+ Average      NaN       0.0      95.47    91.94 
+2026-12-03 16:07:58,210 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 16:07:58,337 [INFO] -----------------------------------------------
+2026-12-03 16:07:58,337 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 16:07:58,337 [INFO] -----------------------------------------------
+2026-12-03 16:08:39,332 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.9     91.24 
+ Average      NaN       0.0      94.9     91.24 

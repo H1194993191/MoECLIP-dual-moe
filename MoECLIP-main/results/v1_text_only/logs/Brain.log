@@ -1,0 +1,166 @@
+2026-12-02 22:27:31,361 [INFO] args: {'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'use_visual_router': False, 'use_state_pools': False, 'use_text_layer_gates': False, 'dataset': 'Brain', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\v1_text_only\\VisA'}
+2026-12-02 22:27:31,362 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-02 22:27:40,462 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-02 22:27:41,049 [INFO] -----------------------------------------------
+2026-12-02 22:27:41,050 [INFO] dataset: Brain
+2026-12-02 22:27:41,050 [INFO] -----------------------------------------------
+2026-12-02 22:27:41,050 [INFO] ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-02 22:27:41,098 [INFO] -----------------------------------------------
+2026-12-02 22:27:41,098 [INFO] Successfully loaded model from epoch 1 from ckpt\v1_text_only\VisA\moe_epoch_1.pth
+2026-12-02 22:27:41,098 [INFO] -----------------------------------------------
+2026-12-02 22:53:25,077 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      97.0     59.26     84.94    96.24 
+ Average      97.0     59.26     84.94    96.24 
+2026-12-02 22:53:25,078 [INFO] ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-02 22:53:25,875 [INFO] -----------------------------------------------
+2026-12-02 22:53:25,875 [INFO] Successfully loaded model from epoch 2 from ckpt\v1_text_only\VisA\moe_epoch_2.pth
+2026-12-02 22:53:25,876 [INFO] -----------------------------------------------
+2026-12-02 23:15:18,122 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      96.98    58.42     84.26    95.95 
+ Average      96.98    58.42     84.26    95.95 
+2026-12-02 23:15:18,123 [INFO] ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-02 23:15:18,809 [INFO] -----------------------------------------------
+2026-12-02 23:15:18,810 [INFO] Successfully loaded model from epoch 3 from ckpt\v1_text_only\VisA\moe_epoch_3.pth
+2026-12-02 23:15:18,811 [INFO] -----------------------------------------------
+2026-12-02 23:37:36,205 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      96.65    55.05     84.25    95.86 
+ Average      96.65    55.05     84.25    95.86 
+2026-12-02 23:37:36,206 [INFO] ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-02 23:37:36,921 [INFO] -----------------------------------------------
+2026-12-02 23:37:36,922 [INFO] Successfully loaded model from epoch 4 from ckpt\v1_text_only\VisA\moe_epoch_4.pth
+2026-12-02 23:37:36,922 [INFO] -----------------------------------------------
+2026-12-02 23:59:33,303 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      96.42    52.79     84.24    95.87 
+ Average      96.42    52.79     84.24    95.87 
+2026-12-02 23:59:33,304 [INFO] ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-02 23:59:33,900 [INFO] -----------------------------------------------
+2026-12-02 23:59:33,900 [INFO] Successfully loaded model from epoch 5 from ckpt\v1_text_only\VisA\moe_epoch_5.pth
+2026-12-02 23:59:33,900 [INFO] -----------------------------------------------
+2026-12-03 00:21:12,369 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      96.18    49.06     82.82    95.35 
+ Average      96.18    49.06     82.82    95.35 
+2026-12-03 00:21:12,369 [INFO] ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 00:21:13,151 [INFO] -----------------------------------------------
+2026-12-03 00:21:13,151 [INFO] Successfully loaded model from epoch 6 from ckpt\v1_text_only\VisA\moe_epoch_6.pth
+2026-12-03 00:21:13,151 [INFO] -----------------------------------------------
+2026-12-03 00:43:12,640 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      96.16    49.77     83.24    95.55 
+ Average      96.16    49.77     83.24    95.55 
+2026-12-03 00:43:12,641 [INFO] ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 00:43:13,230 [INFO] -----------------------------------------------
+2026-12-03 00:43:13,231 [INFO] Successfully loaded model from epoch 7 from ckpt\v1_text_only\VisA\moe_epoch_7.pth
+2026-12-03 00:43:13,232 [INFO] -----------------------------------------------
+2026-12-03 01:05:14,920 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.89    46.71     82.53    95.24 
+ Average      95.89    46.71     82.53    95.24 
+2026-12-03 01:05:14,920 [INFO] ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 01:05:15,494 [INFO] -----------------------------------------------
+2026-12-03 01:05:15,495 [INFO] Successfully loaded model from epoch 8 from ckpt\v1_text_only\VisA\moe_epoch_8.pth
+2026-12-03 01:05:15,495 [INFO] -----------------------------------------------
+2026-12-03 01:26:46,444 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      96.29    50.4      83.72    95.68 
+ Average      96.29    50.4      83.72    95.68 
+2026-12-03 01:26:46,444 [INFO] ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 01:26:47,091 [INFO] -----------------------------------------------
+2026-12-03 01:26:47,091 [INFO] Successfully loaded model from epoch 9 from ckpt\v1_text_only\VisA\moe_epoch_9.pth
+2026-12-03 01:26:47,091 [INFO] -----------------------------------------------
+2026-12-03 01:48:49,298 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.73    45.28     80.96    94.77 
+ Average      95.73    45.28     80.96    94.77 
+2026-12-03 01:48:49,298 [INFO] ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 01:48:49,935 [INFO] -----------------------------------------------
+2026-12-03 01:48:49,936 [INFO] Successfully loaded model from epoch 10 from ckpt\v1_text_only\VisA\moe_epoch_10.pth
+2026-12-03 01:48:49,936 [INFO] -----------------------------------------------
+2026-12-03 02:10:48,394 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.94    46.79     81.28    94.89 
+ Average      95.94    46.79     81.28    94.89 
+2026-12-03 02:10:48,394 [INFO] ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 02:10:49,004 [INFO] -----------------------------------------------
+2026-12-03 02:10:49,005 [INFO] Successfully loaded model from epoch 11 from ckpt\v1_text_only\VisA\moe_epoch_11.pth
+2026-12-03 02:10:49,005 [INFO] -----------------------------------------------
+2026-12-03 02:32:29,740 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.72    44.22     80.27    94.48 
+ Average      95.72    44.22     80.27    94.48 
+2026-12-03 02:32:29,741 [INFO] ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 02:32:30,366 [INFO] -----------------------------------------------
+2026-12-03 02:32:30,366 [INFO] Successfully loaded model from epoch 12 from ckpt\v1_text_only\VisA\moe_epoch_12.pth
+2026-12-03 02:32:30,366 [INFO] -----------------------------------------------
+2026-12-03 02:54:25,202 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.47    41.05     77.81    93.49 
+ Average      95.47    41.05     77.81    93.49 
+2026-12-03 02:54:25,203 [INFO] ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 02:54:25,780 [INFO] -----------------------------------------------
+2026-12-03 02:54:25,781 [INFO] Successfully loaded model from epoch 13 from ckpt\v1_text_only\VisA\moe_epoch_13.pth
+2026-12-03 02:54:25,781 [INFO] -----------------------------------------------
+2026-12-03 03:16:01,878 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.38    40.81     78.63    93.81 
+ Average      95.38    40.81     78.63    93.81 
+2026-12-03 03:16:01,879 [INFO] ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 03:16:02,484 [INFO] -----------------------------------------------
+2026-12-03 03:16:02,484 [INFO] Successfully loaded model from epoch 14 from ckpt\v1_text_only\VisA\moe_epoch_14.pth
+2026-12-03 03:16:02,484 [INFO] -----------------------------------------------
+2026-12-03 03:38:04,668 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.4     40.97     79.51    94.15 
+ Average      95.4     40.97     79.51    94.15 
+2026-12-03 03:38:04,668 [INFO] ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 03:38:05,278 [INFO] -----------------------------------------------
+2026-12-03 03:38:05,278 [INFO] Successfully loaded model from epoch 15 from ckpt\v1_text_only\VisA\moe_epoch_15.pth
+2026-12-03 03:38:05,279 [INFO] -----------------------------------------------
+2026-12-03 03:59:27,680 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.8     45.04     80.32    94.57 
+ Average      95.8     45.04     80.32    94.57 
+2026-12-03 03:59:27,680 [INFO] ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 03:59:28,274 [INFO] -----------------------------------------------
+2026-12-03 03:59:28,275 [INFO] Successfully loaded model from epoch 16 from ckpt\v1_text_only\VisA\moe_epoch_16.pth
+2026-12-03 03:59:28,275 [INFO] -----------------------------------------------
+2026-12-03 04:21:19,063 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.69    43.52     79.74    94.31 
+ Average      95.69    43.52     79.74    94.31 
+2026-12-03 04:21:19,064 [INFO] ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 04:21:19,644 [INFO] -----------------------------------------------
+2026-12-03 04:21:19,645 [INFO] Successfully loaded model from epoch 17 from ckpt\v1_text_only\VisA\moe_epoch_17.pth
+2026-12-03 04:21:19,645 [INFO] -----------------------------------------------
+2026-12-03 04:42:57,674 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.63    43.72     79.2     94.26 
+ Average      95.63    43.72     79.2     94.26 
+2026-12-03 04:42:57,674 [INFO] ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 04:42:58,226 [INFO] -----------------------------------------------
+2026-12-03 04:42:58,226 [INFO] Successfully loaded model from epoch 18 from ckpt\v1_text_only\VisA\moe_epoch_18.pth
+2026-12-03 04:42:58,227 [INFO] -----------------------------------------------
+2026-12-03 05:04:32,828 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.49    41.73     77.88    93.71 
+ Average      95.49    41.73     77.88    93.71 
+2026-12-03 05:04:32,828 [INFO] ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 05:04:33,416 [INFO] -----------------------------------------------
+2026-12-03 05:04:33,416 [INFO] Successfully loaded model from epoch 19 from ckpt\v1_text_only\VisA\moe_epoch_19.pth
+2026-12-03 05:04:33,416 [INFO] -----------------------------------------------
+2026-12-03 05:26:08,672 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.31    40.83     77.75    93.7  
+ Average      95.31    40.83     77.75    93.7  
+2026-12-03 05:26:08,672 [INFO] ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 05:26:09,255 [INFO] -----------------------------------------------
+2026-12-03 05:26:09,255 [INFO] Successfully loaded model from epoch 20 from ckpt\v1_text_only\VisA\moe_epoch_20.pth
+2026-12-03 05:26:09,255 [INFO] -----------------------------------------------
+2026-12-03 05:48:01,613 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.21    39.61     76.56    93.26 
+ Average      95.21    39.61     76.56    93.26 
