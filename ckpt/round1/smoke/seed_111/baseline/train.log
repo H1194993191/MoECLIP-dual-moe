@@ -1,0 +1,7 @@
+2026-12-08 12:09:33,740 - __main__ - INFO - args: {'text_variant': 'baseline', 'smoke': True, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'no_use_fofs': True, 'balance_loss_lambda': 0.01, 'etf_loss_lambda': 0.01, 'text_balance_loss_lambda': 0.01, 'text_etf_loss_lambda': 0.01, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'dataset': 'VisA', 'training_mode': 'full_shot', 'shot': 32, 'image_batch_size': 2, 'epoch': 1, 'lr': 5e-05, 'seed': 111, 'save_path': 'F:\\HQB\\Pycharm Project\\Zero-shot anomaly detection\\MoECLIP-text-ablation\\ckpt\\round1\\smoke\\seed_111\\baseline', 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'image_adapt_until': 6, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared'}
+2026-12-08 12:09:50,407 - __main__ - INFO - Additional trainable text parameters: 0
+2026-12-08 12:09:50,409 - __main__ - INFO - No checkpoint found, starting from scratch.
+2026-12-08 12:09:50,410 - __main__ - INFO - loading dataset ...
+2026-12-08 12:09:50,439 - __main__ - INFO - loading image adaptation dataset ...
+2026-12-08 12:09:50,450 - __main__ - INFO - training epoch 1:
+2026-12-08 12:10:51,529 - __main__ - INFO - Average loss for epoch 1: 24.729650497436523

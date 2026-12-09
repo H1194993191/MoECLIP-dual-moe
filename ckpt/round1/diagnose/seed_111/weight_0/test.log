@@ -1,0 +1,28 @@
+2026-12-08 13:40:22,475 [INFO] args: {'text_variant': 'dual_v1', 'checkpoint': 'F:\\HQB\\Pycharm Project\\Zero-shot anomaly detection\\MoECLIP-dual-moe\\MoECLIP-main\\ckpt\\dual_moe\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'MVTec', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.0, 'save_path': 'F:\\HQB\\Pycharm Project\\Zero-shot anomaly detection\\MoECLIP-text-ablation\\ckpt\\round1\\diagnose\\seed_111\\weight_0'}
+2026-12-08 13:40:22,476 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-08 13:40:31,781 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-08 13:40:32,450 [INFO] -----------------------------------------------
+2026-12-08 13:40:32,450 [INFO] dataset: MVTec
+2026-12-08 13:40:32,450 [INFO] -----------------------------------------------
+2026-12-08 13:40:32,451 [INFO] F:\HQB\Pycharm Project\Zero-shot anomaly detection\MoECLIP-dual-moe\MoECLIP-main\ckpt\dual_moe\moe_epoch_20.pth
+2026-12-08 13:40:32,525 [INFO] -----------------------------------------------
+2026-12-08 13:40:32,526 [INFO] Successfully loaded model from epoch 20 from F:\HQB\Pycharm Project\Zero-shot anomaly detection\MoECLIP-dual-moe\MoECLIP-main\ckpt\dual_moe\moe_epoch_20.pth
+2026-12-08 13:40:32,527 [INFO] -----------------------------------------------
+2026-12-08 13:59:12,559 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP
+    bottle      94.31      64.66      95.24   98.59 
+     cable       81.6      17.19      84.15   90.76 
+   capsule      95.12      27.41      95.77    99.2 
+    carpet      99.63      82.76      100.0   100.0 
+      grid      95.89      32.55      99.58   99.85 
+  hazelnut      98.38      70.48       98.0    99.1 
+   leather      99.52      59.73      100.0   100.0 
+ metal_nut      54.34      19.84      79.33   95.45 
+      pill       81.5      25.08       88.3   97.77 
+     screw      98.46      36.29      90.49   96.65 
+      tile       95.9      77.48      99.13   99.67 
+transistor      72.18      14.97      83.83   81.88 
+toothbrush      92.82      21.58      90.56   96.14 
+      wood      98.12      69.65      97.81   99.28 
+    zipper      96.92      60.89      98.82    99.7 
+   Average  90.312667  45.370667  93.400667  96.936 

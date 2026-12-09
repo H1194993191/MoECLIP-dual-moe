@@ -1,0 +1,11 @@
+2026-12-08 12:13:38,738 [INFO] args: {'text_variant': 'dual_v1', 'checkpoint': 'F:\\HQB\\Pycharm Project\\Zero-shot anomaly detection\\MoECLIP-text-ablation\\ckpt\\round1\\smoke\\seed_111\\dual_v1\\moe_epoch_1.pth', 'expect_epoch': 1, 'smoke': True, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'MVTec', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'F:\\HQB\\Pycharm Project\\Zero-shot anomaly detection\\MoECLIP-text-ablation\\ckpt\\round1\\smoke\\seed_111\\dual_v1\\MVTec'}
+2026-12-08 12:13:38,739 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-08 12:13:48,040 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-08 12:13:48,724 [INFO] -----------------------------------------------
+2026-12-08 12:13:48,725 [INFO] dataset: MVTec
+2026-12-08 12:13:48,725 [INFO] -----------------------------------------------
+2026-12-08 12:13:48,725 [INFO] F:\HQB\Pycharm Project\Zero-shot anomaly detection\MoECLIP-text-ablation\ckpt\round1\smoke\seed_111\dual_v1\moe_epoch_1.pth
+2026-12-08 12:13:48,796 [INFO] -----------------------------------------------
+2026-12-08 12:13:48,796 [INFO] Successfully loaded model from epoch 1 from F:\HQB\Pycharm Project\Zero-shot anomaly detection\MoECLIP-text-ablation\ckpt\round1\smoke\seed_111\dual_v1\moe_epoch_1.pth
+2026-12-08 12:13:48,796 [INFO] -----------------------------------------------
+2026-12-08 12:14:34,416 [INFO] Smoke test passed: reloaded checkpoint, finite pixel and image predictions

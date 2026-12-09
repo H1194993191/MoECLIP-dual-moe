@@ -1,0 +1,45 @@
+2026-12-08 14:12:27,960 - __main__ - INFO - args: {'text_variant': 'baseline', 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'no_use_fofs': True, 'balance_loss_lambda': 0.01, 'etf_loss_lambda': 0.01, 'text_balance_loss_lambda': 0.01, 'text_etf_loss_lambda': 0.01, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'dataset': 'VisA', 'training_mode': 'full_shot', 'shot': 32, 'image_batch_size': 2, 'epoch': 20, 'lr': 5e-05, 'seed': 111, 'save_path': 'F:\\HQB\\Pycharm Project\\Zero-shot anomaly detection\\MoECLIP-text-ablation\\ckpt\\round1\\train\\seed_111\\baseline', 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'image_adapt_until': 6, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared'}
+2026-12-08 14:12:38,582 - __main__ - INFO - Additional trainable text parameters: 0
+2026-12-08 14:12:38,584 - __main__ - INFO - No checkpoint found, starting from scratch.
+2026-12-08 14:12:38,585 - __main__ - INFO - loading dataset ...
+2026-12-08 14:12:38,613 - __main__ - INFO - loading image adaptation dataset ...
+2026-12-08 14:12:38,621 - __main__ - INFO - training epoch 1:
+2026-12-08 14:25:08,076 - __main__ - INFO - Average loss for epoch 1: 8.537666514943199
+2026-12-08 14:25:08,242 - __main__ - INFO - training epoch 2:
+2026-12-08 14:37:17,527 - __main__ - INFO - Average loss for epoch 2: 7.33786134698896
+2026-12-08 14:37:17,696 - __main__ - INFO - training epoch 3:
+2026-12-08 14:49:27,230 - __main__ - INFO - Average loss for epoch 3: 7.06450270773855
+2026-12-08 14:49:27,402 - __main__ - INFO - training epoch 4:
+2026-12-08 15:01:36,244 - __main__ - INFO - Average loss for epoch 4: 6.910878475069669
+2026-12-08 15:01:36,415 - __main__ - INFO - training epoch 5:
+2026-12-08 15:13:44,710 - __main__ - INFO - Average loss for epoch 5: 6.766698699158502
+2026-12-08 15:13:44,878 - __main__ - INFO - training epoch 6:
+2026-12-08 15:25:46,656 - __main__ - INFO - Average loss for epoch 6: 6.645054140237611
+2026-12-08 15:25:46,825 - __main__ - INFO - training epoch 7:
+2026-12-08 15:37:37,667 - __main__ - INFO - Average loss for epoch 7: 6.4970048496174
+2026-12-08 15:37:37,834 - __main__ - INFO - training epoch 8:
+2026-12-08 15:49:30,648 - __main__ - INFO - Average loss for epoch 8: 6.378763000657446
+2026-12-08 15:49:30,815 - __main__ - INFO - training epoch 9:
+2026-12-08 16:01:45,504 - __main__ - INFO - Average loss for epoch 9: 6.319132129921062
+2026-12-08 16:01:45,670 - __main__ - INFO - training epoch 10:
+2026-12-08 16:13:46,220 - __main__ - INFO - Average loss for epoch 10: 6.191986523134415
+2026-12-08 16:13:46,393 - __main__ - INFO - training epoch 11:
+2026-12-08 16:25:46,009 - __main__ - INFO - Average loss for epoch 11: 6.08640496034406
+2026-12-08 16:25:46,177 - __main__ - INFO - training epoch 12:
+2026-12-08 16:37:46,066 - __main__ - INFO - Average loss for epoch 12: 6.014804250079101
+2026-12-08 16:37:46,235 - __main__ - INFO - training epoch 13:
+2026-12-08 16:50:06,759 - __main__ - INFO - Average loss for epoch 13: 5.9871339690178
+2026-12-08 16:50:06,931 - __main__ - INFO - training epoch 14:
+2026-12-08 17:02:41,977 - __main__ - INFO - Average loss for epoch 14: 5.92118020809215
+2026-12-08 17:02:42,172 - __main__ - INFO - training epoch 15:
+2026-12-08 17:14:59,020 - __main__ - INFO - Average loss for epoch 15: 5.8732641735196
+2026-12-08 17:14:59,195 - __main__ - INFO - training epoch 16:
+2026-12-08 17:27:45,908 - __main__ - INFO - Average loss for epoch 16: 5.7432329202558465
+2026-12-08 17:27:46,085 - __main__ - INFO - training epoch 17:
+2026-12-08 17:40:38,328 - __main__ - INFO - Average loss for epoch 17: 5.714535631039538
+2026-12-08 17:40:38,517 - __main__ - INFO - training epoch 18:
+2026-12-08 17:52:40,338 - __main__ - INFO - Average loss for epoch 18: 5.661448124075906
+2026-12-08 17:52:40,508 - __main__ - INFO - training epoch 19:
+2026-12-08 18:04:39,074 - __main__ - INFO - Average loss for epoch 19: 5.6718764744016665
+2026-12-08 18:04:39,249 - __main__ - INFO - training epoch 20:
+2026-12-08 18:16:36,142 - __main__ - INFO - Average loss for epoch 20: 5.6344772576182995
