@@ -1,0 +1,14 @@
+2026-12-10 00:23:04,831 [INFO] args: {'text_variant': 'dual_v1', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\dual_v1\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'Endo', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\dual_v1\\Endo'}
+2026-12-10 00:23:04,832 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-10 00:23:14,211 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-10 00:23:14,968 [INFO] -----------------------------------------------
+2026-12-10 00:23:14,969 [INFO] dataset: Endo
+2026-12-10 00:23:14,969 [INFO] -----------------------------------------------
+2026-12-10 00:23:14,969 [INFO] ckpt\round1\train\seed_111\dual_v1\moe_epoch_20.pth
+2026-12-10 00:23:15,048 [INFO] -----------------------------------------------
+2026-12-10 00:23:15,048 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\dual_v1\moe_epoch_20.pth
+2026-12-10 00:23:15,048 [INFO] -----------------------------------------------
+2026-12-10 00:25:00,569 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+    Endo      89.8     58.2       0.0      0.0  
+ Average      89.8     58.2       0.0      0.0  

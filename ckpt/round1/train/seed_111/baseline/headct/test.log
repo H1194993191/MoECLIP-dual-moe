@@ -1,0 +1,14 @@
+2026-12-09 22:49:02,613 [INFO] args: {'text_variant': 'baseline', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\baseline\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'headct', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\baseline\\headct'}
+2026-12-09 22:49:02,614 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 22:49:12,062 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-09 22:49:12,816 [INFO] -----------------------------------------------
+2026-12-09 22:49:12,817 [INFO] dataset: headct
+2026-12-09 22:49:12,817 [INFO] -----------------------------------------------
+2026-12-09 22:49:12,817 [INFO] ckpt\round1\train\seed_111\baseline\moe_epoch_20.pth
+2026-12-09 22:49:12,877 [INFO] -----------------------------------------------
+2026-12-09 22:49:12,878 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\baseline\moe_epoch_20.pth
+2026-12-09 22:49:12,878 [INFO] -----------------------------------------------
+2026-12-09 22:50:43,097 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+  headct      NaN       0.0      94.62    93.27 
+ Average      NaN       0.0      94.62    93.27 

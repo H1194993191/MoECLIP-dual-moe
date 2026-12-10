@@ -1,0 +1,27 @@
+2026-12-09 17:44:00,419 [INFO] args: {'text_variant': 'single_lora', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\single_lora\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'DTD-Synthetic', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\single_lora\\DTD-Synthetic'}
+2026-12-09 17:44:00,420 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 19:34:49,721 [INFO] args: {'text_variant': 'single_lora', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\single_lora\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'DTD-Synthetic', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\single_lora\\DTD-Synthetic'}
+2026-12-09 19:34:49,722 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 19:34:59,202 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-09 19:34:59,983 [INFO] -----------------------------------------------
+2026-12-09 19:34:59,985 [INFO] dataset: DTD-Synthetic
+2026-12-09 19:34:59,985 [INFO] -----------------------------------------------
+2026-12-09 19:34:59,986 [INFO] ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-09 19:35:00,063 [INFO] -----------------------------------------------
+2026-12-09 19:35:00,063 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-09 19:35:00,064 [INFO] -----------------------------------------------
+2026-12-09 19:48:41,736 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP
+   Blotchy      99.26      70.59      98.19   99.53 
+   Fibrous       98.6      66.78      98.44   99.62 
+   Marbled      99.29      70.33      98.75   99.72 
+    Matted      97.86      56.78      94.37   98.68 
+      Mesh      97.24      48.39      88.09   95.59 
+Perforated      97.56      56.05      91.87   97.99 
+Stratified       99.6      74.16      98.94   99.75 
+ Woven_001      99.73      70.64      99.86   99.94 
+ Woven_068      98.81      53.68       96.6   98.11 
+ Woven_104      96.59      60.62      99.06   99.79 
+ Woven_125      99.46      70.96      100.0   100.0 
+ Woven_127      95.46       51.6      94.69   95.98 
+   Average  98.288333  62.548333  96.571667  98.725 

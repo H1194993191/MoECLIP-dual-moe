@@ -1,0 +1,14 @@
+2026-12-10 00:25:12,400 [INFO] args: {'text_variant': 'single_lora', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\single_lora\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'Brain', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\single_lora\\Brain'}
+2026-12-10 00:25:12,400 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-10 00:25:21,657 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-10 00:25:22,564 [INFO] -----------------------------------------------
+2026-12-10 00:25:22,565 [INFO] dataset: Brain
+2026-12-10 00:25:22,565 [INFO] -----------------------------------------------
+2026-12-10 00:25:22,565 [INFO] ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-10 00:25:23,107 [INFO] -----------------------------------------------
+2026-12-10 00:25:23,108 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-10 00:25:23,108 [INFO] -----------------------------------------------
+2026-12-10 00:48:19,239 [INFO] final results:
+class name pixel AUC pixel AP image AUC image AP
+   Brain      95.2     40.78     79.82    94.42 
+ Average      95.2     40.78     79.82    94.42 

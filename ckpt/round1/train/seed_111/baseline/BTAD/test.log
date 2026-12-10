@@ -1,0 +1,30 @@
+2026-12-09 17:41:59,708 [INFO] args: {'text_variant': 'baseline', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\baseline\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\baseline\\BTAD'}
+2026-12-09 17:41:59,709 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 18:19:45,753 [INFO] args: {'text_variant': 'baseline', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\baseline\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\baseline\\BTAD'}
+2026-12-09 18:19:45,754 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 18:20:39,818 [INFO] args: {'text_variant': 'baseline', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\baseline\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\baseline\\BTAD'}
+2026-12-09 18:20:39,819 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 18:20:50,186 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-09 18:20:50,981 [INFO] -----------------------------------------------
+2026-12-09 18:20:50,981 [INFO] dataset: BTAD
+2026-12-09 18:20:50,981 [INFO] -----------------------------------------------
+2026-12-09 18:20:50,981 [INFO] ckpt\round1\train\seed_111\baseline\moe_epoch_20.pth
+2026-12-09 18:20:51,064 [INFO] -----------------------------------------------
+2026-12-09 18:20:51,064 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\baseline\moe_epoch_20.pth
+2026-12-09 18:20:51,064 [INFO] -----------------------------------------------
+2026-12-09 18:28:09,793 [INFO] args: {'text_variant': 'baseline', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\baseline\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\baseline\\BTAD'}
+2026-12-09 18:28:09,794 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 18:28:19,671 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-09 18:28:20,475 [INFO] -----------------------------------------------
+2026-12-09 18:28:20,476 [INFO] dataset: BTAD
+2026-12-09 18:28:20,476 [INFO] -----------------------------------------------
+2026-12-09 18:28:20,476 [INFO] ckpt\round1\train\seed_111\baseline\moe_epoch_20.pth
+2026-12-09 18:28:20,554 [INFO] -----------------------------------------------
+2026-12-09 18:28:20,554 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\baseline\moe_epoch_20.pth
+2026-12-09 18:28:20,555 [INFO] -----------------------------------------------
+2026-12-09 18:34:53,076 [INFO] final results:
+class name pixel AUC  pixel AP  image AUC image AP
+      01      96.07       52.15    95.04    98.14 
+      02      96.07       63.78    78.73    96.68 
+      03       97.9       33.99    97.28    89.04 
+ Average      96.68   49.973333    90.35    94.62 

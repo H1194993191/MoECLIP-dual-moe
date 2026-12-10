@@ -1,0 +1,14 @@
+2026-12-10 01:10:22,382 [INFO] args: {'text_variant': 'single_lora', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\single_lora\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'Colon_clinicDB', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\single_lora\\Colon_clinicDB'}
+2026-12-10 01:10:22,383 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-10 01:10:31,666 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-10 01:10:32,396 [INFO] -----------------------------------------------
+2026-12-10 01:10:32,396 [INFO] dataset: Colon_clinicDB
+2026-12-10 01:10:32,397 [INFO] -----------------------------------------------
+2026-12-10 01:10:32,397 [INFO] ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-10 01:10:32,457 [INFO] -----------------------------------------------
+2026-12-10 01:10:32,457 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-10 01:10:32,457 [INFO] -----------------------------------------------
+2026-12-10 01:14:34,847 [INFO] final results:
+  class name   pixel AUC pixel AP image AUC image AP
+Colon_clinicDB    88.81    48.14      0.0      0.0  
+       Average    88.81    48.14      0.0      0.0  

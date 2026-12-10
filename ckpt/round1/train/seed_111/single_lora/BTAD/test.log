@@ -1,0 +1,18 @@
+2026-12-09 17:43:29,926 [INFO] args: {'text_variant': 'single_lora', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\single_lora\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\single_lora\\BTAD'}
+2026-12-09 17:43:29,926 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 19:22:45,984 [INFO] args: {'text_variant': 'single_lora', 'checkpoint': 'ckpt\\round1\\train\\seed_111\\single_lora\\moe_epoch_20.pth', 'expect_epoch': 20, 'smoke': False, 'model_name': 'ViT-L-14-336', 'img_size': 518, 'relu': False, 'no_use_paa': True, 'seg_proj_sharing_strategy': 'shared', 'moe_r': 8, 'moe_lora_alpha': 16, 'moe_num_experts': 4, 'moe_top_k': 2, 'text_moe_r': 8, 'text_moe_lora_alpha': 16, 'text_moe_num_experts': 4, 'text_moe_top_k': 2, 'moe_layers': '5,11,17,23', 'text_moe_layers': '8,11', 'no_use_fofs': True, 'dataset': 'BTAD', 'shot': 4, 'batch_size': 8, 'seed': 111, 'visual_path': 'ckpt/baseline', 'visualize': False, 'image_adapt_weight': 0.1, 'text_adapt_weight': 0.1, 'save_path': 'ckpt\\round1\\train\\seed_111\\single_lora\\BTAD'}
+2026-12-09 19:22:45,985 [INFO] Loading pretrained ViT-L-14-336 from OpenAI.
+2026-12-09 19:22:55,497 [INFO] Resizing position embedding grid-size from (24, 24) to (37, 37)
+2026-12-09 19:22:56,252 [INFO] -----------------------------------------------
+2026-12-09 19:22:56,253 [INFO] dataset: BTAD
+2026-12-09 19:22:56,253 [INFO] -----------------------------------------------
+2026-12-09 19:22:56,253 [INFO] ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-09 19:22:56,331 [INFO] -----------------------------------------------
+2026-12-09 19:22:56,331 [INFO] Successfully loaded model from epoch 20 from ckpt\round1\train\seed_111\single_lora\moe_epoch_20.pth
+2026-12-09 19:22:56,331 [INFO] -----------------------------------------------
+2026-12-09 19:28:55,842 [INFO] final results:
+class name pixel AUC   pixel AP  image AUC  image AP 
+      01        96.09      53.05    95.53       98.34
+      02        95.98      62.92    80.17       96.81
+      03        97.21      26.94    97.33       86.87
+ Average    96.426667  47.636667    91.01   94.006667
